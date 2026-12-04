@@ -1,0 +1,243 @@
+---
+title: "Efecto de la satisfacción con el trabajo y la duración laboral remunerada en la salud mental de la población adulta ocupada en Chile: Análisis a partir de la EBS 2023"
+subtitle: "Trabajo grupal · Estadística Correlacional 2026"
+author:
+  - "Alex Silva, Camila Vásquez, Sofia Tremsal"
+date: 25 noviembre 2026
+lang: es
+bibliography: input/bib/referencias.bib
+csl: input/bib/apa.csl
+---
+
+# Resumen {.unnumbered}
+::: {.resumen-plantilla}
+Este estudio analiza la relación entre la satisfacción laboral, la duración de la jornada diaria remunerada y la salud mental en la población adulta ocupada en Chile, utilizando datos de la Encuesta de Bienestar Social (2023). Para el análisis se utilizó una metodología cuantitativa; se aplicó el coeficiente de correlación de Pearson mediante el método pairwise, tablas de contingencia y análisis de dispersión gráfica para encontrar la relación entre las tres variables. Los resultados principales mostraron una asociación negativa, de magnitud pequeña pero estadísticamente significativa, entre  la satisfacción laboral y la salud mental, lo que afirma la función protectora del bienestar laboral. Por el contrario, entre la duración de la jornada diaria remunerada y la salud mental, y entre la duración de la jornada diaria remunerada y la satisfacción laboral, no se halló evidencia estadísticamente significativa de asociación. En definitiva, la experiencia en el entorno de trabajo se posiciona como el factor determinante para el resguardo de la salud mental de los adultos ocupados, por encima de la extensión de la duración de la jornada laboral.
+:::
+
+
+
+```{r}
+#| label: procesamiento-reproducible
+#| include: false
+#| eval: true
+source("processing/01_preparaciones.R")
+source("processing/02_analisis.R")
+```
+
+# Introducción
+
+El análisis del impacto de la actividad laboral y la extensión de la jornada en la población adulta es de vital relevancia, ya que el entorno de trabajo constituye una dimensión estructurante de la vida cotidiana y del bienestar integral de las personas (@pujol-foutel2019). Factores como “la carga de trabajo excesiva, horarios prolongados [...], condiciones laborales deficientes, una cultura organizacional que promueva actitudes negativas, funciones laborales poco definidas o una remuneración inadecuada” (@cantillo2025, p. 3) impactan de forma directa en la calidad de vida y la productividad laboral. 
+
+El estudio que mide periódicamente el bienestar psicológico de la población urbana adulta (18 años o más) en Chile, denominado el “Termómetro de la Salud Mental Achs (Asociación Chilena de Seguridad) - UC (Centro UC de Encuestas y Estudios Longitudinales)”, presenta evidencia clara de un preocupantes deterioro del bienestar psicológico de la población chilena; pues “el 18,5% de los encuestados presenta sospecha o presencia de problemas de salud mental, mientras que las dificultades económicas, el desempleo y el temor a perder el trabajo se relacionan con mayores niveles de malestar” (@multigremial-nacional2026).
+
+Para problematizar estadísticamente este escenario, resulta indispensable precisar dos conceptos centrales. En primer lugar, la salud mental se comprenderá como un estado de bienestar emocional, psicológico y social que ayuda a los individuos a manejar el estrés, desplegar sus habilidades, tomar decisiones, laborar de manera productiva y contribuir a su comunidad (@medline-plus2024).
+
+En segundo lugar, y según @bosch2025 la satisfacción laboral se refiere a la conformidad o placer emocional que experimenta un trabajador respecto a sus condiciones de trabajo. La evidencia demuestra que altos niveles de satisfacción laboral tiene un rol protector sobre la salud mental (@pujol-foutel2019), mientras que entornos laborales insatisfactorios o de elevada exigencia incrementan el riesgo de distrés, agotamiento y deterioro psicológico (@cantillo2025).
+
+Frente a esta problemática, el objetivo principal del presente estudio es: analizar la relación entre la satisfacción laboral, la duración de la jornada laboral remunerada y la salud mental de la población adulta ocupada en Chile, en base a la Encuesta de Bienestar Social (@EBC2023). Al respecto, se plantean las siguientes hipótesis de investigación:
+
+
+(@) En la población adulta ocupada en Chile existe una relación inversa entre la satisfacción con el trabajo y la frecuencia de sintomatología ansiosa-depresiva.
+
+(@)  La duración de la jornada laboral es más extensa en personas que presentan síntomas depresivos frecuentes respecto de quienes no los presentan.
+
+(@) La variable salud mental tendrá una mayor correlación con la variable de satisfacción laboral que con la variable de horas de trabajo.
+
+
+# Metodología
+
+## Datos
+
+Para la realización de este estudio se utilizaran los resultados de la segunda versión de la Encuesta de Bienestar Social realizada en 2023. Esta se aplicó a personas de 18 o más que fueron entrevistadas previamente por la encuesta Casen (2022). Tuvo una muestra de 11.234 personas.
+La encuesta se divide en 11 dimensiones del bienestar: Bienestar subjetivo, Educación, Trabajo en la ocupación, Uso del tiempo, Ingresos, Salud, Vivienda, Calidad del medio ambiente, Seguridad, Relaciones Sociales, Confianza y participación y Orientación sexual. 
+
+Los datos a utilizar se encuentran en las dimensiones de “Bienestar subjetivo”, “Uso del tiempo” y “Salud”, los cuales son: satisfacción o insatisfacción laboral(a4), duración de la jornada laboral(u1_a) y estado emocional(ss7_b).
+
+```{r}
+#| echo: true
+
+p_Dat 
+```
+
+Numero de datos completos en la base de datos:
+```{r}
+#| echo: true
+n_Dat
+```
+
+## Variables
+
+* a4. ¿Cuán satisfecho(a) o insatisfecho(a) está usted con su trabajo actual?, donde 1 es totalmente insatisfecho(a), 2  es “insatisfecho(a)”, 3 es “indiferente”,  4 es “satisfecho(a)” y 5 es “totalmente satisfecho(a)”.
+* (u1. El día de ayer, ¿trabajó a cambio de un pago?) u1_a. ¿Por cuánto tiempo?
+* ss7_b. ¿Se ha sentido decaído(a), deprimido(a) o sin esperanzas?, donde 1 es “nunca", 2 es “algunos días", 3 es “más de la mitad de los días” y 4 es  “casi todos los días”.
+
+
+::: tabla-desbordable
+| Concepto | Variable | Función | Nivel de medición | Categorías o rango | Recodificación |
+|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|
+| Satisfaccion trabajo | a4 | Variable independiente | Ordinal | 1\. Totalmente insatisfecho(a), 2. Insatisfecho(a), 3. Indiferente, 4. Satisfecho(a), 5. Totalmente satisfecho(a), -88. No sabe, -99. No responde | Se cambio el nombre y se recodificaron casos perdidos(NA) |
+| Tiempo de trabajo | u1_a | Variable independiente | Razon | Minutos | Se cambio el nombre y se recodificaron casos perdidos(NA) |
+| Salud mental | ss7_b | Variable dependiente | Ordinal | 1. Nunca, 2. Algunos días, 3. Más de la mitad de los días, 4. Casi todos los días, -88. No sabe, -99. No responde | Se cambio el nombre y se recodificaron casos perdidos(NA) |
+
+: Operacionalización de las variables utilizadas. {#tbl-operacionalizacion}
+:::
+
+## Metodos
+
+La metodología de este estudio se basa en el uso de la correlación de Pearson(con método pairwise ya que las variables tienen muchos casos perdidos), junto a su respectiva matriz de correlación; ya que se busca medir la fuerza y dirección de la relación lineal entre las variables mencionadas anteriormente. 
+
+Se usaron también un gráfico de scatter plot, test de correlación pairwise, tablas de frecuencias, tabla de contingencia y un gráfico geomplot.
+
+# Análisis
+
+## Análisis descriptivo
+
+### Variable Satisfaccion trabajo
+Casos validos en la variable Satisfaccion trabajo:
+```{r}
+#| echo: true
+n_st
+```
+
+```{r}
+#| label: tbl-frq_st
+#| tbl-cap: 'Tabla de frecuencia en la variable Satisfaccion trabajo'
+#| echo: true
+
+frq_st
+```
+De los 11.234 casos, se registraron 6.332 respuestas válidas respecto a la satisfacción en el trabajo de los encuestados. La media corresponde a 3,84 con una desviación estándar de 0,95 (en una escala de 1 a 5). Los datos muestran que la mayoría de los encuestados se encuentra satisfecho con su trabajo, siendo un 55,01%  que se declara “satisfecho(a)” (n=3.483)  , y un 21,89% “Totalmente satisfecho(a)” (n=1.386). Por el otro lado, un 10,85% declara estar “Insatisfecho(a)” (n=687) y un 1,94% “Totalmente insatisfecho(a)” (n=123), mientras que un 10,31% se muestra “Indiferente” (n=653). Además se reportan 4.902 casos perdidos (NA). 
+
+### Variable Salud mental
+Casos validos en la variable Salud mental:
+```{r}
+#| echo: true
+n_sm
+```
+
+```{r}
+#| label: tbl-frq_sm
+#| tbl-cap: 'Tabla de frecuencia en la variable Salud mental'
+#| echo: true
+
+frq_sm
+```
+En relación a la salud mental y sintomatología depresiva, que fue evaluada en base a la pregunta sobre si se ha sentido decaído, deprimido o sin esperanza se obtuvo un total de 11.233 respuestas válidas de un total de 11.234 casos. La media corresponde a 1,82 con una desviación estándar de 0,89 ( en una escala de 1 a 4). La mayoría de la población ocupada reporta no presentar síntomas, con un 42,43% que señala “Nunca” (n=4.766) y un 40,95% “Algunos días” (n=4.600). Sin embargo un 8,74% declara sentirse deprimido “Más de la mitad de los días” (n=982) y un 7,88% “Casi todos los días” (n=885).
+
+### Variable Tiempo de trabajo
+Casos validos en la variable Tiempo de trabajo:
+```{r}
+#| echo: true
+n_tt
+```
+
+```{r}
+#| label: tbl-suma_tt
+#| tbl-cap: 'Descripcion de la variable Tiempo de trabajo'
+#| echo: true
+
+suma_tt
+```
+La variable tiempo de trabajo tiene un total de 3.787 casos válidos y 7.447 valores perdidos (NA). El promedio de tiempo trabajado es de 464,6 minutos, lo cual corresponde a aproximadamente 7 horas y 44 minutos. El valor mínimo registrado es de 10 minutos y el máximo alcanza los 1.440 minutos. La mediana (percentil 50) es de 480 minutos, lo cual indica que el 50% de los encuestados trabaja 8 horas o menos. El primer cuartil (percentil 25) es de 360 minutos, mientras que el tercer cuartil (percentil 75) alcanza los 540 minutos. 
+
+## Análisis estadístico bivariado
+
+**Cruce entre variables categóricas.**
+
+```{r}
+#| label: tbl-cor-test-st-sm
+#| tbl-cap: 'Prueba de correlacion de Pearson en las variables de Satisfaccion trabajo y Salud mental'
+#| echo: true
+ct_st_sm
+```
+
+La prueba correlación de Pearson(cor.test) en las variables Satisfacción trabajo y Salud mental muestra que existe una correlación negativa, de magnitud pequeña (ρ = -0.22) y estadísticamente significativa (t = -18.043, df = 6329, p-value < 0.001). Por lo que, con un 99 % de confianza, existe evidencia para rechazar la hipótesis nula y apoyar las hipótesis de investigación planteadas.
+
+```{r}
+#| label: tbl-con-st-sm
+#| tbl-cap: 'Tabla de contingencia de las variables Satisfaccion trabajo y Salud mental'
+#| echo: true
+
+tabc_st_sm
+```
+
+En el caso de la tabla de contingencia de las variables Satisfacción trabajo y Salud mental, esta muestra una clara relación entre el bienestar laboral y la salud emocional.
+
+En primer lugar, el grupo de personas que están totalmente satisfechos(as) con su trabajo actual, un 60% declaran nunca haber sentido malestar emocional. También, del grupo de personas que están satisfechas con su trabajo actual, el 47.7% declara nunca haber sentido malestar emocional.
+
+En segundo lugar, entre quienes están totalmente insatisfechos(as) con su trabajo actual, solo un 19.5% declara nunca haber sentido malestar emocional.
+
+En cambio, un 22,8% padece malestar emocional casi todos los días y un 19,5% los experimenta más de la mitad de los días, sumando un 42,3% de prevalencia frecuente de sintomatología depresiva. Además, entre los que están insatisfechos(as) con su trabajo actual, un 30,3% responde que nunca ha sentido malestar emocional, mientras que un 23,3% acumula síntomas de alta frecuencia (siendo esta la suma entre el 11,8% que respondió "Más de la mitad de los días" y el 11,5% que respondió "Casi todos los días").
+
+```{r}
+#| label: fig-gp-st-sm
+#| fig-cap: 'Geomplot de las variables Satisfaccion trabajo y Salud mental'
+#| echo: true
+ggplot(Datos_EBS_2023, aes(
+  x = satisfaccion_trabajo,
+  y = salud_mental
+)) + geom_jitter(width = 0.2, height = 0.2)
+```
+Por último el gráfico geomplot muestra resultados similares a la tabla de contingencia. Se puede apreciar que mientras mayor la satisfacción laboral de las personas menor es el malestar emocional. También se puede ver que los resultados de las personas con baja satisfacción laboral(totalmente insatisfechos) están bastante dispersos, esto probablemente se debe a la falta de casos.
+
+**Relación entre una variable continua y una categórica.**
+
+```{r}
+#| label: tbl-cor-test-tt-sm
+#| tbl-cap: 'Prueba de correlacion de Pearson en las variables Tiempo de trabajo y Salud mental'
+#| echo: true
+
+ct_tt_sm
+```
+
+La prueba correlación de Pearson(cor.test) en las variables tiempo de trabajo y salud mental muestra que la correlación no es estadísticamente significativa(t = 1.0606, df = 3784, p-value = 0.2889) además de tener una magnitud de correlación casi inexistente(ρ = 0.017). Por lo que con un 99% de confianza no se puede rechazar la hipótesis nula.
+
+```{r}
+#| label: fig-scp-sm-tt
+#| fig-cap: 'Grafico scaterplot de las variables Salud mental y Tiempo de trabajo'
+#| echo: true
+
+plot(Datos_EBS_2023$salud_mental ~ Datos_EBS_2023$tiempo_trabajo,
+     main = "Grafico Scatterplot de variables Salud Mental y Tiempo de Trabajo", 
+     xlab = "Tiempo de Trabajo", 
+     ylab = "Salud Mental",
+     pch = 16, col = rgb(0, 0, 1, 0.6))
+```
+
+Por otro lado, el gráfico scatterplot de las mismas variables demuestra poca correlación pues, exceptuando unos cuantos casos extremos, los puntos de tiempo de trabajo están distribuidos similarmente en las 4 categorías de salud mental.
+
+**Matriz de correlacion**
+
+```{r}
+#| label: tbl-mat-corr-st-tt-sm
+#| tbl-cap: 'Matriz de correlacion entre las variables Satisfaccion trabajo, Tiempo de trabajo y Salud mental'
+#| echo: true
+
+mc_st_sm_tt
+```
+
+Finalmente se aplicó una matriz de correlación a las 3 variables, donde se aprecia que solo existe correlación significativa entre las variables de salud mental y satisfacción en el trabajo(ρ=-0.221)
+
+## Discusión de resultados
+Los hallazgos obtenidos a partir de las variables seleccionadas de la Encuesta de Bienestar Social 2023, entregan información relevante sobre el impacto del trabajo en la salud mental de la población adulta ocupada en Chile, dejando en evidencia que la calidad subjetiva de la experiencia laboral posee mayor peso que la cantidad objetiva de tiempo trabajado.
+
+En primer lugar, la confirmación de la H1 (p=-0.221; p<0.001) respalda lo planteado por Pujol-Cols y Foutel (2019). La brecha observada en la tabla de contingencia demuestra que, mientras que el 60% de quienes están totalmente satisfechos con su trabajo nunca presentan síntomas depresivos, esta cifra cae drásticamente al 19, 5% entre los totalmente insatisfechos. Esto coincide con la definición de Bosch (2025), sugiriendo que la conformidad y la satisfacción emocional derivados del entorno laboral, actúan como amortiguador frente al malestar psicológico.
+
+En relación al anterior, la H3 también es aceptada, dado que se evidencia que la salud mental presenta una correlación mayor y estadísticamente significativa con la satisfacción laboral (r=-0.221) que con la extensión de la jornada laboral (r=0.017). Esto sugiere que el deterioro psicológico no se explica simplemente por cuántas horas pasa una persona trabajando, sino por cómo experimenta y valora las condiciones en las cuales desempeña su trabajo.
+
+Por el contrario, el rechazo de H2 (r=0.017; p=0.2889) contrasta con la literatura que señala a los horarios prolongados de trabajo como un factor de riesgo directo para el agotamiento y la insatisfacción. Existen al menos dos explicaciones posibles para esta ausencia de correlación lineal en la muestra chilena.
+
+Una de ellas es la heterogeneidad de las jornadas cortas y largas. Pues trabajar menos minutos diarios no equivale necesariamente a un mayor bienestar, dado que muchos casos las jornadas reducidas responden a su empleo, informalidad o precariedad laboral, factores asociados a dificultades económicas, detonan mayores niveles de malestar, al contrario, una jornada extensa puede ser bien tolerada si existe de por medio una remuneración adecuada.
+
+Por otra parte, otro de los problemas que puede explicar esta falta de correlación son las limitaciones metodológicas de la medición, dado que la variable de tiempo trabajado presentó una alta tasa de valores perdidos (7.447 NA) y una fuerte concentración en torno a la jornada legal estándar que corresponde a aproximadamente ocho horas diarias, lo cual reduce la variabilidad estadística necesaria para detectar efectos lineales claros. Además, al tratarse de un diseño transversal no es posible descartar relaciones bidireccionales.
+
+# Conclusiones
+El presente estudio cumplió con el objetivo de analizar la relación entre la satisfacción laboral, la duración de la jornada y la salud mental en la población adulta, ocupada en Chile; demostrando que la sintomatología depresiva se asocia de manera inversa y significativa con la satisfacción laboral, pero no con la extensión diaria de la jornada de trabajo. Éstos resultados permitieron aceptar la H1 y H3 confirmando que la satisfacción laboral actúa como un factor significativo frente a la sintomatología depresiva y que su asociación con la salud mental es considerablemente mayor que la de las horas trabajadas. Por el contrario, se rechazó la H2 al no encontrarse una relación lineal, estadísticamente significativa entre la duración diaria de la jornada y el deterioro psicológico.
+
+Estos hallazgos son claves para el futuro, diseño de políticas públicas y estrategias de gestión organizacional en el país. Las medidas orientadas únicamente a regular o reducir la jornada laboral, aunque son útiles, resultan insuficientes por sí solas para resguardar la salud mental de los trabajadores, si no van a acompañadas de mejoras estructurales en las condiciones del empleo. Intervenir sobre los determinantes de la satisfacción laboral aparece como la vía más efectiva para mitigar el deterioro psicológico en la población ocupada.
+
+# Bibliografía
+
+
+::: {#refs}
+:::

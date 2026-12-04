@@ -1,0 +1,926 @@
+---
+title: "Trabajando en el Hogar: ¿En quién recae la responsabilidad?"
+author: "Álvarez, A. | Bobadilla, C. | Díaz, L. | Romero, S."
+date: "11-23-2026"
+format: "html"
+lang: es
+abstract-title: "Resumen"
+abstract: "Es un fenómeno conocido en Chile que la carga del trabajo doméstico es desigualmente distribuida entre los miembros del hogar y que suele recaer especialmente en las mujeres, quienes registran una brecha de 02:05 horas diarias en comparación con los hombres según la II Encuesta Nacional sobre Uso del Tiempo de 2023 (Instituto Nacional de Estadística, 2025). Situaciones como la descrita pueden generar graves problemas para la inserción laboral de ciertos grupos, pues existe la posibilidad de que les sea imposible sostener un empleo formal debido a las labores domésticas que deben desempeñar. En ese sentido nuestra investigación buscó correlaciones entre realizar exclusivamente trabajo doméstico no remunerado y pertenecer a un sexo, edad o nivel educacional determinado; así como se buscó asociaciones con tener una pareja o tener una cierta cantidad de hijos. Para su realización se utilizaron los datos de la encuesta Casen 2024 (Ministerio de Desarrollo Social y Familia, 2026b). Los resultados muestran una asociación cercana a mediana con el sexo de la persona; una pequeña con la edad, donde existe una concentración anormal de personas entre 55 y 70 años; y otra pequeña con el nivel educativo concentrada en personas que completaron la enseñanza media. En cuanto a tener o no pareja los resultados son diferenciados por sexo: los hombres presentan una asociación desde inexistente hasta inversa a su realización, mientras las mujeres presentan una asociación cercana a mediana. Finalmente la tenencia de hijos se asocia de forma muy pequeña a realizar exclusivamente trabajo doméstico."
+---
+## Introducción
+El trabajo doméstico y de cuidados no remunerado es indispensable para el sostenimiento cotidiano de los hogares. Sin embargo, su distribución es desigual y se relaciona con brechas de género que también inciden en la participación laboral. Addati et al. (2018) destacan que la organización social del cuidado y la distribución del trabajo no remunerado son dimensiones relevantes para comprender las desigualdades que enfrentan las mujeres en el mundo del trabajo.
+
+En Chile, esta desigualdad se observa en los resultados de la II Encuesta Nacional sobre Uso del Tiempo (II ENUT 2023). En un día tipo, los hombres destinan en promedio 2 horas y 52 minutos al trabajo no remunerado, mientras que las mujeres dedican 4 horas y 57 minutos, lo que representa una brecha de 2 horas y 5 minutos. Este indicador comprende actividades domésticas, cuidados a integrantes del hogar, trabajo voluntario y ayudas a otros hogares (Instituto Nacional de Estadísticas [INE], 2025).
+
+La problemática adquiere especial relevancia cuando estas responsabilidades se vinculan con la búsqueda de empleo remunerado. La Encuesta de Caracterización Socioeconómica Nacional (CASEN) de 2024 incorpora la pregunta O7, que consulta por la razón principal por la cual una persona no buscó trabajo ni realizó gestiones para iniciar una actividad por cuenta propia durante las últimas cuatro semanas. Entre sus alternativas se encuentran el cuidado de niños o niñas, el cuidado de personas adultas mayores, el cuidado de otros familiares y los quehaceres del hogar (Ministerio de Desarrollo Social y Familia [MDSF], 2024).
+
+A partir de estas respuestas, el estudio utiliza el indicador binario denominado trabajo doméstico exclusivo (TDE): asigna valor 1 a los registros de O7 correspondientes a las categorías mencionadas anteriormente (3, 4, 5 y 10), y valor 0 a los restantes registros de la base analítica. Por tanto, el indicador reúne motivos de cuidado y quehaceres del hogar, y no mide las horas destinadas a dichas actividades. Además, como O7 se aplica únicamente a personas que no buscaron empleo (O6 = 2), los registros en que la pregunta no fue aplicada también quedan incluidos en el valor 0 en la codificación utilizada. En consecuencia, este valor debe interpretarse como ausencia de registro en las cuatro categorías seleccionadas, no necesariamente como declaración de otro motivo.
+
+En este contexto, la pregunta de investigación es: ¿Qué relación existe entre el sexo, la edad, el nivel educacional, el número de hijos nacidos vivos y la situación de pareja, y la clasificación en el indicador de trabajo doméstico exclusivo construido a partir de CASEN 2024? El objetivo es analizar la asociación entre estas cinco características sociodemográficas y el indicador TDE. Se plantea como hipótesis que la clasificación TDE será más frecuente entre las mujeres y que también presentará asociaciones con la edad, el nivel educacional, el número de hijos nacidos vivos y la situación de pareja.
+
+## Metodología
+### Diseño y fuente de datos
+La investigación es cuantitativa, observacional, no experimental y transversal, y utiliza microdatos de CASEN 2024. Según la Presentación de resultados CASEN 2024 del Ministerio de Desarrollo Social y Familia (MDSF, 2026b), el trabajo de campo se realizó entre el 1 de noviembre de 2024 y el 2 de febrero de 2025, reuniendo información de 218.367 personas en 78.654 hogares de las 16 regiones del país. La encuesta cuenta con un diseño probabilístico, estratificado y bietápico, con representatividad nacional, urbana, rural y regional (MDSF, 2026a).
+
+La base analítica de la investigación quedó en 181.309 observaciones tras aplicar eliminación listwise (na.omit). El reporte identifica un 0,1% de datos faltantes en la variable hijos, mientras que las demás variables no presentan casos perdidos. Aunque CASEN tiene un diseño probabilístico, estratificado y bietápico, los procedimientos utilizados no incorporan factores de expansión ni ajustes por estratos y conglomerados. Por ello, los resultados se interpretan como asociaciones en la base analítica y no como estimaciones poblacionales ajustadas al diseño muestral.
+
+### Librerías a utilizar
+Para la realización de la investigación se emplearon siete librerías distintas. Se utilizaron las herramientas de tratamiento de datos de `tidyverse`, la capacidad de remover etiquetas residuales de SPSS de `haven`, la forma de encontrar la carpeta de proyecto de `here`, las utilidades para estilización de tablas de `kableExtra`, ciertas funciones de `sjPlot`, el tratamiento de variables categóricas de `psych` y el cálculo de la V de Cramer que ofrece `rcompanion`.
+```{R}
+#| label: Librerías y ubicaciones.
+#| code-fold: true
+#| code-summary: "Mostrar código"
+#| output: false
+# Configurando Ambiente.
+# ----------------------
+pacman::p_load(
+    tidyverse, # Herramientas para ciencias sociales. https://tidyverse.org/
+    haven, # Para importar otros tipos de archivo. https://haven.tidyverse.org/
+    here, # Para encontrar la ubicación del proyecto. https://here.r-lib.org/
+    kableExtra, # Para estilizar tablas. https://cran.r-project.org/web/packages/kableExtra/
+    sjPlot, # Colección para visualización de datos. https://strengejacke.github.io/sjPlot/
+    psych, # Herramientas para la psicología. https://cran.r-project.org/web/packages/psych/
+    rcompanion # Funciones para educación de extensión y estadística biológica. https://cran.r-project.org/web/packages/rcompanion/
+)
+
+options(scipen = 999) # Desactivando la notación científica.
+rm(list = ls()) # Limpiando el ambiente.
+
+# Ubicaciones.
+# ------------
+here::i_am(file.path("Procesamiento", "Procesado.R"))
+entrada <- file.path(here(), "Entrada")
+procesamiento <- file.path(here(), "Procesamiento")
+salida <- file.path(here(), "Salida", "Productos")
+
+# Cargando y seleccionando datos.
+# -------------------------------
+load(file.path(salida, "casen_procesada.RData"))
+```
+
+
+### Variables y operacionalización
+La variable dependiente es el indicador binario trabajo doméstico exclusivo (trabajo_domestico_ex), construido a partir de la pregunta O7. Se asignó valor 1 a los registros correspondientes a las categorías 3 (cuidado de niños o niñas), 4 (cuidado de personas adultas mayores), 5 (cuidado de otros familiares) y 10 (quehaceres del hogar); los restantes registros se codificaron con valor 0 (MDSF, 2024). Se mantuvieron las cinco variables independientes definidas por el equipo:
+```{R}
+#| label: Variables a Utilizar.
+#| code-fold: true
+#| code-summary: "Mostrar código"
+# Variables Utilizadas.
+# ---------------------
+data.frame(
+    variable = c("Sexo", "Edad", "Nivel educacional", "Hijos", "Pareja"),
+    código = c("sexo", "edad", "e6a", "s5", "pareja"),
+    nivel_medición = c("Razón", "Razón", "Ordinal", "Razón", "Nominal"),
+    categoría_rango = c(
+        "1 = Hombres; 2 = Mujer.",
+        "0 a 107 años.",
+        "Códigos de 1 a 15: desde nunca asistió hasta doctorado, incluyendo educación básica, media, técnico-profesional y superior.",
+        "0 a 23 hijos nacidos vivos.",
+        "1 = con pareja (ecivil 1, 2 y 3); 0 = Sin pareja (ecivil 4, 5, 6, 7 y 8)."
+    ),
+    operacionalización = c(
+        "Sexo registrado en CASEN.",
+        "Edad de la persona, medida en años.",
+        "Nivel al que asiste o nivel más alto al que asistió.",
+        "Número de hijos o hijas nacidos vivos.",
+        "Variable dicotómica derivada de ecivil: 1 para casado(a), conviviente o conviviente civil (códigos 1, 2 y 3); 0 para las demás categorías."
+    )
+) %>%
+kbl(
+    align = c("c", "c", "c", "l", "l"),
+    col.names = c("Variable", "Código", "Nivel de Medición", "Categoría/Rango", "Operacionalización")
+) %>%
+kable_styling(
+    bootstrap_options = c("hover", "bordered")
+)
+```
+
+Se conserva la codificación utilizada en el análisis, sin aplicar un filtro adicional por O6. Esta decisión es relevante porque O7 está habilitada únicamente para personas que no buscaron trabajo ni realizaron gestiones para iniciar una actividad por cuenta propia durante las últimas cuatro semanas (O6 = 2). En consecuencia, los registros en que O7 no fue aplicada también quedan clasificados con valor 0. Por tanto, el valor 0 significa que el registro no pertenece a las cuatro categorías seleccionadas y no equivale necesariamente a haber declarado un motivo distinto (MDSF, 2024).
+
+### Análisis descriptivo
+La descripción univariada contempla frecuencias y porcentajes para TDE, sexo, nivel educacional y pareja; mientras que para edad e hijos se calcularán la media, mediana y desviación estándar. Se utilizarán gráficos de barras para las variables categóricas y gráficos de densidad para edad e hijos. Los descriptivos se calcularán sobre la misma base analítica empleada en el análisis bivariado, para mantener denominadores comparables.
+
+### Análisis bivariado
+Para examinar la relación entre TDE y las variables independientes se aplicaron distintos procedimientos según su nivel de medición. Para sexo y pareja, ambas dicotómicas, se utilizó la prueba chi-cuadrado de Pearson con corrección de continuidad de Yates y se estimó la V de Cramer como medida de magnitud de la asociación. Para nivel educacional se empleó la prueba exacta de Fisher con valores p simulados mediante 10.000 replicaciones, junto con la V de Cramer. En el caso de edad, debido al patrón no lineal de la asociación, su magnitud se evaluó mediante la V de Cramer y su significancia estadística mediante la prueba exacta de Fisher, también con 10.000 replicaciones. Para el número de hijos, variable cuantitativa discreta, se utilizó la correlación de Pearson entre esta variable y el indicador binario TDE, equivalente a una correlación punto-biserial.
+
+Adicionalmente, se compararon las proporciones de TDE entre los cuatro grupos definidos por el cruce de sexo y situación de pareja: hombres con pareja, hombres sin pareja, mujeres con pareja y mujeres sin pareja. Para profundizar esta relación, se examinó la asociación entre pareja y TDE por separado para hombres y mujeres, mediante chi-cuadrado y V de Cramer.
+
+Los valores p se utilizaron para evaluar la significancia estadística, mientras que los coeficientes permitieron describir la magnitud de las asociaciones. Para interpretar esta última, se utilizaron como referencia orientativa los criterios propuestos por Cohen (1988), que clasifican las asociaciones de 0,10 a 0,29 como pequeñas, de 0,30 a 0,49 como medianas y de 0,50 a 1,00 como grandes.
+
+### Alcances y limitaciones
+El indicador TDE no mide las horas de trabajo doméstico o de cuidados, sino la clasificación de determinadas respuestas de la pregunta O7. La base analítica no se restringió a las personas habilitadas para responder esta pregunta, por lo que los registros en que O7 no fue aplicada también quedaron codificados con valor 0. Además, al no utilizar factores de expansión ni ajustar por el diseño muestral, los resultados no deben presentarse como estimaciones poblacionales representativas de Chile. Por su carácter transversal y observacional, el estudio identifica asociaciones, no relaciones causales.
+
+
+## Tratamiento de los Casos Nulos
+Antes de continuar con el análisis, debemos considerar la situación de los casos nulos. Para ello se calcularon mediante el método `is.na()` y se graficaron en la figura 1.
+```{R}
+#| label: Tratamiento de casos nulos.
+#| code-fold: true
+#| code-summary: "Mostrar código"
+# Calculando casos nulos.
+# -----------------------
+nulos <- data.frame( # Creando dataframe con los casos nulos y su porcentaje.
+    variable = names(casen),
+    casos_nulos = unname(colSums(is.na(casen))),
+    porcentaje_nulos = unname(colMeans(is.na(casen))) * 100
+)
+
+# Graficando casos nulos.
+# -----------------------
+ggplot(
+    data = nulos,
+    mapping = aes(variable, porcentaje_nulos)
+) +
+geom_col(
+    fill = "#6828FC"
+) +
+scale_y_continuous(
+    breaks = seq(0, 100, by = 10),
+    limits = c(0, 100)
+) +
+scale_x_discrete(
+    labels = c("Edad", "Hijos", "Nivel Educacional", "Pareja", "Sexo", "TD Exclusivo")
+) +
+geom_text(
+    mapping = aes(label = paste(as.character(round(porcentaje_nulos, digits = 1)), "%")),
+    vjust = -1
+) +
+geom_text(
+    mapping = aes(label = casos_nulos),
+    vjust = 2,
+    color = "white"
+) +
+xlab("Variable") +
+ylab("% de Casos Nulos")
+
+# Tratamiento listwise.
+casen <- na.omit(casen)
+```
+_Figura 1. Distribución de casos nulos en nuestras variables._
+
+A través del gráfico generado podemos ver que los casos nulos son virtualmente inexistentes, solo habiendo un 0.1% en la variable hijos. De esta forma se realizará su tratamiento de forma _listwise_, es decir que se eliminarán de toda la muestra ya que no suponen una pérdida importante de información.
+
+## Análisis Descriptivo
+En esta sección se presentan los análisis descriptivos de las variables seleccionadas. En primer lugar, se reportan los estadísticos univariados (medidas de tendencia central, dispersión y frecuencias) junto con los intervalos de confianza al 95%. Posteriormente, se presentan cruces descriptivos para observar la distribución del TDE según variables sociodemográficas.
+
+### Variables Continuas
+```{r}
+#| label: Variables continuas.
+#| code-fold: true
+#| code-summary: "Mostrar código"
+# Calculamos el N total
+N_total <- nrow(casen)
+
+# TABLA 1: Descriptivos de variables continuas
+tabla_continuas <- tibble(
+  Variable = c("Edad", "Hijos tenidos"),
+  Media = c(mean(casen$edad, na.rm = TRUE), mean(casen$hijos, na.rm = TRUE)),
+  Desv_Est = c(sd(casen$edad, na.rm = TRUE), sd(casen$hijos, na.rm = TRUE)),
+  Mediana = c(median(casen$edad, na.rm = TRUE), median(casen$hijos, na.rm = TRUE)),
+  P25 = c(quantile(casen$edad, 0.25, na.rm = TRUE), quantile(casen$hijos, 0.25, na.rm = TRUE)),
+  P75 = c(quantile(casen$edad, 0.75, na.rm = TRUE), quantile(casen$hijos, 0.75, na.rm = TRUE)),
+  Min = c(min(casen$edad, na.rm = TRUE), min(casen$hijos, na.rm = TRUE)),
+  Max = c(max(casen$edad, na.rm = TRUE), max(casen$hijos, na.rm = TRUE)),
+  N_Valido = c(sum(!is.na(casen$edad)), sum(!is.na(casen$hijos)))
+) %>%
+  mutate(across(where(is.numeric), ~round(.x, 1)))
+
+tabla_continuas %>%
+  kbl(caption = "Tabla 1: Descriptivos de variables continuas") %>%
+  kable_styling(bootstrap_options = c("hover", "bordered"))
+
+# IC para Edad
+t.test(casen$edad, conf.level = 0.95)
+```
+_Tabla 1. Medidas de tendencia central, dispersión y posición para la edad e hijos tenidos._
+
+Respecto a las variables continuas, la edad de los encuestados presenta una distribución amplia y heterogénea. La media de edad en la muestra es de 46.4 años (DE = 19.5; SE = 0.045), lo que indica que los casos se alejan en promedio casi 20 años de la media. La mediana es de 46 años y la mitad central de la muestra se concentra entre los 30 y 62 años (P25 y P75). El rango etario abarca desde los 15 hasta los 107 años. Al estimar el intervalo de confianza al 95%, se establece que la edad promedio poblacional se encuentra entre 46.34 y 46.52 años.
+
+En cuanto a los hijos tenidos, la tendencia central es baja. La media es de 1.7 hijos (DE = 1.7), con una mediana de 2 hijos. El 25% de la muestra no tiene hijos (P25 = 0) y el 75% tiene 3 o menos (P75 = 3), aunque existe un caso máximo de 23 hijos. Este análisis se realizó sobre un N válido de 181.309 personas.
+
+### Variables Categóricas
+``` {r}
+#| label: Variables categóricas.
+#| code-fold: true
+#| code-summary: "Mostrar código"
+# TABLA 2: Descriptivos de categóricas
+casen %>%
+  select(sexo, pareja, nivel_educacional, trabajo_domestico_ex) %>%
+  mutate(
+    sexo = as.character(factor(sexo, levels = c(1, 2), labels = c("Hombre", "Mujer"))),
+    pareja = as.character(factor(pareja, levels = c(0, 1), labels = c("Sin Pareja", "Con Pareja"))),
+    nivel_educacional = as.character(nivel_educacional), 
+    trabajo_domestico_ex = as.character(factor(trabajo_domestico_ex, levels = c(0, 1), labels = c("No realiza TDE", "Realiza TDE")))
+  ) %>%
+  pivot_longer(everything(), names_to = "Variable", values_to = "Categoria") %>%
+  count(Variable, Categoria) %>%
+  group_by(Variable) %>%
+  mutate(Porcentaje = round((n / sum(n)) * 100, 1)) %>%
+  kbl(caption = paste0("Tabla 2: Frecuencias de variables categóricas (N = ", N_total, ")")) %>%
+  kable_styling(bootstrap_options = c("hover", "bordered"))
+
+# IC para TDE
+prop.test(table(casen$trabajo_domestico_ex)["1"], nrow(casen), conf.level = 0.95)
+```
+_Tabla 2. Frecuencias absolutas y relativas de las variables categóricas._
+
+La composición de la muestra por sexo evidencia una mayoría de mujeres. Del total de 181.309 casos, el 53.3% corresponde a mujeres, mientras que el 46.7% son hombres. En relación con el estado civil, la distribución es bastante equilibrada: el 48.8% de los encuestados declara tener pareja, mientras que el 51.2% se encuentra sin pareja.
+
+En relación con el nivel educacional, se observa una alta concentración en la educación escolar. El 45.1% de la muestra declara que su último nivel educacional fue la educación media, seguido de un 21.2% que alcanzó el nivel profesional (universitario) y un 19.9% que llegó a la educación básica. Un porcentaje menor (10.9%) cuenta con estudios técnicos.
+
+Finalmente, la prevalencia de Trabajo Doméstico Exclusivo (TDE) es baja a nivel general. Solo el 9.2% de la muestra (16.769 casos) declara realizar TDE, frente a un 90.8% que no lo realiza. Al estimar el intervalo de confianza al 95%, se puede afirmar que el porcentaje de personas que realizan TDE en la población se encuentra entre el 9.1% y el 9.3%.
+
+## Análisis Bivariado
+Siguiendo al objetivo de nuestra investigación, buscamos definir si existe o no relación entre el realizar trabajo doméstico exclusivo (_desde ahora TDE_) y una serie de variables que -a criterio y justificación del equipo de investigación- son de importancia social. Estas variables son la edad, los hijos tenidos, el último nivel educativo asistido, el tener o no pareja, y el sexo biológico. Para realizar su comparación se dispuso de dos pasos: (I) la visualización mediante gráficos de densidad, gráficos de columnas y una tabla de contingencia; y (II) el uso de coeficientes de correlación para estimar su magnitud y distintas pruebas estadísticas para calcular su significancia estadística.
+
+### Visualización de Asociaciones
+Para visualizar las dos primeras variables continuas se utilizaron gráficos de densidad:
+``` {R}
+#| label: Visualizando edad.
+#| code-fold: true
+#| code-summary: "Mostrar código"
+# Visualizando la correlación con edad.
+# -------------------------------------
+ggplot( # Creando un gráfico de densidad utilizando la función de Kernel.
+    data = casen,
+    mapping = aes(x = edad, fill = factor(trabajo_domestico_ex))
+) +
+geom_density(
+    alpha = 0.4, # Trasparencia del relleno.
+    bw = 1 # Suavizado a 1 año de edad (básicamente sin suavizado).
+) +
+geom_density(
+    mapping = aes(y = after_stat(density)),
+    fill = NA,
+    color = "#9D86AD",
+    linewidth = 1,
+    bw = 1
+) +
+labs(
+    x = "Edad",
+    y = "Densidad de Probabilidad",
+    fill = "Trabajo Doméstico Exclusivo"
+) +
+scale_fill_discrete( # Nombres de la Dicotómica.
+  labels = c("No realiza", "Realiza")
+) +
+scale_x_continuous( # Escala del Eje X.
+    breaks = seq(0, 110, by = 5)
+) +
+theme_minimal() # Fondo mucho más ameno.
+```
+_Figura 2. Densidad de casos por edad en TDE y la muestra._
+
+Respecto a la relación con la variable de edad, se denota a primera vista una asociación positiva que se acentúa hacia los 50 años, llega a un máximo alrededor de los 60 años y luego cae estrepitosamente volviéndose una asociación negativa hasta el final de la escala. La distribución de densidad se diferencia notablemente de la formada por el total de la muestra (_línea lila_) y de quienes no realizan TDE. Sin embargo, la subida y la bajada se compensarán en gran medida a la hora de calcular un coeficiente de regresión lineal como pearson, de forma que se utilizará en su lugar la V de Cramer y la prueba de Fisher.
+``` {R}
+#| label: Visualización hijos.
+#| code-fold: true
+#| code-summary: "Mostrar código"
+# Visualizando trabajo doméstico exclusivo e hijos.
+# ------------------------------------------------
+ggplot( # Creando un gráfico de densidad utilizando la función de Kernel.
+    data = na.omit(casen), # Omitiendo casos nulos de "hijos".
+    mapping = aes(x = hijos, fill = factor(trabajo_domestico_ex))
+) +
+geom_density(
+    alpha = 0.4, # Trasparencia del relleno.
+    bw = 1 # Suavizado a 1 año de edad (básicamente sin suavizado).
+) +
+geom_density(
+    mapping = aes(y = after_stat(density)),
+    fill = NA,
+    color = "#9D86AD",
+    linewidth = 1,
+    bw = 1
+) +
+labs(
+    x = "Hijos Tenidos",
+    y = "Densidad de Probabilidad",
+    fill = "Trabajo Doméstico Exclusivo"
+) +
+scale_fill_discrete( # Nombres de la Dicotómica.
+  labels = c("No realiza", "Realiza")
+) +
+theme_minimal() # Fondo mucho más ameno.
+```
+_Figura 3. Densidad de casos por hijos tenidos en TDE y la muestra._
+
+En cuanto a la relación con la variable de hijos tenidos, la distribución es poco conclusa. A primera vista es posible destacar una aparente relación positiva, pero con poca idea de su magnitud.
+``` {R}
+#| label: Visualización nivel educacional.
+#| code-fold: true
+#| code-summary: "Mostrar código"
+# Visualizando trabajo doméstico exclusivo y nivel educativo.
+# ------------------------------------------------
+prevalencia <- casen %>%
+group_by(nivel_educacional) %>%
+summarise( # Obteniendo prevalencia por nivel educacional.
+    total_trabajo = sum(trabajo_domestico_ex == 1), # Cantidad de observaciones en trabajo.
+    total_muestra = n() # Cantidad de observaciones en muestra.
+) %>%
+mutate(
+    distr_trabajo = total_trabajo / sum(total_trabajo), # Densidad de observaciones en trabajo.
+    distr_muestra = total_muestra / sum(total_muestra) # Densidad de observaciones en muestra.
+)
+
+pivot_longer(
+    data = prevalencia,
+    cols = c(distr_trabajo, distr_muestra),
+    names_to = "grupo",
+    values_to = "porcentaje"
+) %>%
+ggplot( # Creando un gráfico de columnas agrupadas.
+    mapping = aes(
+        x = factor(nivel_educacional),
+        y = porcentaje,
+        fill = grupo
+    )
+) + 
+geom_col(
+    position = "dodge"
+) +
+scale_y_continuous(
+    labels = scales::label_percent() # En porcentaje.
+) +
+scale_x_discrete(
+    labels = c(
+        "Ninguno",
+        "Sala cuna",
+        "Jardín Infantil",
+        "Prekínder-Kínder",
+        "Educación Básica",
+        "Educación Media",
+        "Técnico",
+        "Profesional",
+        "Magíster",
+        "Doctorado"
+    )
+) +
+scale_fill_manual(
+    values = c(
+        distr_trabajo = "#75BFC2",
+        distr_muestra = "#F58C76"
+    ),
+    labels = c("Muestra", "TDE")
+) +
+labs(
+    x = "Nivel Educativo",
+    y = "Prevalencia de Trabajo Doméstico Exclusivo",
+    fill = "Grupos de Comparación"
+) +
+theme_minimal() +
+theme(
+    axis.text.x = element_text(
+        angle = 45, # Rotar el texto 45°
+        hjust = 1
+    )
+)
+```
+_Figura 4. Comparación de Nivel Educativo en Muestra y TDE._
+
+Al visualizar la relación con el nivel educativo encontramos una diferencia entre las personas que realizan TDE y el resto de la muestra, pero de forma anómala. Lo que se aprecia en realidad no es una relación lineal (_razón por la cual coeficientes lineales o monotónicos como pearson o spearman no funcionarán_), sino una concentración inusual de un gran número de personas que realizan TDE y asistieron a máximo la educación media. Debido a ello se utilizará posteriormente a la prueba de Fisher y la V de Cramer para estimar su significancia y magnitud, ya que la asociación viene de la concentración inusual y no de la linealidad.
+``` {R}
+#| label: Visualización pareja.
+#| code-fold: true
+#| code-summary: "Mostrar código"
+# Visualizando trabajo doméstico exclusivo y pareja.
+# --------------------------------------------------
+ggplot(
+    data = casen,
+    mapping = aes(
+        x = factor(
+            x = pareja,
+            levels = c(0, 1),
+            labels = c("Sin Pareja", "Con Pareja")
+        ), # Sexo categórica.
+        fill = factor(trabajo_domestico_ex) # TDE categórica.
+    )
+) +
+geom_bar(
+    position = "fill" # Barras al 100%
+) +
+labs(
+    x = "Pareja",
+    y = "Distribución Porcentual",
+    fill = "Trabajo Doméstico Exclusivo"
+) +
+scale_y_continuous(
+    labels = scales::label_percent() # Etiquetas de porcentaje desde decimales.
+) +
+scale_fill_manual(
+    values = c(
+        "0" = "#F58C76",
+        "1" = "#75BFC2"
+    ),
+    labels = c(
+        "0" = "No realiza TDE",
+        "1" = "Realiza TDE"
+    )
+) +
+geom_text(
+    mapping = aes( # Etiquetas de porcentaje. Divide frecuencias por total de barra.
+        label = scales::percent(after_stat(count / ave(count, x, FUN = sum)))
+    ),
+    stat = "count", # Genera el estadístico count.
+    position = position_fill(vjust = 0.5) # Deslinea por 0.5 .
+) +
+theme_minimal()
+```
+_Figura 5. Proporción de TDE por pareja._
+
+La variable dicotómica de tener pareja parece estar en relación con quienes terminan dedicándose a TDE. En forma general la muestra tiende más a esta dedicación si tienen pareja en contraste a si no la tienen.
+``` {R}
+#| label: Visualización sexo.
+#| code-fold: true
+#| code-summary: "Mostrar código"
+# Visualizando trabajo doméstico exclusivo y sexo.
+# ------------------------------------------------
+ggplot(
+    data = casen,
+    mapping = aes(
+        x = factor( # Sexo categórica.
+            x = sexo,
+            levels = c(1, 2),
+            labels = c("Masculino", "Femenino")
+        ),
+        fill = factor(trabajo_domestico_ex) # TDE categórica.
+    )
+) +
+geom_bar(
+    position = "fill" # Barras al 100%
+) +
+labs(
+    x = "Sexo",
+    y = "Distribución Porcentual",
+    fill = "Trabajo Doméstico Exclusivo"
+) +
+scale_y_continuous(
+    labels = scales::label_percent() # Etiquetas de porcentaje desde decimales.
+) +
+scale_fill_manual(
+    values = c(
+        "0" = "#F58C76",
+        "1" = "#75BFC2"
+    ),
+    labels = c(
+        "0" = "No realiza TDE",
+        "1" = "Realiza TDE"
+    )
+) +
+geom_text(
+    mapping = aes( # Etiquetas de porcentaje. Divide frecuencias por total de barra.
+        label = scales::percent(after_stat(count / ave(count, x, FUN = sum)))
+    ),
+    stat = "count", # Genera el estadístico count.
+    position = position_fill(vjust = 0.5) # Deslinea por 0.5 .
+) +
+theme_minimal()
+```
+_Figura 6. Proporción de TDE por sexo._
+
+Finalmente la relación con la variable sexo es incluso más llamativa. Es posible apreciar una clara desproporción hacia el sexo femenino, de forma que se verá una asociación de magnitud considerable. Además la extraña similud entre la prevalencia femenina y la prevalencia de quienes tienen pareja lleva a la pregunta de si están relacionadas, y por ello se generó la siguiente tabla cruzada:
+``` {R}
+#| label: Tabla cruzada sexo-pareja.
+#| code-fold: true
+#| code-summary: "Mostrar código"
+# Generando tabla de contingencia entre pareja y sexo.
+# ----------------------------------------------------
+pasex <- casen %>%
+group_by( # Agrupar por sexo y pareja.
+    factor(
+        x = sexo,
+        levels = c(1, 2),
+        labels = c("Hombre", "Mujer")
+    ),
+    factor(
+        x = pareja,
+        levels = c(0, 1),
+        labels = c("Sin Pareja", "Con Pareja")
+    )
+) %>% 
+summarise( # Resumir para obtener el total por grupo, el TDE y la prevalencia.
+    total = n(),
+    TDE = sum(trabajo_domestico_ex == 1),
+    prevalencia_d = TDE / total,
+    prevalencia_p = paste(round(prevalencia_d * 100, digits = 2), "%", sep = ""),
+    .groups = "drop" # Deshacer los grupos.
+)
+
+data.frame( # Creando tabla de contingencia.
+    filas = c("Hombre", "Mujer"), # Primera columna es sexo.
+    pareja_sin = c(pasex$prevalencia_p[1], pasex$prevalencia_p[3]), # Segunda columna es sin pareja.
+    pareja_con = c(pasex$prevalencia_p[2], pasex$prevalencia_p[4]) # Tercera columna es con pareja.
+) %>%
+kbl(
+    col.names = c("Sexo", "Sin Pareja", "Con Pareja"),
+    align = "c"
+) %>%
+kable_styling(
+    bootstrap_options = c("hover", "bordered", "striped")
+) %>%
+add_header_above(
+    header = c(" " = 1, "Pareja" = 2)
+)
+```
+_Tabla cruzada que genera cuatro grupos entre sexo y pareja. Los porcentajes corresponden a la prevalencia de TDE cada uno de los grupos._
+
+Como es posible verificar, la aparente asociación general entre TDE y tener pareja está -en realidad- altamente influenciada por las mujeres con pareja, seguidas además de las mujeres sin pareja. De hecho en hombres la asociación no solo parece ser más débil, sino que es la inversa: los hombres sin pareja suelen dedicarse más a TDE que los con pareja.
+
+### Magnitud y Significancia
+Habiendo explorado las visualizaciones, ahora podemos seguir con los coeficientes de correlación y las pruebas de significancia. Para medir la magnitud de las asociaciones se utilizó la V de Cramer en las variables de edad, nivel educativo, pareja y sexo, esto debido a que su correlación no es lineal; y el coeficiente de Pearson para la variable de hijos, debido a que de forma general si lo es. Para la significancia por otro lado se aplicó la prueba de Fisher a la edad y el nivel educativo, ya que los valores esperados de Chi-Cuadrado son bajos; para las variables de pareja y sexo se aplicó una prueba de Chi-Cuadrado clásica, y para la variable hijos Pearson utiliza por defecto la prueba t.
+``` {R}
+#| label: Tabla de correlación.
+#| code-fold: true
+#| code-summary: "Mostrar código"
+# Generando tabla de correlación.
+# --------------------------------
+
+# Dicotómica-Continua: Simulación de Monter Carlo y V de Cramer por valores esperados demasiado bajos.
+edad_sig <- fisher.test(casen$trabajo_domestico_ex, casen$edad, simulate.p.value = TRUE, B = 10000)
+edad_cor <- cramerV(table(casen$trabajo_domestico_ex, casen$edad))
+# Dicotómica-Continua: Pearson Punto Biserial.
+hijos_cor <- cor.test(casen$trabajo_domestico_ex, casen$hijos, method = "pearson")
+# Dicotómica-Ordinal: Simulación de Monte Carlo y V de Cramer por valores esperados demasiado bajos.
+educ_sig <- fisher.test(casen$trabajo_domestico_ex, casen$nivel_educacional, simulate.p.value = TRUE, B = 10000)
+educ_cor <- cramerV(table(casen$trabajo_domestico_ex, casen$nivel_educacional))
+# Dicotómica-Dicotómica: Chi Cuadrado y V de Cramer.
+pareja_sig <- chisq.test(casen$trabajo_domestico_ex, casen$pareja)
+pareja_cor <- cramerV(table(casen$trabajo_domestico_ex, casen$pareja))
+# Dicotómica-Dicotómica: Chi Cuadrado y V de Cramer.
+sexo_sig <- chisq.test(casen$trabajo_domestico_ex, casen$sexo)
+sexo_cor <- cramerV(table(casen$trabajo_domestico_ex, casen$sexo))
+
+data.frame(
+    variable = c( # Variable correlacionada.
+        "Edad",
+        "Hijos",
+        "Nivel Educativo",
+        "Pareja",
+        "Sexo"
+    ),
+    correlación = c( # Correlación estimada.
+        edad_cor,
+        hijos_cor[["estimate"]],
+        educ_cor,
+        pareja_cor,
+        sexo_cor
+    ),
+    valor_p = c( # Valor P (para significancia).
+        edad_sig[["p.value"]] %>% { if_else(. < 0.00000001, "< 0.00000001", as.character(round(., digits = 8))) },
+        hijos_cor[["p.value"]] %>% { if_else(. < 0.00000001, "< 0.00000001", as.character(round(., digits = 8))) },
+        educ_sig[["p.value"]] %>% { if_else(. < 0.00000001, "< 0.00000001", as.character(round(., digits = 8))) },
+        pareja_sig[["p.value"]] %>% { if_else(. < 0.00000001, "< 0.00000001", as.character(round(., digits = 8))) },
+        sexo_sig[["p.value"]] %>% { if_else(. < 0.00000001, "< 0.00000001", as.character(round(., digits = 8))) }
+    ),
+    grados_libertad = c( # Grados de libertad (para magnitud)
+        "No Aplica",
+        hijos_cor[["parameter"]],
+        "No Aplica",
+        pareja_sig[["parameter"]],
+        sexo_sig[["parameter"]]
+    ),
+    método = c( # Método estadístico utilizado.
+        edad_sig[["method"]],
+        hijos_cor[["method"]],
+        educ_sig[["method"]],
+        pareja_sig[["method"]],
+        sexo_sig[["method"]]
+    )
+) %>%
+kbl(
+    align = "c",
+    col.names = c("Variable", "Correlación", "Valor P", "GL", "Método"),
+    format.args = list(scientific = FALSE)
+) %>%
+column_spec(
+    column = 3,
+    extra_css = "white-space:nowrap;" # Tercera columna ocupa solo una linea.
+) %>%
+kable_styling(
+    bootstrap_options = c("hover", "bordered")
+)
+```
+
+Desde un análisis general podemos concluir que todas las asociaciones son significativas con α < 0.01, de manera que es altamente improbable el haber obtenido una muestra sesgada. En cuanto a su magnitud, se utilizarán los criterios de Cohen (1988) en todas las correlaciones debido a tres motivos: (I) otorgan una base adecuada en ciencias sociales, (II) TDE es una variable dicotómica y (III) son generalmente aceptados en la comunidad científica para medir magnitud de correlaciones sociales. Estos criterios son:
+``` {R}
+#| label: Criterios de Cohen.
+#| code-fold: true
+#| code-summary: "Mostrar código"
+#| echo: FALSE
+# Criterios de Cohen.
+# -------------------
+data.frame(
+    Intervalo = c("0.10-0.29", "0.30-0.49", "0.50-1.00"),
+    Criterio = c("Pequeño", "Mediano", "Grande")
+) %>%
+kbl(
+    align = "c",
+    col.names = c("Intervalo", "Criterio")
+) %>%
+kable_styling(
+    bootstrap_options = c("hover", "bordered")
+) %>%
+add_header_above(
+    header = c("Criterios de Cohen" = 2)
+)
+```
+
+#### Edad
+Empezando por la correlación con la variable de edad, su magnitud según la V de Cramer es pequeña pero existente y su significancia según la prueba de Fisher es del 99.9%. Es decir que las personas dedicadas al TDE suelen ser de mayor edad, y como revisamos anteriormente en el gráfico se aprecia que tienden a concentrarse alrededor de los 60 años. De esta forma es una concentración etaria importante que se desvía de lo esperado sin correlación, pese a que no tiene linealidad.
+``` {R}
+#| label: Correlación edad.
+#| code-fold: true
+#| code-summary: "Mostrar código"
+# Calculando correlación y significancia.
+# --------------------------------
+edad_sig <- fisher.test(casen$trabajo_domestico_ex, casen$edad, simulate.p.value = TRUE, B = 10000)
+edad_cor <- cramerV(table(casen$trabajo_domestico_ex, casen$edad))
+
+# Creando Tabla.
+# --------------
+data.frame(
+    variable = c( # Variable correlacionada.
+        "Edad"
+    ),
+    correlación = c( # Correlación estimada.
+        unname(edad_cor)
+    ),
+    valor_p = c( # Valor P (para significancia).
+        edad_sig[["p.value"]] %>% { if_else(. < 0.00000001, "< 0.00000001", as.character(round(., digits = 8))) }
+    ),
+    método_cor = c(
+        "Cramér's V"
+    ),
+    método_sig = c(
+        edad_sig[["method"]]
+    )
+) %>%
+kbl(
+    align = "c",
+    col.names = c("Variable", "Correlación", "Valor P", "Coeficiente", "Prueba"),
+    format.args = list(scientific = FALSE)
+) %>%
+column_spec(
+    column = 3,
+    extra_css = "white-space:nowrap;" # Tercera columna ocupa solo una linea.
+) %>%
+kable_styling(
+    bootstrap_options = c("hover", "bordered")
+)
+```
+
+#### Hijos Tenidos
+Según el coeficiente de pearson la asociación con los hijos tenidos es positiva y muy pequeña, así como es significativa al 99.9% según la prueba t de Student con un intervalo de confianza que no incluye al 0 ni tampoco a otra magnitud de asociación. La realización de TDE sí parece relacionarse ligeramente con los hijos que la persona ha concebido, pero no es particularmente importante. Además también es cierto que la variable no está contando hijos que _actualmente residen_ en el hogar, sino simplemente _tenidos_ en plural; así que tampoco es muy precisa en ese aspecto. Sin embargo la tendencia si es en general lineal, de forma que fue medida adecuadamente por el coeficiente.
+``` {R}
+#| label: Correlación hijos.
+#| code-fold: true
+#| code-summary: "Mostrar código"
+# Calculando correlación y significancia.
+# --------------------------------
+hijos_cor <- cor.test(casen$trabajo_domestico_ex, casen$hijos, method = "pearson")
+
+# Creando Tabla.
+# --------------
+data.frame(
+    variable = c( # Variable correlacionada.
+        "Hijos"
+    ),
+    correlación = c( # Correlación estimada.
+        unname(hijos_cor[["estimate"]])
+    ),
+    valor_p = c( # Valor P (para significancia).
+        hijos_cor[["p.value"]] %>% { if_else(. < 0.00000001, "< 0.00000001", as.character(round(., digits = 8))) }
+    ),
+    intervalo_inferior = c(
+        hijos_cor[["conf.int"]][1]
+    ),
+    intervalo_superior = c(
+        hijos_cor[["conf.int"]][2]
+    ),
+    método_cor = c(
+        hijos_cor[["method"]]
+    ),
+    método_sig = c(
+        "Student's t-test"
+    )
+) %>%
+kbl(
+    align = "c",
+    col.names = c("Variable", "Correlación", "Valor P", "Inferior", "Superior", "Coeficiente", "Prueba"),
+    format.args = list(scientific = FALSE)
+) %>%
+column_spec(
+    column = 3,
+    extra_css = "white-space:nowrap;" # Tercera columna ocupa solo una linea.
+) %>%
+kable_styling(
+    bootstrap_options = c("hover", "bordered")
+) %>%
+add_header_above(
+    c(" " = 3, "Intervalo de Confianza" = 2, " " = 2)
+)
+```
+#### Nivel Educativo
+En tercer lugar yace la correlación con el nivel educativo, cuya magnitud según la V de Cramer es pequeña y su significancia según la prueba de fisher es de 99.9%. Como se apreció en la visualización existe una desproporción importante en las personas bajo TDE cuyo último nivel asistido fue enseñanza media. Esa desproporción viene en detrimento de quienes asistieron por última vez a una educación profesional pero -curiosamente- no de quienes asistieron a educación técnica. De esta manera si sabemos que una persona de la muestra asistió a la educación profesional, esta tiene menos probabilidades de realizar TDE que el promedio general de la muestra.
+``` {R}
+#| label: Correlación nivel educativo.
+#| code-fold: true
+#| code-summary: "Mostrar código"
+# Calculando correlación y significancia.
+# --------------------------------
+educ_sig <- fisher.test(casen$trabajo_domestico_ex, casen$nivel_educacional, simulate.p.value = TRUE, B = 10000)
+educ_cor <- cramerV(table(casen$trabajo_domestico_ex, casen$nivel_educacional))
+
+# Creando Tabla.
+# --------------
+data.frame(
+    variable = c( # Variable correlacionada.
+        "Nivel Educativo"
+    ),
+    correlación = c( # Correlación estimada.
+        unname(educ_cor)
+    ),
+    valor_p = c( # Valor P (para significancia).
+        educ_sig[["p.value"]] %>% { if_else(. < 0.00000001, "< 0.00000001", as.character(round(., digits = 8))) }
+    ),
+    método_cor = c(
+        "Cramér's V"
+    ),
+    método_sig = c(
+        educ_sig[["method"]]
+    )
+) %>%
+kbl(
+    align = "c",
+    col.names = c("Variable", "Correlación", "Valor P", "Coeficiente", "Prueba"),
+    format.args = list(scientific = FALSE)
+) %>%
+column_spec(
+    column = 3,
+    extra_css = "white-space:nowrap;" # Tercera columna ocupa solo una linea.
+) %>%
+kable_styling(
+    bootstrap_options = c("hover", "bordered")
+)
+``` 
+#### Pareja
+En cuanto a la correlación con tener pareja, la magnitud en V de Cramer es pequeña y la significancia según la prueba de Chi-Cuadrado es del 99.9%. Sin embargo, este coeficiente promedio de toda la muestra podría estar sesgado por sexo, tal y como vimos en la última tabla cruzada de la visualización. Para revelar aquellos sesgos internos del indicador se hizo una separación de la muestra por sexo en dos grupos distintos (Hombre y Mujer), a los cuales se aplicó la prueba de Chi Cuadrado y el coeficiente de la V de Cramer por separado. Los resultados se presentan en la última tabla:
+``` {R}
+#| label: Correlación pareja.
+#| code-fold: true
+#| code-summary: "Mostrar código"
+# Calculando correlación y significancia.
+# --------------------------------
+pareja_sig <- chisq.test(casen$trabajo_domestico_ex, casen$pareja)
+pareja_cor <- cramerV(table(casen$trabajo_domestico_ex, casen$pareja))
+
+# Creando Tabla.
+# --------------
+data.frame(
+    variable = c( # Variable correlacionada.
+        "Pareja"
+    ),
+    correlación = c( # Correlación estimada.
+        unname(pareja_cor)
+    ),
+    valor_p = c( # Valor P (para significancia).
+        pareja_sig[["p.value"]] %>% { if_else(. < 0.00000001, "< 0.00000001", as.character(round(., digits = 8))) }
+    ),
+    método_cor = c(
+        "Cramér's V"
+    ),
+    método_sig = c(
+        pareja_sig[["method"]]
+    )
+) %>%
+kbl(
+    align = "c",
+    col.names = c("Variable", "Correlación", "Valor P", "Coeficiente", "Prueba"),
+    format.args = list(scientific = FALSE)
+) %>%
+column_spec(
+    column = 3,
+    extra_css = "white-space:nowrap;" # Tercera columna ocupa solo una linea.
+) %>%
+kable_styling(
+    bootstrap_options = c("hover", "bordered")
+)
+```
+
+
+``` {R}
+#| label: Correlación pareja diferenciada por sexo.
+#| code-fold: true
+#| code-summary: "Mostrar código"
+# Generando tabla de correlación de pareja diferenciada por sexo.
+# ---------------------------------------------------------------
+casen_hombre <- filter( # Filtrar por hombres.
+    .data = casen,
+    sexo == 1
+)
+
+casen_mujer <- filter( # Filtrar por mujeres.
+    .data = casen,
+    sexo == 2
+)
+
+# Correlación pareja hombre.
+h_pareja_sig <- chisq.test(casen_hombre$trabajo_domestico_ex, casen_hombre$pareja)
+h_pareja_cor <- cramerV(table(casen_hombre$trabajo_domestico_ex, casen_hombre$pareja))
+# Correlación pareja mujer.
+m_pareja_sig <- chisq.test(casen_mujer$trabajo_domestico_ex, casen_mujer$pareja)
+m_pareja_cor <- cramerV(table(casen_mujer$trabajo_domestico_ex, casen_mujer$pareja))
+
+data.frame(
+    sexo = c(
+        "Hombre",
+        "Mujer"
+    ),
+    correlación = c(
+        h_pareja_cor,
+        m_pareja_cor
+    ),
+    valor_p = c(
+        h_pareja_sig[["p.value"]] %>% { if_else(. < 0.00000001, "< 0.00000001", as.character(.)) },
+        m_pareja_sig[["p.value"]] %>% { if_else(. < 0.00000001, "< 0.00000001", as.character(.)) }
+    ),
+    tamaño = c(
+        dim(casen_hombre)[1],
+        dim(casen_mujer)[1]
+    ),
+    método = c(
+        "Chi Cuadrado + V de Cramer",
+        "Chi Cuadrado + V de Cramer"
+    )
+) %>%
+kbl(
+    align = "c",
+    col.names = c("Sexo", "Correlación", "Valor P", "N", "Método"),
+    format.args = list(scientific = FALSE)
+) %>%
+kable_styling(
+    bootstrap_options = c("hover", "bordered")
+)
+```
+
+La tabla nos muestra que efectivamente el coeficiente está sesgado por sexo. Para las mujeres existe una correlación casi mediana entre tener pareja y practicar TDE, mientras que los hombres apenas tienen una correlación despreciable (aunque ambas igualmente significativas al 99.9%), pese a tener un tamaño muestral similar al de las mujeres. Además desde la visualización se deduce que la correlación de los hombres es negativa, mientras que la de las mujeres es positiva. Esto se traduce en que es mucho más común que una mujer con pareja se dedique a TDE que una sin pareja, mientras que para los hombres varía desde ser insignificante hasta ser menos probable que realicen TDE si tienen pareja a si no la tienen.
+
+#### Sexo
+Finalmente la correlación con el sexo biológico tiene una magnitud pequeña-mediana según la V de Cramer, siendo ligeramente mayor a la combinada de sexo y pareja; además es estadísticamente significativa al 99.9% según la prueba de Chi-cuadrado. Con 1 siendo "hombre" y 2 siendo "mujer", la correlación significa que las personas que realizan TDE suelen ser mujeres. Esto se expresó claramente en la visualización mediante barras apiladas que realizamos anteriormente.
+``` {R}
+#| label: Correlación sexo.
+#| code-fold: true
+#| code-summary: "Mostrar código"
+# Calculando correlación y significancia.
+# --------------------------------
+sexo_sig <- chisq.test(casen$trabajo_domestico_ex, casen$sexo)
+sexo_cor <- cramerV(table(casen$trabajo_domestico_ex, casen$sexo))
+
+# Creando Tabla.
+# --------------
+data.frame(
+    variable = c( # Variable correlacionada.
+        "Sexo"
+    ),
+    correlación = c( # Correlación estimada.
+        unname(sexo_cor)
+    ),
+    valor_p = c( # Valor P (para significancia).
+        sexo_sig[["p.value"]] %>% { if_else(. < 0.00000001, "< 0.00000001", as.character(round(., digits = 8))) }
+    ),
+    método_cor = c(
+        "Cramér's V"
+    ),
+    método_sig = c(
+        sexo_sig[["method"]]
+    )
+) %>%
+kbl(
+    align = "c",
+    col.names = c("Variable", "Correlación", "Valor P", "Coeficiente", "Prueba"),
+    format.args = list(scientific = FALSE)
+) %>%
+column_spec(
+    column = 3,
+    extra_css = "white-space:nowrap;" # Tercera columna ocupa solo una linea.
+) %>%
+kable_styling(
+    bootstrap_options = c("hover", "bordered")
+)
+```
+
+# Conclusión
+La realización exclusiva de trabajo doméstico se ha asociado a distintas variables durante el análisis, aunque ninguna de estas permiten establecer relaciones causales por sí mismas. Como se mencionó al inicio de este informe, la asociación entre el sexo y la realización de trabajo doméstico es un fenómeno conocido (Instituto Nacional de Estadísticas, 2025), pero en esta investigación logramos encontrar una interseccionalidad con tener o no pareja, de forma que las mujeres con pareja tienen una mayor probabilidad de dedicarse al trabajo doméstico que las sin pareja, aunque no se conocen los mecanismos causales que podrían estar detrás de esta tendencia. También buscamos aplicar otro tipo de variables como el nivel educativo, la edad y los hijos tenidos a lo largo de la vida, cuyos resultados fueron en general mixtos. Para la edad es notable la concentración que se logró ver mediante el gráfico de densidad, es decir la anomalía presente entre los 55 y los 70 años. El nivel educativo presenta otra relación no lineal, concentrando a quienes realizan TDE en la enseñanza media, llamando la atención que -en promedio- la educación técnica no hace diferencia significativa. Finalmente para los hijos tenidos la relación lineal es similar a lo esperado, aunque su magnitud sea pequeña. Llama la atención que la hipótesis nula pueda ser rechazada en todos los casos, probablemente debido a que estas variables están definitivamente relacionadas entre sí. Frente a esa situación se debe juzgar la necesidad de un análisis multivariado, herramienta la cual puede llevar a nuevas conclusiones en este ámbito.
+
+## Referencias
+Addati, L., Cattaneo, U., Esquivel, V., & Valarino, I. (2018). _Care work and care jobs for the future of decent work_. International Labour Office. <https://researchrepository.ilo.org/esploro/outputs/report/Care-work-and-care-jobs-for/995218954802676>
+
+Cohen, J. (1988). _Statistical power analysis for the behavioral sciences (2nd ed.)_. Lawrence Erlbaum Associates. <https://utstat.toronto.edu/~brunner/oldclass/378f16/readings/CohenPower.pdf>
+
+Ministerio de Desarrollo Social y Familia. (2024). _Cuestionario CASEN 2024_.
+
+Ministerio de Desarrollo Social y Familia. (2026a). _Metodología de diseño muestral: CASEN 2024_. <https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/casen/2024/Diseno_Muestral_Casen_2024.pdf>
+
+Ministerio de Desarrollo Social y Familia. (2026b). _Presentación de resultados CASEN 2024_. <https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/casen/2024/Presentacion_de_Resultados_Casen_2024.pdf>
+
+Instituto Nacional de Estadísticas. (2025, 17 de enero). _Las mujeres destinan 02:05 horas más que los hombres a actividades de trabajo no remunerado_. <https://www.ine.gob.cl/sala-de-prensa/prensa/general/noticia/2025/01/17/las-mujeres-destinan-02-05-horas-m%C3%A1s-que-los-hombres-a-actividades-de-trabajo-no-remunerado>

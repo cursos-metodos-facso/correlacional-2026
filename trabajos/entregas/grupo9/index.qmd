@@ -1,0 +1,253 @@
+---
+title: "Acceso a sala cuna según ingresos individuales y sexo en Chile (CASEN 2024)"
+subtitle: "Trabajo Grupo 9 · Estadística Correlacional 2026"
+author:
+  - "Antonia Gómez, Javiera Cerda, Florencia Trimboli, Catalina Jazme, Francisco Rondán"
+date: "2026-12-02"
+date-format: "D MMMM YYYY"
+lang: es
+bibliography: input/bib/referencias.bib
+csl: input/bib/apa.csl
+---
+
+# Resumen {.unnumbered}
+
+::: {.resumen-plantilla}
+*Los cuidados infantiles han consolidado un factor familiar importante en la población chilena, donde las responsabilidades de cuidado de niños constituyen un obstáculo laboral para mujeres y una brecha económica en el acceso al beneficio laboral de sala cuna. El presente trabajo busca conocer la relación entre ingreso individual total, sexo y  recepción del beneficio laboral de sala cuna en Chile. A partir de los datos de la  encuesta CASEN 2024 (con N = 70.684), se aplicaron pruebas de Chi-cuadrado de Pearson, t de Welch y V de Crámer. Los resultados muestran una cobertura global del beneficio de apenas 0,35% de la población asalariada analizada. Se demostró que las personas beneficiarias del acceso a sala cuna presentan un promedio de ingreso individual mayor a quienes no acceden a este ($1.741.659 CLP vs. $943.665 CLP; t = -9,43; p < 0,001; d = -0,6980). Además se evidenció una brecha de género: la proporción de mujeres que acceden a esta prestación es casi diez veces superior a la registrada en hombres (0,67% vs. 0,07%; χ² = 185,01; p < 0,001; V = 0,0510). Finalmente, la relación entre sexo e ingresos sobre la recepción del beneficio queda abierta a futuras investigaciones ya que, dado el alcance bivariado de los análisis estadísticos realizados, este no permite aportar evidencia directa para evaluar. Se concluye que el modelo de beneficio laboral de sala cuna favorece en mayor medida a sectores de trabajo formal y mayores ingresos.*
+:::
+
+
+<!--
+ACTIVACIÓN OPCIONAL DEL FLUJO REPRODUCIBLE
+Una vez que los scripts estén completos y funcionen desde la raíz del proyecto,
+cambiar eval: false por eval: true para ejecutarlos durante el renderizado.
+No activar antes de incorporar los datos y completar los scripts.
+-->
+
+```{r}
+#| label: procesamiento-reproducible
+#| include: false
+#| eval: true
+source("processing/01_preparacion.R")
+source("processing/02_analisis.R")
+```
+
+# Introducción
+
+El cuidado de niños, y la maternidad se ha vuelto un factor crítico en la organización familiar, social y económica. Según se evidencia; en Chile las mujeres de menores ingresos participan menos del mercado laboral, sumado a esto que en los quintiles de menores ingresos hay mayor concentración de jefas de hogar y mayor presencia de niños menores de dos años por hogar @horizontalchile2025salacuna. A partir de esto, se abordará la problemática sobre el acceso a sala cuna, entendiéndose según la Encuesta de Caracterización Socioeconómica Nacional (2022) como la asistencia a centros educacionales parvularios de niños entre 0 y 2 años, además, se incorporará la relación con el ámbito económico. Se señala que las tareas relacionadas al cuidado de niños es de los principales obstáculos para la consolidación de mujeres en el ámbito laboral @cases2026cuidados, de este modo se vuelve importante conocer si los ingresos son una variable que condiciona la forma de crianza y el trabajo doméstico de cuidado.
+
+Según el Ministerio de Desarrollo Social y Familia (2024) en niños y niñas en edades más tempranas se concentra una mayor inasistencia a educación parvularia, donde la mitad de infancias menores de 2 años no accede a educación parvularia formal. Asimismo, se presenta que el 56,4% de los niños y niñas que no asisten a educación parvularia pertenece a los dos primeros quintiles de ingreso económico, mientras que solo el 10,6% corresponde al Quintil V, dejando en evidencia como el acceso a sala cuna se ve condicionado por los ingresos del hogar. Sumado a esto, las autoras Pardo y Opazo (2024), evidencian como niños en situación de pobreza extrema asisten menos que aquellos en situación de pobreza y, de esta forma, quienes no están en pobreza son los que concentran mayor asistencia: quienes provienen de familias con menos recursos asisten en menor proporción a sala cuna.
+
+Por otro lado, en hogares pertenecientes al 60% de menores ingresos, un 55,8% declara no contar con otro adulto, además de la madre, que pueda cuidar al niño o niña durante el día @integra2026memoria, esto se evidencia en cómo el 97% de mujeres que no participan en el mercado laboral lo hace ya que cuentan con responsabilidades permanentes de cuidados infantiles, reflejando cómo deben retirarse de sus empleos para cumplir con la maternidad @clapesuc2024salacuna. 
+
+A pesar de que en Chile se han promulgado proyectos como la sala cuna universal donde obliga a empresas con más de 20 trabajadoras a disponer de salas cunas independientes en el lugar de trabajo, esto sigue relegando a parte de la población; aquellas familias cesantes o con trabajo informal, donde la mayoría en estas situaciones se ubica en los quintiles de menores ingresos, no cuenta con los medios para financiar una sala cuna donde el costo varía entre $360.000 y $570.000, aproximadamente (Pluxee, 2024,@pardo2024universalizacion). 
+
+A partir de los antecedentes revisados este trabajo tiene como objetivo principal analizar de qué manera los ingresos económicos de las familias inciden en el cuidado y acceso a sala cuna de niños de 0 a 2 años, según datos de la encuesta CASEN 2024. Así, se plantean dos hipótesis: 
+
+(H1): Las personas trabajadoras con mayores ingresos individuales presentan una mayor recepción del beneficio laboral de sala cuna en comparación con quienes perciben menores ingresos.
+
+(H2): Existen diferencias según sexo en la recepción del beneficio laboral de sala cuna, esperándose una mayor proporción de acceso entre las mujeres trabajadoras en comparación con hombres.
+
+(H3):  La diferencia según sexo en la recepción del beneficio laboral de sala cuna es mayor en niveles altos de ingresos que en niveles bajos. 
+
+
+# Metodología
+
+
+## Datos
+
+::: {.instruccion-plantilla}
+*Para el desarrollo de esta investigación se utilizaron los datos secundarios provenientes de la Encuesta CASEN 2024, elaborada por el Ministerio de Desarrollo Social y Familia de Chile. Esta encuesta tiene como objetivo principal conocer periódicamente la situación socioeconómica de los hogares y de la población residente en viviendas particulares del país, permitiendo evaluar el impacto de las políticas sociales en ámbitos como ingresos, trabajo, educación y cuidados. Su diseño muestral es probabilístico, estratificado y bietápico, con representatividad a nivel nacional, regional y por zona urbana y rural, siendo aplicada mediante entrevistas presenciales estructuradas a informantes idóneos del hogar.En el procesamiento de la base de datos original, se realizó un proceso de selección y depuración muestral acorde a los objetivos del estudio. Dado que la variable dependiente consulta por la recepción de un beneficio laboral específico (guardería o sala cuna en el empleo durante el mes anterior), la pregunta aplica exclusivamente a la población ocupada asalariada, generando un volumen importante de casos no aplicables respecto del total de personas encuestadas en CASEN 2024. Tras seleccionar las variables de interés, recodificar como valores perdidos (NA) las categorías de no respuesta (-88, -99 y -66) y filtrar los registros con información completa en las tres variables analizadas (y5i_preg, ytotcor y sexo), se obtuvo una submuestra analítica final de $N = 70.684$ casos válidos, sobre la cual se ejecutan todos los análisis descriptivos e inferenciales del presente reporte.*
+:::
+
+## Variables
+
+Para contrastar las hipótesis planteadas en este estudio, se seleccionaron tres variables de la Encuesta de Caracterización Socioeconómica Nacional @mdsf2025casen2024 correspondientes a la variable dependiente y a dos variables independientes. Dado que el fenómeno de estudio refiere a la recepción del beneficio laboral de sala cuna, la muestra fue filtrada para considerar únicamente a los casos con información válida en las tres variables seleccionadas, descartando los valores perdidos por codificación (-88, -99, -66) o por no aplicabilidad de la pregunta (población no asalariada). De este modo, la submuestra final quedó conformada por un total de N = 70.684 personas. Asimismo, siguiendo los criterios de procesamiento estadístico, todas las variables categóricas fueron recodificadas en el sentido del atributo medido de menos a más, asegurando que el valor más alto exprese la mayor presencia de la característica analizada.
+La variable dependiente es la recepción del beneficio de sala cuna o guardería, operacionalizada a partir del ítem “y5i_preg” del cuestionario de CASEN 2014, el cual consulta si la persona trabajadora recibió el beneficio de guardería o sala cuna durante el mes pasado. Esta variable posee un nivel de medición categórico nominal (dicotómico) y fue recodificada de modo que 0 representa la ausencia del atributo (No recibe) y 1 representa su presencia (Sí recibe), excluyendo los casos sin respuesta como valores perdidos (NA).
+La primera variable independiente corresponde a los ingresos, medida a través del ingreso total individual corregido mensual, registrada bajo el código “ytotcor” (denominada “ingreso_ind” en el procesamiento). Esta variable cuenta con un nivel de medición continuo (de razón), expresado en pesos chilenos(CLP) mensuales, donde valores más altos indican una mayor percepción de ingresos individuales.
+La segunda variable independiente es el sexo, obtenida mediante la variable “sexo” del módulo demográfico. Se trata de una variable categórica nominal dicotómica que fue recodificada como variable dummy (sexo_mujer) asignado el valor 0 a “hombre” y 1 a “mujer” con el fin de evaluar brechas de género en el acceso al beneficio. A continuación, la Tabla 1 sintetiza los estadísticos descriptivos básicos de las tres variables incorporadas en el análisis.
+
+
+::: {.tabla-desbordable}
+| Concepto | Variable | Función | Nivel de medición | Categorías o rango | Recodificación |
+|:---|:---|:---|:---|:---|:---|
+| Beneficio de sala cuna o guardería | `y5i_preg` / `sala_cuna` | Variable dependiente | Nominal dicotómica | 0 = No recibe, 1 = Sí recibe | Original (`1 = Sí`, `2 = No`) recodificada de menor a mayor a `0 = No recibe`, `1 = Sí recibe`; códigos perdidos (`-88`, `-99`, `-66`) a `NA` |
+| Ingreso total individual corregido | `ytotcor` / `ingreso_ind` | Variable independiente 1 | Continua (razón, CLP) | Pesos chilenos mensuales (`$`) | Códigos perdidos (`-88`, `-99`, `-66`) a `NA`; conversión numérica (`ingreso_ind_miles = ingreso_ind / 1000`) |
+| Sexo | `sexo` / `sexo_mujer` | Variable independiente 2 | Nominal dicotómica | 0 = Hombre, 1 = Mujer | Original (`1 = Hombre`, `2 = Mujer`) recodificada de menor a mayor a `0 = Hombre`, `1 = Mujer`; códigos perdidos (`-88`, `-99`, `-66`) a `NA` |
+
+: Operacionalización de las variables utilizadas. {#tbl-operacionalizacion}
+:::
+:::
+
+```{r}
+#| label: tbl-descriptivos-basicos
+#| tbl-cap: "Estadísticos descriptivos básicos de las variables utilizadas (CASEN 2024)."
+#| echo: false
+#| warning: false
+#| message: false
+
+library(tidyverse)
+library(kableExtra)
+
+load("output/tables/tablas_reporte.Rdata")
+
+tabla_1 %>%
+  kable(align = c("l", "l", "l", "r")) %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"), full_width = FALSE)
+```
+
+## Métodos
+
+Para el desarrollo de esta investigación se utilizaron los datos secundarios provenientes de la Encuesta CASEN 2024, elaborada por el Ministerio de Desarrollo Social y Familia de Chile. Esta encuesta tiene como objetivo principal conocer periódicamente la situación socioeconómica de los hogares y de la población residente en viviendas particulares del país, permitiendo evaluar el impacto de las políticas sociales en ámbitos como ingresos, trabajo, educación y cuidados. Su diseño muestral es probabilístico, estratificado y bietápico, con representatividad a nivel nacional, regional y por zona urbana y rural, siendo aplicada mediante entrevistas presenciales estructuradas a informantes idóneos del hogar. 
+En el procesamiento de la base de datos original, se realizó un proceso de selección y depuración muestral acorde a los objetivos del estudio. Dado que la variable dependiente consulta por la recepción de un beneficio laboral específico (guardería o sala cuna en el empleo durante el mes anterior), la pregunta aplica exclusivamente a la población ocupada asalariada, generando un volumen importante de casos no aplicables respecto del total de personas encuestadas en CASEN 2024. Tras seleccionar las variables de interés, recodificar como valores perdidos (NA) las categorías de no respuesta (-88,-99 y -66) y filtrar los registros con información completa en las tres variables analizadas (y5i_preg, ytotcor y sexo), se obtuvo una submuestra analítica final de N = 70.684 casos válidos, sobre la cual se ejecutan todos los análisis descriptivos e inferenciales del presente reporte.
+
+
+# Análisis
+
+## Análisis descriptivo
+
+El análisis univariado de las variables categóricas evidencia una marcada asimetría en la cobertura del beneficio laboral de sala cuna dentro de la muestra analizada ($N = 70.684$). Como se observa en la @tbl-desc-categoricas y en el @fig-sala-cuna, apenas un 0,35 % de las personas asalariadas declara recibir el beneficio de sala cuna ($n = 244$; IC 95 % [0,30 % – 0,39 %]), mientras que el 99,65 % restante no accede a esta prestación ($n = 70.440$; IC 95 % [99,61 % – 99,70 %]). Respecto a la distribución por sexo, la submuestra presenta una ligera mayoría masculina, con un 54,17 % de hombres ($n = 38.291$; IC 95 % [53,80 % – 54,54 %]) frente a un 45,83 % de mujeres ($n = 32.393$; IC 95 % [45,46 % – 46,20 %]).
+
+<!-- FIGURA ILUSTRATIVA: eliminar o reemplazar por un gráfico de datos reales antes de entregar. -->
+
+```{r}
+#| label: tbl-desc-categoricas
+#| tbl-cap: "Frecuencias e intervalos de confianza al 95 % para variables categóricas (CASEN, 2024)."
+
+tabla_2 %>%
+  mutate(
+    `Frecuencia (n)` = fmt_num(`Frecuencia (n)`, 0),
+    `Porcentaje (%)` = paste0(fmt_num(`Porcentaje (%)`, 2), "%"),
+    `IC 95% Inferior (%)` = paste0(fmt_num(`IC 95% Inferior (%)`, 2), "%"),
+    `IC 95% Superior (%)` = paste0(fmt_num(`IC 95% Superior (%)`, 2), "%")
+  ) %>%
+  kableExtra::kbl(align = c("l", "l", "r", "r", "r", "r")) %>%
+  kableExtra::kable_styling(bootstrap_options = c("striped", "hover", "condensed"), full_width = FALSE)
+```
+
+```{r}
+#| label: fig-sala-cuna
+#| fig-cap: "Recepción del beneficio laboral de sala cuna (y5i_preg) con intervalos de confianza al 95 % (CASEN, 2024)."
+#| fig-alt: "Gráfico de barras de la recepción de beneficio de sala cuna (no recibe vs. sí recibe) con intervalos de confianza al 95 % en población asalariada según CASEN 2024."
+#| out-width: "88%"
+#| fig-align: center
+
+knitr::include_graphics("output/graphs/grafico_1_sala_cuna.png")
+```
+
+En cuanto a la variable continua de ingreso individual total mensual (ytotcor), los estadísticos presentados en la Tabla 3 reflejan una alta dispersión y asimetría positiva característica de la distribución salarial en Chile. En ingreso promedio de la muestra alcanza los $946.419 CLP (DE = $937.908; IC 95% [$939.505–$953.334]), cifra considerablemente superior a la mediana de $685.000 CLP (RIQ = $519.055), con valores que fluctúan entre un mínimo de $167 CLP y un máximo de $49.586.666 CLP.
+
+```{r}
+#| label: tbl-desc-ingreso
+#| tbl-cap: "Tendencia central, dispersión e IC al 95 % del ingreso individual total en CLP (CASEN, 2024)."
+
+tabla_3 %>%
+  mutate(N = fmt_num(N, 0)) %>%
+  kableExtra::kbl(align = rep("r", 9)) %>%
+  kableExtra::kable_styling(bootstrap_options = c("striped", "hover", "condensed"), full_width = FALSE)
+```
+
+Al explorar descriptivamente la relación bivariada entre ingresos y acceso a sala cuna (Tabla 4 y Gráfico 2), se aprecian diferencias sustantivas entre ambos grupos. Quienes sí reciben el beneficio de sala cuna registran un ingreso individual promedio de $1.741.659 CLP (DE = $1.320.094; IC 95% [$1.575.192– $1.908.125]) y una mediana de $1.294.166 CLP (RIQ = $1.136.771). En contraste, quienes no reciben el beneficio perciben una media de $943.665 CLP (DE = $935.151; IC 95% [$936.759 - $950.571]) y una mediana de $682.320 CLP (RIQ = $516.667). Esto implica que, a nivel descriptivo, las personas beneficiarias casi duplican el ingreso promedio y mediano de quienes no acceden a sala cuna, sin solapamiento entre sus intervalos de confianza.
+
+```{r}
+#| label: tbl-desc-biv-ingreso
+#| tbl-cap: "Ingreso individual total (en CLP) según recepción del beneficio de sala cuna (CASEN, 2024)."
+
+tabla_4 %>%
+  mutate(
+    n = fmt_num(n, 0),
+    `Porcentaje (%)` = paste0(fmt_num(`Porcentaje (%)`, 2), "%")
+  ) %>%
+  kableExtra::kbl(align = c("l", "r", "r", "r", "r", "r", "r", "r", "r")) %>%
+  kableExtra::kable_styling(bootstrap_options = c("striped", "hover", "condensed"), full_width = FALSE)
+```
+
+```{r}
+#| label: fig-ingreso-sala-cuna
+#| fig-cap: "Ingreso individual total según beneficio de sala cuna en miles de CLP mensuales (CASEN, 2024)."
+#| fig-alt: "Diagrama de caja del ingreso individual total en miles de CLP mensuales según recepción de beneficio de sala cuna en CASEN 2024."
+#| out-width: "88%"
+#| fig-align: center
+
+knitr::include_graphics("output/graphs/grafico_2_ingreso_sala_cuna.png")
+```
+
+Finalmente, el cruce descriptivo entre la recepción de sala cuna y el sexo (Tabla 5 y Gráfico 3) muestra una brecha importante en la districución del beneficio. Entre las mujeres, un 0,67% recibe el beneficio de sala cuna (n = 218 de 32.393; IC 95% [0,59%-0,77%]), mientras que entre los hombres la cobertura alcanza solo el 0,07% (n = 26 de 38.291; IC 95% [0,05%-0,10%]). Aunque la cobertura global es baja en ambos grupos, la proporción de mujeres que accede a esta prestación laboral es casi diez veces superior a la de los hombres, lo que es consistente en el diseño institucional del artículo  203 del Código del Trabajo en Chile.
+
+```{r}
+#| label: tbl-desc-biv-sexo
+#| tbl-cap: "Recepción de beneficio de sala cuna según sexo, con porcentajes por fila e IC al 95 % (CASEN, 2024)."
+
+tabla_5 %>%
+  mutate(
+    `Total n` = fmt_num(`Total n`, 0),
+    `Sí recibe (n)` = fmt_num(`Sí recibe (n)`, 0),
+    `No recibe (n)` = fmt_num(`No recibe (n)`, 0),
+    `% Sí recibe` = paste0(fmt_num(`% Sí recibe`, 2), "%"),
+    `IC 95% Inf. (%)` = paste0(fmt_num(`IC 95% Inf. (%)`, 2), "%"),
+    `IC 95% Sup. (%)` = paste0(fmt_num(`IC 95% Sup. (%)`, 2), "%")
+  ) %>%
+  kableExtra::kbl(align = c("l", "r", "r", "r", "r", "r", "r")) %>%
+  kableExtra::kable_styling(bootstrap_options = c("striped", "hover", "condensed"), full_width = FALSE)
+```
+
+```{r}
+#| label: fig-sexo-sala-cuna
+#| fig-cap: "Recepción de beneficio de sala cuna según sexo con intervalos de confianza al 95 % (CASEN, 2024)."
+#| fig-alt: "Gráfico de barras de porcentaje de recepción de beneficio de sala cuna según sexo con intervalos de confianza al 95 % en CASEN 2024."
+#| out-width: "88%"
+#| fig-align: center
+
+knitr::include_graphics("output/graphs/grafico_3_sexo_sala_cuna.png")
+```
+
+## Análisis estadístico bivariado
+
+**Cruce entre variables categóricas.**
+
+Considerar la estimación de coeficientes de correlación y también medidas de asociación para variables categóricas. Esta parte del análisis se relaciona directamente con las hipótesis planteadas. Para esto realizar pruebas de hipótesis estadísticas, estadísticos de tamaño del efecto y tablas de contingencia / cruzadas, siempre considerando el nivel de medición de sus variables.
+En primer lugar, para la evaluación de la relación entre el ingreso individual total mensual y la recepción de beneficio laboral de sala cuna (H1), se ejecutó una prueba t de Student para muestras independientes con corrección de Welch, dado que los grupos presentan tanto un tamaño muestral como una varianza desiguales. Como se detalla en la Tabla 6, existe una diferencia estadísticamente significativa dentro del ingreso promedio entre quienes no reciben el beneficio (M= $1.741.659 CLP), con un estadístico t (243,80) = 9,43 y un valor p < 0,001, el signo negativo del estadístico responde a la dirección del contraste entre la categoría de referencia (0 = no recibe) y la categoría de presencia del atributo (1 = si recibe), confirmando que las personas beneficiarias perciben ingresos sustantivamente mayores, asimismo, la estimación del tamaño del efecto mediante la d de Cohen arroja un valor de d = -0,6980 (IC 95% [-0,855; -0,539]), lo que representa una magnitud de efecto moderada a grande según los criterios convencionales en ciencias sociales. 
+
+```{r}
+#| label: tbl-chi2-sexo
+#| tbl-cap: "Prueba de Chi-cuadrado de Pearson y tamaño del efecto (V de Cramér) para sexo según recepción de sala cuna."
+
+tabla_6_chi2 %>%
+  kableExtra::kbl(align = c("l", "r", "r", "r", "r", "r")) %>%
+  kableExtra::kable_styling(bootstrap_options = c("striped", "hover", "condensed"), full_width = FALSE)
+```
+
+**Relación entre una variable continua y una categórica.**
+
+En segundo lugar, para examinar la asociación entre el sexo de la persona trabajadora y la recepcion del beneficio de sala cuna (H2), variables ambas de nivel nominal dicotomico, se aplico la prueba de independencia de Chi-cuadrado de Pearson (2) junto con el coeficiente V de Cramér. los resultados resumidos en la Tabla 7 evidencian una asociación estadísticamente significativa entre ambas variables (2 (1) = 185,01; p < 0,001), lo cual permite rechazar la hipotesis nula de independencia estadistica entre el sexo y el acceso a la prestacion, No obstante, al evaluar la fuerza de esta relacion, el coeficiente V de Cramér alcanza un valor de 0,0510 (IC 95% [0,045; 1]), indicando un tamaño del efecto débil. Esta baja magnitud responde a la marcada asimetría marginal de la variable dependiente, dado que la cobertura global del beneficio apenas alcanza al 0,35% de la población asalariada analizada.
+
+```{r}
+#| label: tbl-ttest-ingreso
+#| tbl-cap: "Prueba t de Welch y tamaño del efecto (d de Cohen) para ingreso individual según recepción de sala cuna."
+
+tabla_7_ttest %>%
+  kableExtra::kbl(align = c("l", "r", "r", "r", "r", "r", "r", "r")) %>%
+  kableExtra::kable_styling(bootstrap_options = c("striped", "hover", "condensed"), full_width = FALSE)
+```
+
+
+## Discusión de resultados
+
+Los hallazgos que se obtuvieron aportan evidencia empírica relevante respecto a las hipótesis formuladas en la introducción, integrando patrones descriptivos con las pruebas inferenciales ejecutadas.
+Respecto a la primera hipótesis (H1) Los resultados proporcionan evidencia sólida a favor de que las personas trabajadoras con mayores ingresos individuales presentan una mayor recepción del beneficio laboral de sala cuna. La diferencia de casi $798.000 CLP mensuales entre las medias de ambos grupos resulta altamente significativa (p < 0,001) y presenta un tamaño del efecto relevante (d = ,0,6980). Este resultado es coherente con los antecedentes revisados del Ministerio de Desarrollo Social y Familia, 2024; @pardo2024universalizacion, confirmando que el acceso al cuidado infantil formal vinculado al empleo reproduce la estratificación socioeconómica del mercado laboral chileno, Quienes acceden al beneficio se concentran en segmentos asalariados de mayores remuneraciones y mayor formalidad contractual, mientras que los trabajadores de menores ingresos quedan marginados de esta prestación.
+En cuanto a la segunda hipótesis (H2), existe evidencia estadística a favor de la presencia de diferencias según sexo en la recepcion del beneficio laboral de sala cuna (2 = 185,01; p < 0,001), tal como se esperaba, la proporción de mujeres que accede a esta prestación (0.67%) es casi diez veces superior a la registrada entre hombres (0,07%). Sin embargo, la debilidad pronunciada, el alcance efectivo del beneficio sigue siendo sumamente reducido incluso dentro del grupo femenino. Este patrón refleja el diseño institucional vigente en Chile (artículo 203 del Código del Trabajo), el cual circunscribe el derecho a sala cuna casi exclusivamente a madres trabajadoras de empresas con 20 o más mujeres contratadas, excluyendo en la práctica a los padres trabajadores y a una amplia mayoría de mujeres empleadas en firmas de menor tamaño o en condiciones precarias @clapesuc2024salacuna; @horizontalchile2025salacuna.
+Finalmente, en relación con la tercera hipótesis (H3), que planteaba una interacción entre sexo e ingresos sobre la recepción del beneficio, el alcance estrictamente bivariado de los análisis estadísticos realizados no permite aportar evidencia directa para evaluar dicho efecto condicional. Dado que el contraste de H3 requiere incorporar simultáneamente las tres variables mediante un análisis multivariado o estratificado por tramos de ingreso, la evaluación de esta queda abierta para futuras etapas de modelamiento.
+
+
+# Conclusiones
+
+El presente reporte tuvo el objetivo de analizar la relación bivariada entre el ingreso individual total, el sexo y la recepcion del beneficio laboral de sala cuna en la pbolacion asalariada chilena a parti de los datos de la Encuesta CASEN 2024 (N = 70.684). Los resultados obtenidos evidencian, en primer lugar, que la cobertura efectiva de esta prestación es sumamente baja, alcanzando apenas al 0,35% de la submuestra analizada. En segundo lugar, las pruebas inferenciales aportan evidencia estadística significativa a favor tanto de la primera como de las segunda hipótesis planteadas: el acceso a la sala cuna se asocia positivamente con mayores ingresos individuales (t=- 9,43; p <  0,001; d = 0,6980), donde quienes reciben el beneficio casi duplican el ingreso promedio de quienes no acceden a el, y presenta diferencias significativas segun sexo 2= 185,01; p < 0,001; V = 0,00510), registrándose entre las mujeres una proporción de cobertura casi diez veces superior a la de los hombres. Estos hallazgos confirman que el diseño institucional actual concentra el beneficio en segmentos femeninos de mayor formalidad contractual y altas remuneraciones, reproduciendo desigualdades de carácter socioeconómico y de género en el acceso a cuidados infantiles.
+En cuanto a las limitaciones del estudio, el alcance estrictamente vibariado de los analisis impide controlar por variables confusoras relevantes y evaluar formalmente la interaccion entre ingreso y sexo propuesta en la tercera hipotesis. Adicionalmente, el ítem utilizado de CASEN 2024 mide la recepción del beneficio en el empleo sin filtrar si la persona trabajadora tiene hijos o hijas menores de dos años en edad de requerir sala cuna, lo que subestima la tasa real de cobertura sobre la población potencialmente elegible. Para futuras investigaciones, se sugiere acotar la muestra a hogares con niños menores de dos años, incorporar los factores de expansion muestral disponible y aplicar modelos de regresion logistica multivariada que permitan estimar el efecto conjunto del ingreso, sexo y tamaño de la empresa.
+
+
+# Bibliografía
+
+
+
+::: {#refs}
+:::

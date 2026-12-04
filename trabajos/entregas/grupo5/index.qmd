@@ -1,0 +1,302 @@
+---
+title: "Confianza en las instituciones políticas en Chile, 2026"
+subtitle: "Estudio sobre la confianza en instituciones políticas en Chile durante el año 2026, a partir la <<Encuesta CEP 96>>, y las variables: evaluación de la democracia y suficiencia de ingresos"
+author:
+  - "Julieta Olavarría y Renata Prieto "
+date: "2026-12-02"
+date-format: "DD [de] MMMM [de] YYYY"
+lang: es
+bibliography: input/bib/referencias.bib
+csl: input/bib/apa.csl
+nocite: "@*"
+---
+
+<!--
+PLANTILLA PARA ESTUDIANTES
+Reemplazar los marcadores [Completar: ...] y personalizar título, autores y fecha.
+Este documento incluye una única figura ilustrativa creada con mtcars, base incluida en R.
+Reemplaza esa figura por un resultado de tu investigación antes de entregar.
+-->
+
+# Resumen {.unnumbered}
+
+::: {.resumen-plantilla}
+El presente estudio aborda la confianza en las instituciones políticas en Chile y su relación con las percepciones políticas y económicas de la población. Su objetivo es analizar la asociación entre la confianza institucional, la evaluación del funcionamiento de la democracia y la suficiencia percibida de los ingresos familiares. Para ello, se utilizaron datos de la Encuesta Nacional de Opinión Pública N.º 96 del Centro de Estudios Públicos (CEP, 2026), considerando una muestra analítica de 1.347 casos completos. Mediante una estrategia metodológica cuantitativa de alcance correlacional, se realizaron análisis descriptivos y bivariados, utilizando el coeficiente de correlación de Spearman, la prueba t de diferencia de medias y la prueba de chi-cuadrado ajustada al diseño muestral, complementada con la V de Cramér. Los resultados aportan evidencia a favor de las tres hipótesis planteadas, identificándose una asociación positiva y moderada entre la evaluación democrática y la confianza institucional, así como asociaciones de menor magnitud vinculadas a la suficiencia de ingresos. En conjunto, los hallazgos permiten reconocer la relevancia de las percepciones sobre el sistema político y las condiciones materiales de existencia para la comprensión de la confianza institucional en Chile, sin establecer relaciones de causalidad.
+
+**Palabras clave:** confianza institucional, democracia, suficiencia de ingresos, percepciones políticas, Chile.
+:::
+
+<!--
+ACTIVACIÓN OPCIONAL DEL FLUJO REPRODUCIBLE
+Una vez que los scripts estén completos y funcionen desde la raíz del proyecto,
+cambiar eval: false por eval: true para ejecutarlos durante el renderizado.
+No activar antes de incorporar los datos y completar los scripts.
+-->
+
+```{r}
+#| label: procesamiento-reproducible
+#| include: false
+#| eval: false
+source("processing/01_preparacion.R")
+source("processing/02_analisis.R")
+```
+
+# Introducción
+
+::: {.instruccion-plantilla}
+La confianza en las instituciones políticas es un componente fundamental para comprender la relación que se establece entre la ciudadanía y el Estado en las sociedades democráticas. Su relevancia para efectos de este estudio, responde a que o solo expresa una valoración individual respecto de determinadas instituciones, sino que también se encuentra vinculada con la legitimidad del sistema político, la cohesión social y las posibilidades de cooperación entre los distintos actores de la sociedad. En Chile, esta problemática adquiere especial relevancia considerando que, de acuerdo con Irarrázaval y Cruz (2023, pp. 16-17), las instituciones políticas han presentado sistemáticamente los menores niveles de confianza respecto de los demás grupos de instituciones analizados entre 2003 y 2023.
+
+Entendemos la confianza institucional como la expectativa que tienen las personas respecto de la capacidad de las instituciones para desempeñar las funciones que les corresponden, actuar conforme a las normas sociales y responder de manera íntegra a las necesidades de la población (Irarrázaval y Cruz, 2023, pp. 5-9). Para efectos de esta investigación, nos centramos en la confianza depositada en los partidos políticos, el Congreso, el Gobierno, los tribunales de justicia y el Ministerio Público, considerando su vinculación con la representación política y el ejercicio de las funciones del Estado.
+
+Una de las dimensiones relevantes para comprender este fenómeno corresponde a la evaluación del funcionamiento de la democracia. Riffo et al. (2019), a partir de un estudio sobre la confianza institucional en Chile, identifican asociaciones positivas entre variables vinculadas a la democracia, el desempeño de las instituciones y la confianza que la ciudadanía deposita en ellas. En este sentido, la evaluación democrática refiere a la apreciación que realizan las personas sobre el funcionamiento efectivo del régimen democrático, lo que debe distinguirse del apoyo a la democracia como forma de gobierno (Cutler et al., 2023, p. 3).
+
+Por otra parte, traemos a colación las condiciones materiales de existencia al análisis de las percepciones políticas. Irarrázaval y Cruz (2023, p. 19) identifican menores niveles de confianza institucional en los estratos socioeconómicos bajos y medio-bajos. Complementariamente, Scurato (2025, pp. 23-24) encuentra que la percepción de una distribución injusta de los ingresos se asocia con menores niveles de confianza política en América Latina, relación que se intensifica entre quienes se identifican con los estratos sociales más bajos.
+
+Asimismo, Saxton (2021) identifica una asociación entre la percepción de injusticia distributiva y una menor satisfacción con el funcionamiento de la democracia. En esta misma línea, Cutler et al. (2023, pp. 6-9) reconocen el bienestar económico del hogar como una de las dimensiones consideradas por la ciudadanía al evaluar el desempeño democrático. A partir de estos antecedentes, incorporamos la suficiencia percibida de los ingresos familiares, entendida como la apreciación de las personas respecto de la capacidad económica de su hogar para cubrir sus gastos. Esta dimensión permite aproximarnos a la experiencia cotidiana de las condiciones materiales de vida, sin reducirlas al monto efectivo de los ingresos.
+
+Considerando lo anterior, el objetivo de esta investigación es analizar la relación entre la confianza en las instituciones políticas, la evaluación del funcionamiento de la democracia y la suficiencia percibida de los ingresos familiares en Chile, a partir de la Encuesta CEP N.º 96 de 2026. Se plantean tres hipótesis: a mejor evaluación del funcionamiento de la democracia, mayor confianza institucional (H1); quienes declaran que sus ingresos familiares les permiten cubrir sus gastos presentan mayores niveles promedio de confianza institucional que quienes manifiestan dificultades económicas (H2); y, a mayor suficiencia percibida de los ingresos familiares, más favorable será la evaluación del funcionamiento de la democracia (H3).
+
+*Ejemplo de cita automática:* @wickham2023r. *[Sustituir esta referencia de ejemplo por las fuentes utilizadas en su investigación.]*
+:::
+
+# Metodología
+
+## Datos
+
+::: {.instruccion-plantilla}
+La presente investigación se desarrolla desde una estrategia metodológica cuantitativa, correlacional y de carácter transversal, mediante el análisis de información secundaria proveniente del Estudio Nacional de Opinión Pública N.º 96 del Centro de Estudios Públicos (CEP), correspondiente al año 2026. Esta encuesta recoge información acerca de las actitudes, percepciones y opiniones de la población respecto de distintas dimensiones de la realidad política, económica y social del país.
+
+De acuerdo con el manual de usuario de la encuesta (CEP, 2026, pp. 3-4), la recolección de información se realizó entre el 18 de abril y el 27 de mayo de 2026, mediante entrevistas presenciales asistidas por dispositivos móviles. La población objetivo corresponde a personas de 18 años o más, residentes en zonas urbanas y rurales del territorio nacional, con excepción de aquellas zonas consideradas de difícil acceso. La encuesta cuenta con una muestra efectiva de 1.466 personas, distribuidas en 122 comunas, con una cobertura del 97 % de la población objetivo y una tasa de respuesta del 62,1 %.
+
+En cuanto al diseño muestral, la encuesta utiliza un muestreo probabilístico, estratificado y por conglomerados, cuya selección se desarrolla en tres etapas: selección de manzanas o entidades rurales, selección de viviendas y, finalmente, selección de personas de 18 años o más. La estratificación considera la región y la zona geográfica de residencia (CEP, 2026, pp. 6-10). En consecuencia, la unidad de análisis de nuestra investigación corresponde a los individuos encuestados.
+
+Para el procesamiento de la información, se seleccionaron las variables pertinentes para responder a los objetivos de investigación. Las respuestas correspondientes a «No sabe» y «No contesta», identificadas mediante los códigos −8 y −9, fueron recodificadas como valores perdidos. Se identificaron 93 casos sin un puntaje válido en el índice de confianza institucional, 41 sin una evaluación válida de la democracia y 5 sin información válida respecto de la suficiencia de ingresos. Considerando que algunos individuos presentan valores perdidos en más de una variable, se excluyeron 119 observaciones de la muestra original, obteniendo una muestra analítica de 1.347 casos completos. Este procedimiento permite trabajar con un mismo conjunto de observaciones para el contraste de las tres hipótesis.
+:::
+
+## Variables
+
+::: {.instruccion-plantilla}
+La variable central de la investigación corresponde a la confianza en las instituciones políticas, operacionalizada mediante la construcción de un índice compuesto por cinco ítems de la Encuesta CEP 96, correspondientes a la confianza en los partidos políticos, el Congreso, el Gobierno, los tribunales de justicia y el Ministerio Público.
+
+Originalmente, cada ítem presenta un nivel de medición ordinal, con cuatro categorías de respuesta. Se invirtió el sentido de sus valores, de manera que un mayor puntaje expresara una mayor confianza institucional. Posteriormente, se construyó el índice mediante el promedio simple de los cinco ítems, otorgando el mismo peso a cada institución y considerando exclusivamente a quienes presentan respuestas válidas en la totalidad de estos.
+
+El índice resultante presenta un rango de 1 a 4, donde 1 expresa ausencia de confianza en las cinco instituciones y 4 expresa mucha confianza en todas ellas. Para efectos del análisis estadístico, se trabaja con este índice como una variable cuantitativa de tratamiento continuo. Asimismo, se evaluó su consistencia interna mediante el alfa de Cronbach, obteniendo un coeficiente de 0,729, calculado sin ponderación, lo que indica un nivel aceptable de consistencia interna entre los ítems seleccionados.
+
+La primera variable explicativa corresponde a la evaluación del funcionamiento de la democracia, medida a través de una pregunta que indaga qué tan bien o mal considera la persona encuestada que funciona la democracia en Chile. Esta variable presenta un nivel de medición ordinal, con cinco categorías ordenadas desde «Muy mal» hasta «Muy bien». Para el contraste de la primera hipótesis se conservaron las cinco categorías originales, mientras que para la tercera hipótesis se agruparon en tres categorías: «Mal o muy mal», «Regular» y «Bien o muy bien», facilitando la comparación de las distribuciones.
+
+La segunda variable explicativa corresponde a la suficiencia percibida de los ingresos familiares. Esta variable ordinal permite aproximarse a la situación económica del hogar desde la percepción de las personas encuestadas, en lugar de considerar el monto monetario de sus ingresos. Sus cuatro categorías originales fueron recodificadas de modo que los valores más altos expresaran una mayor suficiencia económica. Para el contraste de la segunda hipótesis, se construyó una variable dicotómica que distingue entre quienes declaran que sus ingresos les alcanzan y quienes presentan dificultades para cubrir sus gastos. Para la tercera hipótesis se conservaron las cuatro categorías, permitiendo observar diferencias según los distintos grados de suficiencia económica.
+:::
+
+::: {.tabla-desbordable}
+| Concepto | Variable | Función | Nivel de medición | Categorías o rango | Recodificación |
+|:---|:---|:---|:---|:---|:---|
+|
+| Confianza institucional | confianza | Central | Cuantitativa, tratada como continua | 1 a 4 | Inversión y promedio de cinco ítems |
+| Evaluación democrática | eval_democracia | Explicativa (H1) | Ordinal | 1 a 5 | Se conserva el orden original |
+| Evaluación democrática | eval_dem_cat | Respuesta (H3) | Ordinal | Mal o muy mal; Regular; Bien o muy bien | Agrupación en tres categorías |
+| Suficiencia de ingresos | ingresos_cat | Explicativa (H3) | Ordinal | Cuatro categorías de suficiencia | Inversión de valores originales |
+| Suficiencia de ingresos | alcanza | Explicativa (H2) | Dicotómica | No les alcanza; Les alcanza | Agrupación en dos categorías |
+ |
+
+: Operacionalización de las variables utilizadas. {#tbl-operacionalizacion}
+:::
+
+::: {.instruccion-plantilla}
+
+```{r}
+#| echo: false
+#| label: tbl-descriptivos
+#| tbl-cap: "Estadísticos descriptivos básicos de las variables"
+
+descriptivos <- read.csv2("output/tables/descriptivos_basicos.csv")
+knitr::kable(descriptivos, digits = 2)
+```
+
+*Fuente: Elaboración propia a partir de la Encuesta CEP 96 (2026).*
+
+:::
+
+## Métodos
+
+::: {.instruccion-plantilla}
+El procesamiento y análisis de la información se realizó mediante el software estadístico R. Para considerar las características del diseño muestral complejo de la Encuesta CEP, se utilizó el paquete survey, incorporando el factor de ponderación (pond), los estratos (estrato) y los pseudoconglomerados (secu). El ponderador permite ajustar la contribución de las observaciones considerando las probabilidades de selección y los ajustes por no respuesta contemplados por la encuesta, mientras que las variables de estratificación y conglomeración permiten considerar el diseño muestral en la estimación de la incertidumbre estadística.
+
+Para el contraste de la primera hipótesis (H1), se utilizó el coeficiente de correlación de Spearman, debido al carácter ordinal de la evaluación democrática y al interés por identificar una relación monotónica entre esta variable y el índice de confianza institucional, sin requerir una relación lineal ni una distribución normal de las variables. Este coeficiente permite identificar tanto la dirección como la magnitud de la asociación. La correlación se calculó sin ponderar y, de manera complementaria, se estimó una tendencia lineal ajustada al diseño muestral, con el propósito de examinar si la dirección de la asociación se mantiene al incorporar las características de la encuesta.
+
+Para la segunda hipótesis (H2), se utilizó una prueba t de diferencia de medias para grupos independientes, ajustada al diseño muestral. Esta técnica resulta pertinente considerando que se busca comparar el promedio del índice de confianza institucional entre dos grupos diferenciados según la suficiencia de sus ingresos familiares. Como medida del tamaño del efecto se utilizó la diferencia de medias, expresada en puntos del índice de confianza institucional.
+
+Para la tercera hipótesis (H3), se construyó una tabla de contingencia entre las cuatro categorías de suficiencia de ingresos y las tres categorías de evaluación democrática. Se aplicó una prueba de chi-cuadrado ajustada al diseño muestral mediante la corrección de Rao-Scott, con el propósito de determinar si existe una asociación estadísticamente significativa entre ambas variables. Complementariamente, se utilizó la V de Cramér calculada sobre las proporciones ponderadas como medida descriptiva de la magnitud de dicha asociación. Su dirección se examinó mediante la distribución de los porcentajes por fila de la tabla de contingencia.
+
+Para las tres hipótesis se estableció un nivel de significación estadística de 0,05. En H1 y H2 se utilizaron pruebas unilaterales, dado el carácter direccional de las hipótesis planteadas, mientras que en H3 se evaluó la existencia de una asociación mediante una prueba de independencia. Asimismo, se incorporaron intervalos de confianza del 95 % para las medias grupales estimadas. Finalmente, considerando el carácter transversal y bivariado de la investigación, los resultados se interpretan en términos de asociación estadística y no de causalidad.
+:::
+
+
+# Análisis
+
+## Análisis descriptivo
+
+El análisis se realizó sobre un total de 1.347 casos completos, considerando las tres dimensiones centrales de la investigación: la confianza en las instituciones políticas, la evaluación del funcionamiento de la democracia y la suficiencia percibida de los ingresos familiares. Las medias y los porcentajes presentados incorporan el ponderador de la encuesta, mientras que las frecuencias corresponden al número de casos observados.
+
+### Confianza en las instituciones políticas
+
+![Distribución del índice de confianza institucional. N = 1.347.](output/graphs/fig_confianza.png){#fig-confianza width=85%}
+
+*Fuente: Elaboración propia a partir de la Encuesta CEP 96 (2026).*
+
+En cuanto a la variable central de la investigación, el índice de confianza institucional presenta una media ponderada de 1,92 puntos y una desviación estándar de 0,54, en una escala cuyo rango se extiende entre 1 y 4. El promedio se encuentra por debajo del punto medio de la escala (2,5), dando cuenta de una valoración predominantemente desfavorable de las instituciones políticas consideradas.
+
+Por otra parte, la desviación estándar permite reconocer que, pese a los bajos niveles generales de confianza, existen diferencias entre las personas encuestadas. Esta variabilidad resulta relevante para nuestra investigación, en tanto permite examinar si dichas diferencias se relacionan con las percepciones políticas y económicas de la población.
+
+### Evaluación del funcionamiento de la democracia y suficiencia de ingresos
+
+![Distribución porcentual de las variables explicativas. N = 1.347.](output/graphs/fig_variables_explicativas.png){#fig-variables-explicativas width=100%}
+
+*Fuente: Elaboración propia a partir de la Encuesta CEP 96 (2026).*
+
+Respecto de la evaluación del funcionamiento de la democracia, se observa una concentración de las respuestas en la categoría "Regular", que representa un 51,3 % de los casos ponderados. Las evaluaciones negativas, correspondientes a las categorías "Mal" y "Muy mal", alcanzan conjuntamente un 27,4 %, mientras que las evaluaciones positivas representan un 21,3 %. Por lo tanto, predomina una evaluación intermedia del funcionamiento democrático y, entre quienes manifiestan una posición más definida, las evaluaciones negativas son más frecuentes que las positivas.
+
+En relación con la suficiencia percibida de los ingresos familiares, un 50,6 % declara que sus ingresos les alcanzan justo, constituyéndose como la categoría más frecuente. Por otra parte, aproximadamente un 35,7 % manifiesta experimentar algunas o grandes dificultades económicas, mientras que solamente un 13,6 % declara que sus ingresos les alcanzan bien.
+
+Estos resultados permiten reconocer que la suficiencia económica no se experimenta de manera homogénea entre las personas encuestadas. La distinción entre los diferentes grados de suficiencia resulta pertinente para examinar su relación con las percepciones sobre las instituciones políticas y el funcionamiento de la democracia.
+
+## Análisis estadístico bivariado
+
+### Cruce entre variables categóricas: suficiencia de ingresos y evaluación democrática (H3)
+
+```{r}
+#| echo: false
+#| label: tbl-h3
+#| tbl-cap: "Evaluación democrática según suficiencia de ingresos familiares (% por fila). N = 1.347."
+
+tabla_h3 <- read.csv2("output/tables/h3_porcentajes_por_fila.csv",
+                      check.names = FALSE)
+
+knitr::kable(tabla_h3, digits = 2)
+```
+
+*Fuente: Elaboración propia a partir de la Encuesta CEP 96 (2026). Porcentajes ponderados.*
+
+![Evaluación del funcionamiento de la democracia según suficiencia de ingresos. N = 1.347.](output/graphs/fig_h3.png){#fig-h3 width=90%}
+
+*Fuente: Elaboración propia a partir de la Encuesta CEP 96 (2026).*
+
+Para contrastar la tercera hipótesis, se examinó la asociación entre la suficiencia percibida de los ingresos familiares y la evaluación del funcionamiento de la democracia mediante una tabla de contingencia.
+
+Se observa que las evaluaciones negativas del funcionamiento democrático disminuyen a medida que aumenta la suficiencia de ingresos. Entre quienes declaran experimentar grandes dificultades económicas, un 41,23 % evalúa negativamente la democracia, mientras que esta proporción disminuye a un 15,47 % entre quienes señalan que sus ingresos les alcanzan bien.
+
+De manera complementaria, las evaluaciones positivas aumentan desde un 14,68 % entre quienes experimentan grandes dificultades económicas hasta un 29,90 % entre quienes presentan una mayor suficiencia de ingresos.
+
+La prueba de chi-cuadrado ajustada al diseño muestral mediante la corrección de Rao-Scott presenta un valor p de 0,0013, inferior al nivel de significación establecido de 0,05. En consecuencia, se rechaza la hipótesis nula de independencia entre ambas variables.
+
+Sin embargo, la V de Cramér alcanza un valor de 0,11, lo que indica una asociación de magnitud débil. Si bien existe evidencia estadística a favor de la tercera hipótesis, la suficiencia de ingresos constituye solamente una de las dimensiones relacionadas con la evaluación del funcionamiento democrático.
+
+### Relación entre una variable continua y una categórica: confianza institucional y suficiencia de ingresos (H2)
+
+```{r}
+#| echo: false
+#| label: tbl-h2
+#| tbl-cap: "Confianza institucional según suficiencia de ingresos familiares."
+
+tabla_h2 <- read.csv2("output/tables/h2_confianza_segun_ingresos.csv")
+
+knitr::kable(tabla_h2, digits = 2,
+             col.names = c("Suficiencia de ingresos", "N", "Media",
+                           "IC 95% inferior", "IC 95% superior"))
+```
+
+*Fuente: Elaboración propia a partir de la Encuesta CEP 96 (2026). Medias ponderadas.*
+
+![Promedio de confianza institucional según suficiencia de ingresos e intervalos de confianza del 95 %. N = 1.347.](output/graphs/fig_h2.png){#fig-h2 width=85%}
+
+*Fuente: Elaboración propia a partir de la Encuesta CEP 96 (2026).*
+
+Para el contraste de la segunda hipótesis se compararon los niveles promedio de confianza institucional entre quienes declaran que sus ingresos familiares les alcanzan y quienes manifiestan dificultades económicas.
+
+Los resultados muestran que el primer grupo presenta una confianza institucional promedio de 1,98 puntos, mientras que el segundo alcanza una media de 1,81 puntos. La diferencia estimada, antes de redondear las medias, corresponde aproximadamente a 0,16 puntos en el índice de confianza institucional.
+
+La prueba t ajustada al diseño muestral arroja un valor p inferior a 0,001. Considerando el nivel de significación establecido, existe evidencia suficiente para rechazar la hipótesis nula y respaldar la hipótesis de investigación, según la cual quienes presentan mayor suficiencia económica poseen mayores niveles promedio de confianza institucional.
+
+No obstante, la diferencia observada es reducida en relación con el rango del índice. Asimismo, ambos grupos presentan promedios inferiores al punto medio de la escala, lo que permite reconocer que los bajos niveles de confianza institucional no son exclusivos de quienes experimentan dificultades económicas.
+
+### Correlación entre confianza institucional y evaluación democrática (H1)
+
+```{r}
+#| echo: false
+#| label: tbl-h1
+#| tbl-cap: "Confianza institucional según evaluación del funcionamiento de la democracia."
+
+tabla_h1 <- read.csv2("output/tables/h1_confianza_segun_democracia.csv")
+
+knitr::kable(tabla_h1, digits = 2,
+             col.names = c("Evaluación democrática", "N", "Media",
+                           "IC 95% inferior", "IC 95% superior"))
+```
+
+*Fuente: Elaboración propia a partir de la Encuesta CEP 96 (2026). Medias ponderadas.*
+
+![Promedio de confianza institucional según evaluación democrática e intervalos de confianza del 95 %. N = 1.347.](output/graphs/fig_h1.png){#fig-h1 width=85%}
+
+*Fuente: Elaboración propia a partir de la Encuesta CEP 96 (2026).*
+
+En relación con la primera hipótesis, se observa un incremento progresivo de la confianza institucional a medida que mejora la evaluación del funcionamiento de la democracia.
+
+Quienes evalúan el funcionamiento democrático como "Muy mal" presentan una confianza promedio de 1,61 puntos, mientras que quienes lo evalúan como "Muy bien" alcanzan una media de 2,33 puntos. Las categorías intermedias presentan valores que siguen esta misma tendencia.
+
+El coeficiente de correlación de Spearman alcanza aproximadamente un valor de 0,32, indicando una asociación positiva y de magnitud moderada entre ambas variables. Asimismo, se obtiene un valor p inferior a 0,001, por lo que se rechaza la hipótesis nula de ausencia de correlación en el sentido del contraste planteado.
+
+Estos resultados aportan evidencia a favor de la primera hipótesis, puesto que las personas que evalúan más favorablemente el funcionamiento de la democracia tienden a presentar mayores niveles de confianza en las instituciones políticas.
+
+Sin embargo, la magnitud de la correlación indica que la evaluación democrática no permite comprender por sí sola la totalidad de las diferencias observadas en los niveles de confianza institucional.
+
+### Síntesis del contraste de hipótesis
+
+```{r}
+#| echo: false
+#| label: tbl-resultados-hipotesis
+#| tbl-cap: "Resumen de los resultados de las pruebas de hipótesis."
+
+resultados <- read.csv2("output/tables/resultados_hipotesis.csv")
+
+resumen <- resultados[, c("Hipotesis", "Prueba", "Valor", "Valor_p")]
+
+resumen$Valor_p <- format.pval(resumen$Valor_p,
+                               digits = 3, eps = 0.001)
+
+knitr::kable(resumen, digits = 3,
+             col.names = c("Hipótesis", "Prueba", "Estimación", "Valor p"))
+```
+
+*Fuente: Elaboración propia a partir de la Encuesta CEP 96 (2026).*
+
+
+## Discusión de resultados
+
+::: {.instruccion-plantilla}
+Los resultados obtenidos aportan evidencia estadística a favor de las tres hipótesis planteadas, permitiendo aproximarnos a la comprensión de la confianza institucional desde dos dimensiones: la evaluación del funcionamiento de la democracia y la suficiencia percibida de los ingresos familiares. Si bien el índice de confianza institucional presenta un promedio general bajo (1,92 en una escala de 1 a 4), se observan diferencias en los niveles de confianza según las percepciones políticas y económicas de las personas encuestadas.
+
+Respecto de la primera hipótesis (H1), se observa una correlación positiva, moderada y estadísticamente significativa entre la evaluación del funcionamiento de la democracia y la confianza institucional (ρ = 0,32; p < 0,001). Este resultado es consistente con lo planteado por Riffo et al. (2019), quienes destacan la relevancia de las percepciones democráticas y del desempeño institucional en la configuración de la confianza. Desde una perspectiva sociológica, esta asociación permite comprender que la confianza depositada en las instituciones no constituye una disposición aislada de los individuos, sino que se encuentra relacionada con la valoración que estos realizan del funcionamiento del sistema político del cual forman parte.
+
+En cuanto a la segunda hipótesis (H2), las personas que declaran que sus ingresos familiares les alcanzan presentan una confianza institucional promedio de 1,98 puntos, frente a los 1,81 puntos de quienes manifiestan dificultades económicas. Si bien esta diferencia es estadísticamente significativa (p < 0,001), su magnitud es reducida. Este hallazgo resulta consistente con los antecedentes de Irarrázaval y Cruz (2023) y Scurato (2025), quienes vinculan la confianza institucional con las condiciones y percepciones socioeconómicas de la población. En este sentido, resulta pertinente considerar que las experiencias materiales de vida se relacionan con distintas formas de valoración de las instituciones, aunque no permiten explicar por sí solas los niveles de confianza observados.
+
+Finalmente, respecto de la tercera hipótesis (H3), se identifica una asociación estadísticamente significativa, aunque débil, entre la suficiencia de ingresos y la evaluación democrática (V de Cramér = 0,11; p = 0,0013). Entre quienes declaran experimentar grandes dificultades económicas, un 41,23 % evalúa negativamente el funcionamiento de la democracia, proporción que disminuye al 15,47 % entre quienes señalan que sus ingresos les alcanzan bien. Estos resultados dialogan con los planteamientos de Saxton (2021) y Cutler et al. (2023), quienes reconocen la relevancia de las percepciones económicas y las experiencias de bienestar en la evaluación del desempeño democrático.
+
+En conjunto, los hallazgos permiten comprender la confianza institucional como un fenómeno que se relaciona tanto con las percepciones sobre el sistema político como con las condiciones materiales de existencia. Sin embargo, la magnitud de las asociaciones observadas da cuenta de que estas dimensiones ofrecen una comprensión parcial del fenómeno, cuya complejidad requiere considerar otros factores sociales, políticos y económicos.
+:::
+
+# Conclusiones
+
+::: {.instruccion-plantilla}
+El presente estudio examinó la relación entre la confianza en las instituciones políticas, la evaluación del funcionamiento de la democracia y la suficiencia de ingresos del hogar en Chile, utilizando los datos de la Encuesta Nacional de Opinión Pública N° 96 del Centro de Estudios Públicos (CEP, 2026). En síntesis, los resultados aportan evidencia empírica a favor de las tres hipótesis planteadas, en un escenario caracterizado por bajos niveles de confianza institucional, cuyo promedio corresponde a 1,92 puntos en una escala de 1 a 4. Se observa que una valoración más favorable del funcionamiento de la democracia se asocia positiva y moderadamente con mayores niveles de confianza institucional (ρ = 0,32; p < 0,001). Así mismo, la suficiencia económica del hogar se relaciona significativamente tanto con la confianza hacia las instituciones (diferencia de 0,16 puntos entre quienes logran cubrir sus gastos y quienes enfrentan dificultades; p < 0,001) como con la evaluación del funcionamiento de la democracia, aunque en este último caso la asociación es de magnitud débil (V de Cramér = 0,11; p = 0,0013).
+
+Sin embargo, el alcance de estos hallazgos debe ponderarse considerando tres limitaciones metodológicas que se han identificado como principales. Primero, el carácter transversal de la encuesta impide establecer relaciones de causalidad entre las variables estudiadas. Segundo, la exclusión de 119 casos por datos faltantes reduce la muestra efectiva a 1.347 observaciones, lo que podría introducir sesgos si los casos excluidos presentan características distintas de aquellos incorporados en el análisis. Tercero, al tratarse de un análisis bivariado, no se controló simultáneamente por variables sociodemográficas o de identificación ideológica que podrían influir en las asociaciones observadas.
+
+Para futuras investigaciones, se sugiere avanzar hacia modelos de análisis multivariado que incorporen controles como edad, nivel educacional y posicionamiento político, también explorar los componentes del índice de confianza institucional para distinguir entre instituciones representativas y organismos de justicia.
+:::
+
+# Bibliografía
+
+<!-- La referencia de ejemplo (Wickham et al., 2023) aparece automáticamente aquí porque se cita en Introducción.
+     Sustituir el ejemplo y agregar las fuentes reales en input/bib/referencias.bib. -->
+
+::: {#refs}
+:::

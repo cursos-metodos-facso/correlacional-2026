@@ -1,0 +1,518 @@
+---
+title: "Nacionalismo según años de educación y orgullo nacional"
+subtitle: "Trabajo grupal · Estadística Correlacional 2026"
+author:
+  - "Cristian Fuentealba Cuadra, Fran Takaoka González y Pablo San Martín Muñoz"
+date: 11/30/2026
+date-format: "D MMMM YYYY"
+lang: es
+bibliography: input/bib/referencias.bib
+csl: input/bib/apa.csl
+---
+ 
+# Resumen {.unnumbered}
+ 
+ 
+El nacionalismo y el orgullo nacional varían según características sociodemográficas, pero pocos estudios integran años de educación, edad y orgullo para explicar las actitudes nacionalistas. Este informe analiza cómo se relacionan esas tres variables con el nacionalismo, usando datos del módulo 2023 *National Identity and Citizenship* del International Social Survey Programme (29 países, alrededor de 43.000 personas; 34.417 con datos válidos en las correlaciones individuales). Se realizó un análisis bivariado: tabla de contingencia y correlación policórica entre edad y nacionalismo, correlaciones de Spearman a nivel individual y correlaciones de Pearson entre promedios nacionales, con intervalos de confianza del 95 % y tamaño del efecto. El orgullo nacional fue el factor más asociado al nacionalismo, con una correlación moderada entre personas (ρ = 0,36) y grande entre países (r = 0,73). Los años de educación (ρ = −0,06) y la edad (correlación policórica = 0,040) mostraron asociaciones en la dirección esperada, pero muy pequeñas, y a nivel de país no hubo evidencia de asociación entre educación y nacionalismo. Al ser un estudio transversal y sin ponderadores, los resultados no permiten interpretaciones causales ni separar efectos de edad y cohorte.
+ 
+```{r}
+#| label: procesamiento-reproducible
+#| include: false
+#| eval: false
+source("processing/01_preparacion.R")
+source("processing/02_analisis.R")
+```
+ 
+# Introducción
+ 
+El nacionalismo, entendido como la creencia en la superioridad del propio país, se asocia con actitudes de exclusionismo étnico (Coenders & Scheepers, 2003). Por eso importa saber cómo se distribuye entre grupos educativos y generacionales, sobre todo en sociedades que están cambiando su composición educativa y demográfica. Este informe analiza la relación entre el *nacionalismo* y los *años de educación*, el *orgullo nacional* y la *edad*, con datos del International Social Survey Programme (ISSP).
+ 
+La literatura distingue tres nociones. El orgullo nacional es el afecto positivo que las personas sienten hacia su país como resultado de su identidad nacional (Smith, 2017). El patriotismo es el amor al propio país o la lealtad hacia él, y el nacionalismo es una devoción que coloca al propio país por encima de los demás (Kosterman & Feshbach, 1989; Huddy & Khatib, 2007). El orgullo suele coexistir con el patriotismo y acompañar al nacionalismo, pero no es equivalente a él. En este informe se entiende por nacionalismo el grado de acuerdo con la superioridad del propio país, medido con un ítem del ISSP, y por orgullo nacional un indicador general que promedia seis ítems de la batería de orgullo del ISSP, recodificados de menos a más.
+ 
+Los estudios comparados con datos ISSP muestran que el orgullo varía entre países (Smith & Kim, 2006) y que en casi todos es mayor en las generaciones mayores, entre las personas con menos educación y entre los miembros de la mayoría cultural (Smith, 2017). Con datos de 22 países, Coenders y Scheepers (2003) encuentran que la educación se asocia con menor exclusionismo étnico y menor patriotismo exacerbado, aunque su efecto es menor en democracias de reciente establecimiento. Sobre la causalidad hay debate: Easterbrook et al. (2016) reúnen evidencia de que la asociación entre educación y actitudes intergrupales menos negativas aparece también en cambios dentro de las mismas personas, lo que es compatible con un efecto de la educación, pero no lo demuestra. Además, Shulman (2003) halla, con datos ISSP, que las personas con menos recursos tienden a ser más nacionalistas incluso controlando por educación y edad, y los análisis de edad-período-cohorte indican que el cambio intergeneracional es la principal causa del menor orgullo en las cohortes recientes (Smith, 2017).
+ 
+Estos antecedentes muestran que la relación entre educación y nacionalismo no es uniforme, y en los estudios revisados no se integran educación, edad y orgullo en un mismo análisis para explicar el nacionalismo. A ello se suma la oportunidad de revisar estas relaciones con el módulo 2023 del ISSP, de publicación reciente. De ahí la pregunta de investigación: ¿cómo se relacionan los años de educación, la edad y el orgullo nacional con las actitudes nacionalistas?
+ 
+El objetivo del trabajo es analizar esas relaciones. Las hipótesis planteadas son:
+ 
+H1 Más años de educación se asocian con menores niveles de nacionalismo.
+ 
+H2 Más años de educación se asocian con un menor orgullo nacional.
+ 
+H3 Las personas de mayor edad presentan niveles más altos de nacionalismo.
+ 
+H4 A nivel de países, un mayor orgullo nacional promedio se asocia con un mayor nacionalismo promedio.
+ 
+H5 A nivel individual, un mayor orgullo nacional se asocia con mayor nacionalismo.
+ 
+# Metodología
+ 
+## Datos
+ 
+Se utilizaron datos secundarios del International Social Survey Programme (ISSP), módulo 2023 *National Identity and Citizenship* (ZA10010, versión 1.0.0; ISSP Research Group, 2026). El ISSP es un programa de encuestas comparadas con muestras nacionales de población adulta y diseños muestrales definidos por cada equipo nacional. El archivo integrado reúne 29 países (entre ellos México, Estados Unidos, Alemania, India y Sudáfrica; Gran Bretaña no forma parte de esta versión) y alrededor de 43.000 personas. La unidad de análisis es la persona encuestada y, en una parte del análisis, el país. Se conservaron todos los países y casos, sin filtros adicionales.
+ 
+Los códigos especiales de no respuesta (valores negativos, como -9 y -8) se recodificaron como valores perdidos y no se imputaron. Cada análisis usa los casos con datos válidos en sus variables; por ejemplo, las correlaciones individuales exigen datos válidos en las tres variables y usan 34.417 casos. No se usaron ponderadores, aunque el ISSP los entrega para varios países, de modo que los resultados describen a las personas de la base y no a las poblaciones nacionales.
+ 
+## Variables
+ 
+La variable central es el **nacionalismo**, medido con un único ítem sobre la superioridad del propio país, en una escala de acuerdo de 5 puntos. Las variables explicativas son los **años de educación** (años de educación formal completados), el **orgullo nacional** y la **edad**, en años y en tres tramos. Cabe señalar que la variable de orgullo nacional se construyó con las seis variables de la pregunta Q5 del módulo National Identity and Citizenship del ISSP 2023. La pregunta pide indicar cuánto orgullo siente cada persona por su país en cada uno de los ámbitos que aparecen en la tabla.
+
+::: {.tabla-desbordable}
+| v14 (Q5a) | v15 (Q5b) | v16 (Q5c) | v17 (Q5d) | v18 (Q5e) | v19 (Q5f) |
+|:---|:---|:---|:---|:---|:---|
+| La forma en que funciona la democracia en su país | La influencia política de su país en el mundo | Los logros económicos de su país | Los logros deportivos de su país | Los logros de su país en las artes y la literatura | La historia de su país |
+
+: Variables recodificadas en orgullo nacional
+:::
+ 
+La variable central es el **nacionalismo**, medido con un único ítem sobre la superioridad del propio país, en una escala de acuerdo de 5 puntos. Las variables explicativas son el **nivel educativo**, el **orgullo nacional** (indicador general construido a partir de seis ítems de la batería de orgullo, v14 a v19, de 1 a 4 cada uno) y la **edad**, en años y en tres tramos.
+ 
+En el ISSP los valores bajos corresponden a mayor acuerdo y mayor orgullo, por lo que las escalas se invirtieron para que un puntaje más alto signifique más nacionalismo y más orgullo. La inversión se aplicó después de pasar los códigos negativos a valores perdidos, para que un código de no respuesta no se transformara en un valor válido.
+
+ 
+::: {.tabla-desbordable}
+| Concepto | Variable | Función | Nivel de medición | Categorías o rango | Recodificación |
+|:---|:---|:---|:---|:---|:---|
+| Nacionalismo | v10 | Variable dependiente | Ordinal | 1 a 5 (1 = menor nacionalismo, 5 = mayor) | Invertida: 6 − x. Códigos negativos a NA |
+| Años de educación | EDUCYRS | Explicativa | Razón | Años de educación formal completados (mayor valor, más años) | Códigos negativos a NA |
+| Orgullo nacional (indicador general) | v14 a v19 | Explicativa | Ordinal (ítems); promedio tratado como cuasi continuo | 1 a 4 (1 = menor orgullo, 4 = mayor) | Cada ítem invertido: 5 − x; promedio de los seis ítems (NA si falta alguno) |
+| Edad | AGE | Explicativa | Razón | Años | Códigos negativos a NA |
+| Edad categorizada | edad_cat | Explicativa | Ordinal | 1 = Joven (15-29), 2 = Adulto (30-59), 3 = Adulto mayor (60 o más) | Recodificada desde AGE |
+| País | country | Agrupación | Nominal | 29 países | Etiqueta del país |
+:::
+ 
+El tramo joven incluye desde los 15 años, edad mínima observada en la base, hasta los 29. Los descriptivos básicos (N, media, mediana, desviación estándar y rango, y frecuencias para las variables categóricas) se presentan al inicio de la sección de Análisis.
+ 
+## Métodos
+ 
+El análisis es bivariado y transversal, y la técnica se eligió según el nivel de medición de cada par de variables. Los cálculos se realizaron en R.
+ 
+**Nacionalismo y edad.** Ambas variables son ordinales, por lo que se presentó una tabla de contingencia con porcentajes por columna, que permite comparar la distribución del nacionalismo dentro de cada tramo de edad. Como medida de asociación se usó la correlación policórica, que estima la correlación entre las variables continuas latentes (supuestas normales) detrás de las categorías ordenadas. Se prefirió al chi cuadrado porque este ignora el orden de las categorías y, con muestras grandes, resulta significativo incluso con asociaciones mínimas. La estimación es puntual, sin intervalo de confianza ni valor p, y se interpreta por su magnitud.
+ 
+**Nacionalismo, años de educación y orgullo.** Se calculó la correlación de Spearman, adecuada porque el nacionalismo es ordinal y porque mide asociaciones monótonas sin exigir linealidad ni normalidad. Se usaron los casos válidos en las tres variables y se informó el intervalo de confianza del 95 %. La relación entre años de educación y orgullo se examinó en la matriz de correlaciones.
+ 
+**Nivel de país.** Se calcularon los promedios de cada variable por país y se obtuvo la correlación de Pearson, con intervalo de confianza del 95 %, sobre 29 observaciones. Estos resultados describen diferencias entre países y no permiten afirmar que la relación sea igual entre personas (falacia ecológica), y con tan pocos países la precisión es baja.
+ 
+**Criterios de decisión.** Se consideró un nivel de significación de 0,05, equivalente a un intervalo de confianza del 95 % que excluye el cero. Con más de 30.000 casos casi cualquier asociación es significativa, por lo que la interpretación se apoya sobre todo en el tamaño del efecto: el propio coeficiente, menor a 0,10 muy pequeño o nulo, de 0,10 a 0,30 pequeño, de 0,30 a 0,50 moderado y desde 0,50 grande.
+ 
+**Alcance.** H1, H2 y H5 se contrastan con las correlaciones individuales (H1 también con las de país), H3 con la tabla de contingencia y la correlación policórica, y H4 con la correlación de Pearson entre promedios nacionales. Con una sola ola, edad y cohorte de nacimiento no pueden separarse, por lo que las asociaciones con la edad no se interpretan como efectos de cohorte. Los resultados se interpretan como asociaciones, no como efectos causales.
+ 
+# Análisis
+ 
+## Análisis descriptivo
+ 
+```{r}
+#| label: Tabla-datos-generales
+#| echo: false
+#| fig-width: 7
+#| fig-height: 3.8
+#| out-width: "88%"
+#| fig-align: center
+# 1. Cargar la base procesada 
+library(pacman)
+pacman::p_load(
+  dplyr,    
+  tidyr,    
+  ggplot2,  
+  ggrepel,  
+  sjPlot,   
+  sjmisc,   
+  psych,
+  broom
+)
+ 
+load("input/data/proc/issp2023_proc.RData")
+ 
+# 2. Estadísticos descriptivos ---------------------------------------------
+# N, frecuencias, porcentajes, tendencia central y dispersión
+ 
+# 2.1 Frecuencias y porcentajes de las variables categóricas / ordinales
+frec_nacionalismo <- datos_proc |>
+  dplyr::filter(!is.na(nacionalismo)) |>
+  dplyr::count(nacionalismo) |>
+  dplyr::mutate(Porcentaje = round(100 * n / sum(n), 1),
+                Acumulado  = cumsum(Porcentaje))
+ 
+frec_edad_cat <- datos_proc |>
+  dplyr::filter(!is.na(edad_cat)) |>
+  dplyr::count(edad_cat) |>
+  dplyr::mutate(Porcentaje = round(100 * n / sum(n), 1),
+                Acumulado  = cumsum(Porcentaje))
+ 
+# 2.2 Descriptivos generales (todos los países)
+resumen_general <- function(df, var) {
+  df |>
+    # Calculamos el tamaño, la media, la mediana, la desviación estándar y el rango
+    dplyr::summarise(
+      Variable = var,
+      N       = sum(!is.na(.data[[var]])),
+      Media   = mean(.data[[var]], na.rm = TRUE),
+      Mediana = median(.data[[var]], na.rm = TRUE),
+      SD      = sd(.data[[var]], na.rm = TRUE),
+      Min     = min(.data[[var]], na.rm = TRUE),
+      Max     = max(.data[[var]], na.rm = TRUE)
+    )
+}
+ 
+desc_general <- dplyr::bind_rows(
+  lapply(c("nacionalismo", "orgullo", "educacion", "edad"),
+         resumen_general, df = datos_proc)
+) |>
+  dplyr::mutate(dplyr::across(where(is.numeric), ~ round(.x, 2)))
+ 
+# Valores de años de educación para citar en el texto
+desc_edu <- desc_general[desc_general$Variable == "educacion", ]
+ 
+# Tabla formateada
+tabla_desc_general <- desc_general |>
+  dplyr::mutate(Variable = dplyr::recode(Variable,
+    nacionalismo = "Nacionalismo (1-5)",
+    orgullo      = "Orgullo general (1-4)",
+    educacion    = "Años de educación",
+    edad         = "Edad (años)"))
+ 
+sjPlot::tab_df(
+  tabla_desc_general,
+  title = "Estadísticos descriptivos generales (todos los países)",
+  footnote = "N: casos válidos. SD: desviación estándar. Negativos tratados como NA.",
+  show.footnote = TRUE
+)
+ 
+```
+ 
+El indicador de nacionalismo tuvo una media de 3,58, una mediana de 4 y una desviación estándar de 1,05 en una escala de 1 a 5 (n = 42.411). El indicador general de orgullo registró una media de 2,92, una mediana de 3 y una desviación estándar de 0,58 en una escala de 1 a 4 (n = 35.448). Los años de educación presentaron una media de `r format(desc_edu$Media, decimal.mark = ",", nsmall = 2)`, una mediana de `r format(desc_edu$Mediana, decimal.mark = ",")` y una desviación estándar de `r format(desc_edu$SD, decimal.mark = ",", nsmall = 2)`, con valores entre `r desc_edu$Min` y `r desc_edu$Max` años (n = `r format(desc_edu$N, big.mark = ".", decimal.mark = ",")`). La edad media fue de 50,10 años, con una desviación estándar de 17,47 años (n = 43.142). El número de casos cambia según la variable porque no todas las personas tienen respuestas válidas en todas las preguntas.
+ 
+```{r}
+#| echo: false
+#| fig-width: 7
+#| fig-height: 3.8
+#| out-width: "88%"
+#| fig-align: center
+graficos <- function(df, var, titulo) {
+ 
+  d <- df |> dplyr::filter(!is.na(.data[[var]]))
+ 
+  # Orden de países según su promedio
+  orden <- d |>
+    dplyr::group_by(pais) |>
+    dplyr::summarise(Media = mean(.data[[var]])) |>
+    dplyr::arrange(Media)
+ 
+  d <- d |> dplyr::mutate(pais = factor(pais, levels = orden$pais))
+  media_global <- mean(d[[var]])
+ 
+  list(
+ 
+    # a) Distribución general
+    general = ggplot(d, aes(x = .data[[var]])) +
+      geom_histogram(fill = "steelblue", bins = 20) +
+      geom_vline(xintercept = media_global, color = "firebrick",
+                 linetype = "dashed", linewidth = 1) +
+      labs(title = paste("Distribución general:", titulo),
+           subtitle = "Línea punteada: promedio de todos los encuestados",
+           x = titulo, y = "Frecuencia") +
+      theme_minimal(),
+ 
+    # b) Ranking de promedios por país
+    ranking = ggplot(orden, aes(x = Media, y = factor(pais, levels = pais))) +
+      geom_col(fill = "steelblue") +
+      geom_text(aes(label = round(Media, 2)), hjust = -0.2, size = 3) +
+      geom_vline(xintercept = media_global, color = "firebrick", linetype = "dashed") +
+      scale_x_continuous(expand = expansion(mult = c(0, 0.1))) +
+      labs(title = paste("Promedio por país:", titulo),
+           subtitle = "Línea punteada: promedio de todos los encuestados",
+           x = "Promedio", y = NULL) +
+      theme_minimal(),
+ 
+    # c) Barras apiladas por país (países ordenados por su promedio)
+    apiladas = d |>
+      dplyr::mutate(categoria = factor(round(.data[[var]]))) |>
+      dplyr::count(pais, categoria) |>
+      dplyr::group_by(pais) |>
+      dplyr::mutate(prop = n / sum(n)) |>
+      ggplot(aes(x = prop, y = pais, fill = categoria)) +
+      geom_col() +
+      scale_x_continuous(labels = scales::percent) +
+      scale_fill_brewer(palette = "RdYlBu", direction = -1, name = titulo) +
+      labs(title = paste("Distribución de respuestas por país:", titulo),
+           subtitle = "Países ordenados por su promedio",
+           x = "Porcentaje dentro del país", y = NULL) +
+      theme_minimal()
+  )
+}
+ 
+g_vars <- list(
+  nacionalismo = graficos(datos_proc, "nacionalismo", "Nacionalismo"),
+  orgullo      = graficos(datos_proc, "orgullo",      "Orgullo general"),
+  educacion    = graficos(datos_proc, "educacion",    "Años de educación")
+)
+ 
+g_vars$nacionalismo$general
+g_vars$nacionalismo$ranking
+ 
+ 
+```
+ 
+La distribución del indicador se concentra en la parte alta de la escala: el 58,3 % de quienes tienen respuestas válidas en nacionalismo y edad se ubica en las categorías 4 y 5 (ver la tabla cruzada de la sección siguiente). El gráfico de promedios por país compara cada media nacional con el promedio de las personas encuestadas, indicado por la línea punteada.
+ 
+## Análisis estadístico bivariado
+ 
+**Cruce entre variables categóricas.**
+ 
+```{r}
+#| echo: false
+#| fig-width: 7
+#| fig-height: 3.8
+#| out-width: "88%"
+#| fig-align: center
+sjPlot::sjt.xtab(
+  var.row = datos_proc$nacionalismo,
+  var.col = datos_proc$edad_cat,
+  show.summary = F,
+  emph.total = T,
+  show.row.prc = T,   # porcentaje fila
+  show.col.prc = T    # porcentaje columna: distribución del nacionalismo dentro de cada grupo de edad
+)
+```
+ 
+Los porcentajes por columna permiten comparar la distribución de respuestas dentro de cada tramo etario. En las categorías 4 y 5 se ubica el 57,8 % de las personas de 15 a 29 años, el 57,0 % de las de 30 a 59 y el 60,6 % de las de 60 años o más. El grupo de mayor edad presenta la proporción más alta, con una diferencia de 2,8 puntos porcentuales respecto del grupo joven. En el total se analizaron 41.975 casos.
+ 
+```{r}
+#| echo: false
+#| fig-width: 7
+#| fig-height: 3.8
+#| out-width: "88%"
+#| fig-align: center
+# 3.2 Correlación policórica
+# Ambas variables son ordinales (edad_cat: 3 categorías; nacionalismo: 5 categorías),
+# por lo que se usa la correlación policórica, que estima la correlación entre las
+# variables continuas latentes que subyacen a las categorías ordenadas.
+# Oscila entre -1 y 1; indica dirección y fuerza de la asociación.
+matriz_pol <- datos_proc |>
+  dplyr::select(nacionalismo, edad_cat) |>
+  dplyr::mutate(dplyr::across(dplyr::everything(), as.numeric))   # creamos matriz con var de interés
+ 
+cor_pol <- psych::polychoric(matriz_pol, na.rm = TRUE)
+ 
+# Los valores tau son los umbrales de la normal subyacente que separan las
+# categorías; NO se interpretan como asociación.
+ 
+# 3.3 Tamaño del efecto: el propio coeficiente, según los criterios de Cohen
+# 0,10 pequeño; 0,30 moderado; 0,50 grande
+cohen <- function(r) {
+  dplyr::case_when(
+    abs(r) < 0.10 ~ "Muy pequeño / nulo",
+    abs(r) < 0.30 ~ "Pequeño",
+    abs(r) < 0.50 ~ "Moderado",
+    TRUE          ~ "Grande"
+  )
+}
+ 
+tabla_poli <- tibble::tibble(
+  par      = "nacionalismo - edad_cat",
+  N        = sum(stats::complete.cases(matriz_pol)),
+  rho_pol  = round(cor_pol$rho[1, 2], 3),
+  magnitud = cohen(cor_pol$rho[1, 2])
+)
+sjPlot::tab_df(
+  tabla_poli,
+  title ="Tabla de correlación policórica entre edad y nacionalismo")
+```
+ 
+La correlación policórica estima la asociación entre las variables latentes que se suponen detrás de las categorías ordenadas. El coeficiente entre el tramo de edad y el indicador de nacionalismo fue positivo y muy pequeño (ρ = 0,040, n = 41.975). Su magnitud muestra que la relación global es débil. La tabla presenta una estimación puntual, por lo que el comentario se refiere a la magnitud observada.
+ 
+ 
+**Correlaciones a nivel individual y por país.**
+ 
+A nivel individual se calculó la correlación de Spearman para examinar la dirección y la magnitud de la asociación monotónica entre nacionalismo, años de educación y orgullo. Se usaron los casos con información válida en las tres variables. A nivel de país se calculó Pearson sobre los promedios de cada variable, con un punto por país, para resumir la relación lineal. Las tablas reportan el coeficiente, el intervalo de confianza del 95 % y el valor p.
+ 
+ 
+```{r}
+#| echo: false
+#| fig-width: 7
+#| fig-height: 3.8
+#| out-width: "88%"
+#| fig-align: center
+ 
+# 4.1 Bases de análisis
+datos_cor <- datos_proc |>
+  dplyr::select(pais, nacionalismo, educacion, orgullo) |>
+  tidyr::drop_na()
+ 
+datos_pais <- datos_proc |>
+  dplyr::group_by(pais) |>
+  dplyr::summarise(
+    nacionalismo = mean(nacionalismo, na.rm = TRUE),
+    educacion    = mean(educacion, na.rm = TRUE),
+    orgullo      = mean(orgullo, na.rm = TRUE),
+    n            = dplyr::n(),
+    .groups = "drop"
+  )
+ 
+# Criterio de Cohen para interpretar el tamaño del efecto
+cohen <- function(r) {
+  dplyr::case_when(
+    abs(r) < 0.10 ~ "Muy pequeño / nulo",
+    abs(r) < 0.30 ~ "Pequeño",
+    abs(r) < 0.50 ~ "Moderado",
+    TRUE          ~ "Grande"
+  )
+}
+ 
+# 4.3 Correlaciones individuales (Spearman) con IC 95% y magnitud
+spearman_ic <- function(df, x, y) {
+  res <- psych::corr.test(df[, c(x, y)], method = "spearman")
+  tibble::tibble(
+    par      = paste(x, "-", y),
+    N        = nrow(df),
+    rho      = res$r[1, 2],
+    IC_inf   = res$ci$lower,
+    IC_sup   = res$ci$upper,
+    p        = res$p[1, 2],
+    magnitud = cohen(res$r[1, 2])
+  )
+}
+ 
+tabla_individual <- dplyr::bind_rows(
+  spearman_ic(datos_cor, "nacionalismo", "educacion"),
+  spearman_ic(datos_cor, "nacionalismo", "orgullo")
+) |>
+  dplyr::mutate(dplyr::across(c(rho, IC_inf, IC_sup), ~ round(.x, 3)),
+                p = format.pval(p, digits = 3, eps = 0.001))
+ 
+sjPlot::tab_df(
+  tabla_individual,
+  title ="Correlaciones a nivel individual (Spearman)")
+ 
+ 
+# Matriz de correlaciones
+sjPlot::tab_corr(
+  datos_cor |> dplyr::select(nacionalismo, educacion, orgullo),
+  corr.method = "spearman",
+  na.deletion = "listwise",
+  triangle = "lower",
+  title = "Matriz de correlaciones (Spearman)"
+)
+```
+ 
+ 
+En los 34.417 casos individuales, el indicador de nacionalismo presentó una asociación negativa muy pequeña con los años de educación (ρ = −0,06, IC del 95 % [−0,07; −0,05], p < 0,001). La relación va en la dirección esperada por H1 y es muy débil. La asociación con el puntaje de orgullo fue positiva y moderada (ρ = 0,36, IC del 95 % [0,35; 0,37], p < 0,001), en la dirección esperada por H5. La matriz también muestra una asociación negativa muy pequeña entre años de educación y orgullo (ρ = −0,050).
+ 
+```{r}
+#| echo: false
+#| fig-width: 7
+#| fig-height: 3.8
+#| out-width: "88%"
+#| fig-align: center
+ 
+# 4.4 Correlaciones a nivel país (Pearson sobre promedios)
+grafico_pais <- function(df, x, y, xlab, ylab) {
+  ggplot(df, aes(x = .data[[x]], y = .data[[y]])) +
+    geom_point(aes(size = n), alpha = 0.7, color = "steelblue") +
+    geom_smooth(method = "lm", se = TRUE, color = "firebrick") +
+    ggrepel::geom_text_repel(aes(label = pais), size = 3) +
+    labs(title = paste(ylab, "y", tolower(xlab), "(promedios por país)"),
+         x = xlab, y = ylab, size = "N muestral") +
+    theme_minimal()
+}
+ 
+pais_edu <- grafico_pais(datos_pais, "educacion", "nacionalismo",
+                         "Años de educación promedio", "Nacionalismo promedio")
+pais_org <- grafico_pais(datos_pais, "orgullo", "nacionalismo",
+                         "Orgullo general promedio", "Nacionalismo promedio")
+pais_edu
+pais_org
+ 
+```
+ 
+ 
+Cada punto representa un país y su tamaño corresponde al número de registros de ese país en la base procesada. En el gráfico de años de educación y nacionalismo, la tendencia lineal es casi plana. En el de orgullo y nacionalismo, la recta es ascendente: los países con mayor puntaje promedio de orgullo tienden a mostrar mayor acuerdo promedio con el ítem sobre la superioridad del propio país. La banda gris muestra el intervalo de confianza del 95 % para la media estimada por la línea de tendencia.
+ 
+```{r}
+#| echo: false
+#| fig-width: 7
+#| fig-height: 3.8
+#| out-width: "88%"
+#| fig-align: center
+#Tabla y matriz de correlación por pormedio de paises
+pearson_ic <- function(df, x, y) {
+  res <- cor.test(df[[x]], df[[y]], method = "pearson")
+  tibble::tibble(
+    par      = paste(x, "-", y),
+    N_paises = nrow(df),
+    r        = unname(res$estimate),
+    IC_inf   = res$conf.int[1],
+    IC_sup   = res$conf.int[2],
+    p        = res$p.value,
+    magnitud = cohen(res$estimate)
+  )
+}
+ 
+tabla_pais <- dplyr::bind_rows(
+  pearson_ic(datos_pais, "nacionalismo", "educacion"),
+  pearson_ic(datos_pais, "nacionalismo", "orgullo")
+) |>
+  dplyr::mutate(dplyr::across(c(r, IC_inf, IC_sup), ~ round(.x, 3)),
+                p = format.pval(p, digits = 3, eps = 0.001))
+ 
+sjPlot::tab_df(
+  tabla_pais,
+  title =("Correlaciones al considerar promedios de cada país (Pearson)"))
+ 
+sjPlot::tab_corr(
+  datos_pais |> dplyr::select(nacionalismo, educacion, orgullo),
+  corr.method = "pearson",
+  na.deletion = "listwise",
+  triangle = "lower",
+  title = "Matriz de correlaciones al considerar promedio de cada pais (Pearson)"
+)
+ 
+ 
+```
+ 
+Entre los 29 países, la relación lineal entre años de educación y nacionalismo fue muy pequeña (r = −0,087, IC del 95 % [−0,44; 0,29], p = 0,645). El intervalo incluye el cero y el análisis aporta poca evidencia de una asociación lineal en este nivel. En cambio, la asociación entre orgullo y nacionalismo fue positiva y de magnitud grande (r = 0,73, IC del 95 % [0,50; 0,87], p < 0,001). Estos resultados describen diferencias entre promedios nacionales. Las hipótesis sobre personas se examinan con las estimaciones individuales.
+ 
+ 
+## Discusión de resultados
+ 
+**H1: años de educación y nacionalismo.** A nivel individual, la asociación fue negativa y muy pequeña (ρ = −0,06; IC del 95 % [−0,07; −0,05]). La dirección coincide con lo esperado, pero la magnitud es casi nula: el intervalo excluye el cero por el tamaño de la muestra y no por la fuerza de la relación. Entre los 29 países no hubo evidencia de asociación (r = −0,087; IC del 95 % [−0,44; 0,29]; p = 0,645), con un intervalo compatible con relaciones negativas y positivas. Coenders y Scheepers (2003) hallaron que la educación se asocia con menor exclusionismo étnico y menor patriotismo exacerbado. Los resultados apuntan en el mismo sentido, pero con mucha menor intensidad, lo que puede deberse a que aquí el nacionalismo se mide con un solo ítem y no con una escala de exclusionismo. H1 recibe un apoyo muy débil a nivel individual y ninguno a nivel de país.
+ 
+**H2: años de educación y orgullo nacional.** La matriz de correlaciones mostró una asociación negativa muy pequeña entre años de educación y orgullo (ρ = −0,050). Va en la dirección de H2 y de lo descrito por Smith (2017), según quien el orgullo es mayor entre las personas con menos educación, pero la magnitud es tan baja que no permite concluir que la educación diferencie de manera relevante el orgullo. Para esta relación no se presenta intervalo de confianza ni se interpretan estimaciones a nivel de país, por lo que H2 recibe un apoyo muy débil, solo en su dirección.
+ 
+**H3: edad y nacionalismo.** La proporción de personas en las categorías 4 y 5 del nacionalismo fue de 57,8 % entre jóvenes, 57,0 % entre adultos y 60,6 % entre adultos mayores, y la correlación policórica fue positiva y muy pequeña (0,040). La diferencia máxima, de 2,8 puntos porcentuales, apunta en la dirección esperada, aunque la relación no es estrictamente creciente, pues el grupo de 30 a 59 años queda levemente por debajo del joven. Con una sola ola, edad y cohorte de nacimiento no se pueden separar, por lo que la diferencia no puede atribuirse a una u otra; la evidencia de Smith (2017) sobre cambio intergeneracional proviene de análisis con varias olas. H3 recibe un apoyo muy débil, y un coeficiente tan pequeño no permite sostener que la edad explique las diferencias de nacionalismo.
+ 
+**H4: orgullo y nacionalismo entre países.** Entre los 29 países, la asociación entre el promedio de orgullo y el promedio de nacionalismo fue positiva y grande (r = 0,73; IC del 95 % [0,50; 0,87]; p < 0,001), por lo que H4 recibe apoyo. El intervalo es amplio por el bajo número de países, y el resultado describe promedios nacionales, no la relación entre personas (falacia ecológica).
+ 
+**H5: orgullo y nacionalismo a nivel individual.** Esta fue la asociación más clara del informe: positiva y moderada (ρ = 0,36; IC del 95 % [0,35; 0,37]), lo que apoya H5. Los resultados respaldan la idea de que ambos fenómenos están relacionados (Kosterman & Feshbach, 1989), pero la magnitud moderada indica que no son equivalentes, de acuerdo con la distinción entre orgullo y nacionalismo planteada en la introducción. La correlación entre países (r = 0,73) es más alta que la individual, lo que es habitual con promedios, pues estos eliminan la variación entre personas dentro de cada país. Por eso no debe leerse como una fuerza de asociación individual de 0,73.
+ 
+**Evidencia y alcance.** Los resultados son asociaciones transversales observadas en una muestra sin ponderar. Aportan evidencia compatible con algunas hipótesis, pero no las comprueban de manera definitiva ni permiten afirmar que la educación, la edad o el orgullo causen el nacionalismo. Otras variables, como los recursos económicos (Shulman, 2003), la ideología o las experiencias con la inmigración, podrían influir en estas relaciones y no se incluyeron en este informe.
+ 
+# Conclusiones
+ 
+El objetivo de este informe fue analizar cómo se relacionan los años de educación, la edad y el orgullo nacional con las actitudes nacionalistas, a partir del módulo 2023 del ISSP. El orgullo nacional fue el factor más asociado al nacionalismo: la correlación fue moderada entre personas (ρ = 0,36) y grande entre promedios de países (r = 0,73), por lo que H4 y H5 reciben apoyo claro. Los años de educación se vincularon de forma muy débil y negativa con el nacionalismo (ρ = −0,06) y con el orgullo (ρ = −0,050), y la edad mostró una relación positiva casi nula con el nacionalismo (correlación policórica = 0,040), con una diferencia de 2,8 puntos porcentuales entre jóvenes y adultos mayores en las categorías más altas. A nivel de país no hubo evidencia de asociación entre educación y nacionalismo. Así, H1, H2 y H3 se ven apoyadas solo en su dirección, con magnitudes muy pequeñas.
+ 
+El estudio tiene limitaciones. Es transversal, por lo que no separa los efectos de edad y de cohorte ni permite interpretaciones causales. El nacionalismo se mide con un solo ítem y el orgullo con un promedio de seis ítems recodificados; los años de educación no distinguen niveles ni credenciales; los análisis no usan ponderadores y se hicieron por pares de variables, sin controles; y el análisis por país se basa en solo 29 observaciones y no debe extrapolarse a las personas.
+ 
+Como futuros análisis, se propone estimar modelos multivariados que incluyan educación, edad y orgullo de manera conjunta, idealmente multinivel para considerar la agrupación de personas en países, incorporar ponderadores, evaluar la relación entre edad y orgullo y comparar con olas anteriores del ISSP para distinguir los efectos de edad, período y cohorte.
+ 
+# Bibliografía
+ 
+Coenders, M., & Scheepers, P. (2003). The effect of education on nationalism and ethnic exclusionism: An international comparison. *Political Psychology, 24*(2), 313–343.
+ 
+Easterbrook, M. J., Kuppens, T., & Manstead, A. S. R. (2016). The education effect: Higher educational qualifications are robustly associated with beneficial personal and socio-political outcomes. *Social Indicators Research, 126*(3), 1261–1298. https://doi.org/10.1007/s11205-015-0946-1
+ 
+Huddy, L., & Khatib, N. (2007). American patriotism, national identity, and political involvement. *American Journal of Political Science, 51*(1), 63–77.
+ 
+ISSP Research Group. (2026). *International Social Survey Programme: National Identity & Citizenship - ISSP 2023* (ZA10010 Data file Version 1.0.0) [Data set]. GESIS Data Archive. https://doi.org/10.4232/5.ZA10010.1.0.0
+ 
+Kosterman, R., & Feshbach, S. (1989). Toward a measure of patriotic and nationalistic attitudes. *Political Psychology, 10*(2), 257–274.
+ 
+Shulman, S. (2003). Exploring the economic basis of nationhood. *Nationalism and Ethnic Politics, 9*(2), 23–49.
+ 
+Smith, T. W. (2017). *National pride across countries and time* [Paper presentation]. AAPOR Annual Meeting 2017.
+ 
+Smith, T. W., & Kim, S. (2006). National pride in comparative perspective: 1995/96 and 2003/04. *International Journal of Public Opinion Research, 18*(1), 127–136. https://doi.org/10.1093/ijpor/edk007
+ 
+::: {#refs}
+:::
+ 
