@@ -88,3 +88,80 @@ Consiste en no rechazar $H_0$ cuando es falsa. Por ejemplo, no detectar estadís
 
 - No rechazar $H_0$: 0,5 puntos.
 - Cuando $H_0$ es falsa: 0,5 puntos.
+
+# Recuperativa Unidad 2: Asociación entre variables
+
+## Selección múltiple
+
+### 1a. Interpretación de una correlación
+
+En la tabla de correlaciones, buscamos el cruce entre escolaridad e ingreso. El resultado es $r=0{,}40$, con tres asteriscos.
+
+- El signo positivo indica una relación directa.
+- El valor de 0,40 indica una asociación moderada, según los criterios de Cohen.
+- Los tres asteriscos indican que la correlación es estadísticamente significativa ($p<0{,}001$).
+
+**Respuesta:** la correlación es positiva, moderada y significativa: a mayor escolaridad, mayores ingresos, en promedio. Esto no implica una relación causal.
+
+### 1b. Selección del coeficiente de correlación
+
+Para elegir el coeficiente, identificamos el tipo de cada variable: sexo es categórica dicotómica (0 = hombre, 1 = mujer) e ingreso es cuantitativa continua.
+
+**Respuesta:** corresponde utilizar la correlación punto-biserial, que mide la asociación entre una variable dicotómica y una continua. Es equivalente a la correlación de Pearson cuando la variable dicotómica se codifica con 0 y 1.
+
+### 1c. Frecuencias observadas y esperadas
+
+En una prueba de Chi cuadrado, la frecuencia esperada se obtiene multiplicando el total de la fila por el total de la columna y dividiendo por el total de casos.
+
+Para la celda Educación Media / Participación Sí, el cálculo es:
+
+$$
+E=\frac{20\times30}{60}=10
+$$
+
+La frecuencia observada también es 10. Como ambas son iguales, su diferencia es cero.
+
+**Respuesta:** la celda Educación Media / Participación Sí no aporta al estadístico Chi cuadrado, porque su frecuencia observada coincide con la esperada.
+
+### 1d. Chi cuadrado, tamaño de efecto y participación
+
+La tabla reporta $\chi^2=6{,}40$, $gl=2$, $p=0{,}041$ y un V de Cramer de 0,33.
+
+- Como $0{,}041<0{,}05$, se rechaza $H_0$ de independencia.
+- El V de Cramer de 0,33 indica una asociación moderada, según los criterios utilizados en la evaluación.
+
+Para identificar qué grupo participa proporcionalmente más, calculamos el porcentaje de participación dentro de cada nivel educacional:
+
+| Nivel educacional | Participación Sí | Porcentaje |
+|---|:---:|:---:|
+| Básica | 6 de 20 | 30 % |
+| Media | 10 de 20 | 50 % |
+| Superior | 14 de 20 | 70 % |
+
+**Respuesta:** se rechaza $H_0$. Existe una asociación estadísticamente significativa y moderada entre el nivel educacional y la participación en manifestaciones. El nivel Superior participa proporcionalmente más.
+
+## Preguntas de definición
+
+### ¿En qué se diferencian Phi y V de Cramer? (1 punto)
+
+Ambos coeficientes permiten medir el tamaño de efecto de la asociación entre dos variables categóricas. Phi se utiliza en tablas de 2 × 2, mientras que V de Cramer permite analizar tablas de mayores dimensiones y también puede utilizarse en tablas de 2 × 2.
+
+- Identificar que miden el tamaño de efecto de la asociación: 0,5 puntos.
+- Identificar el uso de Phi en tablas de 2 × 2: 0,25 puntos.
+- Identificar el uso de V de Cramer en tablas mayores a 2 × 2: 0,25 puntos.
+
+### ¿En qué consiste la prueba de Chi cuadrado? (1 punto)
+
+Es una prueba que permite evaluar si existe una asociación estadísticamente significativa entre dos variables categóricas, comparando las frecuencias observadas con las esperadas bajo el supuesto de independencia.
+
+- Identificar que evalúa la asociación entre variables categóricas: 0,5 puntos.
+- Explicar la comparación entre frecuencias observadas y esperadas: 0,5 puntos.
+
+### ¿En qué se diferencia una correlación tetracórica de una correlación policórica? (1 punto)
+
+La correlación tetracórica estima la asociación entre dos variables dicotómicas y la policórica entre dos variables ordinales, suponiendo que representan variables continuas subyacentes. La tetracórica es un caso particular de la policórica, cuando ambas variables tienen dos categorías.
+
+### ¿La covarianza es equivalente al concepto de correlación? Justifique. (1 punto)
+
+No. La covarianza indica la dirección de la relación lineal, pero su valor depende de las unidades de medida de las variables. La correlación de Pearson estandariza la covarianza en una escala de -1 a 1, lo que permite interpretar tanto la dirección como la intensidad de la relación lineal.
+
