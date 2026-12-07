@@ -4,7 +4,7 @@ Informes (HTML) de cada grupo. Pauta: [trabajos.qmd](../trabajos.qmd#secciones-d
 
 | Grupo | Título | Integrantes | Informe |
 |---|---|---|---|
-| 1 | ¿Con qué factores se relaciona la satisfacción con la vida? | Amanda García, Olivia González, Leonor Sáez | [EBS_correlacional_final.html](https://correlacional.metodos-facso.org/trabajos/entregas/grupo1/ebs-trabajo-correlacional/EBS_correlacional_final.html) |
+| 1 | ¿Con qué factores se relaciona la satisfacción con la vida? | Amanda García, Olivia González, Leonor Sáez | [EBS_correlacional_final.html](https://correlacional.metodos-facso.org/trabajos/entregas/grupo1/EBS_correlacional_final.html) |
 | 5 | Confianza en las instituciones políticas en Chile, 2026 | Julieta Olavarría, Renata Prieto | [index.html](https://correlacional.metodos-facso.org/trabajos/entregas/grupo5/index.html) |
 | 6 | Nacionalismo según años de educación y orgullo nacional | Cristian Fuentealba Cuadra, Fran Takaoka González, Pablo San Martín Muñoz | [index.html](https://correlacional.metodos-facso.org/trabajos/entregas/grupo6/nacionalismo/index.html) |
 | 8 | Trabajando en el Hogar: ¿En quién recae la responsabilidad? | Álvarez, A.; Bobadilla, C.; Díaz, L.; Romero, S. | [reporte-final.html](https://correlacional.metodos-facso.org/trabajos/entregas/grupo8/trabajo-final/Salida/Reporte/reporte-final.html) |

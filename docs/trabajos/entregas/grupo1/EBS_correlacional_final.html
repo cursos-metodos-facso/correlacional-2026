@@ -21,7 +21,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="EBS_correlacional_final_files/libs/clipboard/clipboard.min.js"></script>
@@ -76,7 +96,7 @@ ul.task-list li input[type="checkbox"] {
 <div>
   <div class="abstract">
     <div class="block-title">Resumen</div>
-    El presente estudio analiza la relación entre la satisfacción con la vida y tres dimensiones de la vida cotidiana y el entorno: la evaluación subjetiva del estado del medio ambiente comunal, la frecuencia semanal de actividad física y el tiempo diario dedicado a labores de cuidado no remunerado. Utilizando los datos de la Encuesta de Bienestar Social (EBS) 2023 de Chile, se realizó un análisis descriptivo univariado y un contraste bivariado mediante el coeficiente de correlación de Spearman (). Los resultados aportan evidencia estadística a favor de una asociación positiva, aunque de magnitud muy débil, entre la satisfacción vital y la evaluación ambiental (=0,077;p&lt;0,001), así como con la frecuencia de práctica deportiva (=0,097;p&lt;0,001). Por el contrario, no se encontró evidencia suficiente para sostener una asociación entre el tiempo dedicado a cuidados no remunerados y la satisfacción con la vida (=-0,012;p=0,421). Se concluye que, si bien los factores ambientales y deportivos se vinculan positivamente con el bienestar subjetivo a nivel poblacional, su peso bivariado es acotado.
+    El presente estudio analiza la relación entre la satisfacción con la vida y tres dimensiones de la vida cotidiana y el entorno: la evaluación subjetiva del estado del medio ambiente comunal, la frecuencia semanal de actividad física y el tiempo diario dedicado a labores de cuidado no remunerado. Utilizando los datos de la Encuesta de Bienestar Social (EBS) 2023 de Chile, se realizó un análisis descriptivo univariado y un contraste bivariado mediante el coeficiente de correlación de Spearman (). Los resultados aportan evidencia estadística a favor de una asociación positiva, aunque de magnitud muy débil, entre la satisfacción vital y la evaluación ambiental, así como también con la frecuencia de práctica deportiva. Por el contrario, no se encontró evidencia suficiente para sostener una asociación entre el tiempo dedicado a cuidados no remunerados y la satisfacción con la vida. Se concluye que, si bien los factores ambientales y deportivos se vinculan positivamente con el bienestar subjetivo a nivel poblacional, su peso bivariado es acotado.
   </div>
 </div>
 
@@ -107,7 +127,7 @@ No activar antes de incorporar los datos y completar los scripts.
 <section id="datos" class="level2">
 <h2 class="anchored" data-anchor-id="datos">2.1 Datos</h2>
 <p>La investigación utilizará como fuente de datos la Encuesta de Bienestar Social 2023 (EBS), cuya población objetivo corresponde a las personas de 18 años o más que residen en viviendas particulares dentro del territorio nacional, siendo la unidad de análisis cada persona informante de 18 años y más. El diseño muestral utiliza una submuestra de la Encuesta Casen 2022 y considera dos fases. La primera fase corresponde a las viviendas encuestadas por Casen 2022 cuyo diseño muestral es probabilístico, estratificado, por conglomerados y en múltiples etapas. La segunda fase, corresponde a personas de 18 años y más, encuestadas a través de un muestreo aleatorio y estratificado por región.</p>
-<p>A partir de este diseño, se estableció una muestra objetivo de 12.369 personas y se alcanzó una muestra lograda de 11.234 personas, cuyos criterios de selección consisten en formar parte de un hogar entrevistado por la Encuesta Casen 2022, residir en una vivienda particular y tener 18 años o más cumplidos. En cuanto a los valores perdidos, se recodificaron los valores -88 = “No sabe” y -99 = “No responde” como valores perdidos del sistema (NA).</p>
+<p>A partir de este diseño, se estableció una muestra objetivo de 12.369 personas y se alcanzó una muestra lograda de 11.234 personas, cuyos criterios de selección consisten en formar parte de un hogar entrevistado por la Encuesta Casen 2022, residir en una vivienda particular y tener 18 años o más cumplidos.</p>
 </section>
 <section id="variables" class="level2">
 <h2 class="anchored" data-anchor-id="variables">2.2 Variables</h2>
@@ -123,11 +143,11 @@ Tabla&nbsp;1: Operacionalización de las variables utilizadas.
 <div aria-describedby="tbl-operacionalizacion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
+<col style="width: 16%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 37%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -414,6 +434,7 @@ Figura&nbsp;1: Tabla: Resumen de descriptivos de todas las variables
 <p>Para evaluar la Hipótesis 1, se calculó el coeficiente de correlación de Spearman () entre las variables “ev_medioambiente” y “satif_vida”, para evaluar si existe una correlación positiva y estadísticamente significativa entre la evaluación del estado del medio ambiente comunal y la satisfacción con la vida. La correlación se calculó con Spearman debido a que ambas variables son ordinales categóricas.</p>
 <p>Para la Hipótesis 2, se calculó el coeficiente de correlación de Spearman () entre las variables “veces_deporte” y “satif_vida”, para evaluar si existe una asociación positiva y estadísticamente significativa entre la frecuencia semanal de actividad física y la satisfacción con la vida. La correlación se calculó con Spearman debido a que la primera variable es de razón y la segunda es categórica. Además, la variable “veces_deporte” muestra una fuerte asimetría positiva (sesgo a la derecha), con una alta concentración de casos en cero (personas que no practican deporte) y colas largas con valores extremos, por lo que Spearman es el más adecuado.</p>
 <p>En el caso de la Hipótesis 3, se calculó el coeficiente de correlación de Spearman () entre las variables “tcuidados” y “satif_vida”, para evaluar si existe una asociación negativa y estadísticamente significativa entre el tiempo diario dedicado a labores de cuidado no remunerado y la satisfacción con la vida. La correlación se calculó con Spearman debido a que la primera variable es de razón y la segunda es categórica. Además, la variable “tcuidados” muestra una fuerte asimetría positiva (sesgo a la derecha), por lo que Spearman es el más adecuado.</p>
+<p>En cuanto a los valores perdidos, se recodificaron los valores -88 = “No sabe” y -99 = “No responde” como valores perdidos del sistema (NA).</p>
 <p>Los análisis estadísticos para contraste de hipótesis, y análisis descriptivo se realizaron en el software RStudio.</p>
 </section>
 </section>
@@ -528,20 +549,6 @@ Figura&nbsp;2: Tabla de descriptivos: Satisfacción con la vida
 </div>
 </div>
 <p>Se puede ver que en la <a href="#fig-2" class="quarto-xref">Figura&nbsp;2</a>, la satisfacción con la vida (n=11220) presenta niveles elevados, con una mediana de 4 y un promedio de 3,89 aproximadamente. Dado que la mediana es 4, se puede decir que por lo menos el 50% de las personas encuestadas tiene un alto nivel de satisfacción con la vida. Además, al presentarse una media de 3,89, se deduce que la mayoría de las personas se siente entre “indiferente” y “satisfecho” respecto a su vida.</p>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
-<div id="fig-3" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="EBS_correlacional_final_files/figure-html/fig-3-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;3: Grafico de barras: Satisfacción con la vida
-</figcaption>
-</figure>
-</div>
-</div>
-</div>
 </section>
 <section id="evaluación-del-medioambiente-de-cada-encuestado-respecto-a-su-localidadcomuna" class="level3">
 <h3 class="anchored" data-anchor-id="evaluación-del-medioambiente-de-cada-encuestado-respecto-a-su-localidadcomuna">3.1.2 Evaluación del medioambiente de cada encuestado respecto a su localidad/comuna</h3>
@@ -644,12 +651,12 @@ X1
 </table>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;4: Tabla de descriptivos: Evaluación del medioambiente
+Figura&nbsp;3: Tabla de descriptivos: Evaluación del medioambiente
 </figcaption>
 </figure>
 </div>
 </div>
-<p>Se puede ver que en la <a href="#fig-4" class="quarto-xref">Figura&nbsp;4</a>, la evaluación del medio ambiente (n=11218) evidencia una mediana de 3 y un promedio de 3,22. En base a esto, se deduce que por lo menos un 50% de las personas encuestadas muestra una postura neutra (marcando 3) o favorable (marcando 4 o 5) respecto al medioambiente de su comuna/localidad.</p>
+<p>Se puede ver que en la <a href="#fig-4" class="quarto-xref">Figura&nbsp;3</a>, la evaluación del medio ambiente (n=11218) evidencia una mediana de 3 y un promedio de 3,22. En base a esto, se deduce que por lo menos un 50% de las personas encuestadas muestra una postura neutra (marcando 3) o favorable (marcando 4 o 5) respecto al medioambiente de su comuna/localidad.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div id="fig-5" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
@@ -658,7 +665,7 @@ Figura&nbsp;4: Tabla de descriptivos: Evaluación del medioambiente
 <img src="EBS_correlacional_final_files/figure-html/fig-5-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;5: Grafico de barras: Evaluación del medioambiente según cada encuestado respecto a su localidad/comuna
+Figura&nbsp;4: Grafico de barras: Evaluación del medioambiente según cada encuestado respecto a su localidad/comuna
 </figcaption>
 </figure>
 </div>
@@ -766,12 +773,12 @@ X1
 </table>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;6: Tabla de descriptivos: Cantidad de veces a la semana que los encuestados hacen deporte
+Figura&nbsp;5: Tabla de descriptivos: Cantidad de veces a la semana que los encuestados hacen deporte
 </figcaption>
 </figure>
 </div>
 </div>
-<p>En la <a href="#fig-6" class="quarto-xref">Figura&nbsp;6</a> (que tiene un rango de respuesta de 0 a 30), se evidencia una mediana de 0 y un promedio de 1,12. En base a esto, se deduce que por lo menos un 50% de las personas encuestadas no realiza actividad deportiva (marcando 0). Por otro lado, hay un grupo minoritario que practica deporte con alta frecuencia, lo cual eleva el promedio hacia valores superiores, reflejándose en una marcada asimetría positiva (4,65) y una alta curtosis (42,18).</p>
+<p>En la <a href="#fig-6" class="quarto-xref">Figura&nbsp;5</a> (que tiene un rango de respuesta de 0 a 30), se evidencia una mediana de 0 y un promedio de 1,12. En base a esto, se deduce que por lo menos un 50% de las personas encuestadas no realiza actividad deportiva (marcando 0). Por otro lado, hay un grupo minoritario que practica deporte con alta frecuencia, lo cual eleva el promedio hacia valores superiores, reflejándose en una marcada asimetría positiva (4,65) y una alta curtosis (42,18).</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-7" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -780,7 +787,7 @@ Figura&nbsp;6: Tabla de descriptivos: Cantidad de veces a la semana que los encu
 <img src="EBS_correlacional_final_files/figure-html/fig-7-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-7-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;7: Diagrama de cajón: Frecuencia semanal de las veces que se practica deporte durante al menos 30 minutos
+Figura&nbsp;6: Diagrama de cajón: Frecuencia semanal de las veces que se practica deporte durante al menos 30 minutos
 </figcaption>
 </figure>
 </div>
@@ -888,12 +895,12 @@ X1
 </table>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-8-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;8: Tabla de descriptivos: Tiempo diario dedicado a labores de cuidado
+Figura&nbsp;7: Tabla de descriptivos: Tiempo diario dedicado a labores de cuidado
 </figcaption>
 </figure>
 </div>
 </div>
-<p>En la <a href="#fig-8" class="quarto-xref">Figura&nbsp;8</a> (que mide el tiempo diario dedicado a labores de cuidado en minutos diarios, con un rango de 0 a 2.160), se evidencia una mediana de 80 y un promedio de 127,98. En base a esto, se deduce que por lo menos un 50% de las personas encuestadas dedica 80 minutos diarios o menos a labores de cuidado. El promedio se ve arrastrado al alza por casos extremos con jornadas más extensas.</p>
+<p>En la <a href="#fig-8" class="quarto-xref">Figura&nbsp;7</a> (que mide el tiempo diario dedicado a labores de cuidado en minutos diarios, con un rango de 0 a 2.160), se evidencia una mediana de 80 y un promedio de 127,98. En base a esto, se deduce que por lo menos un 50% de las personas encuestadas dedica 80 minutos diarios o menos a labores de cuidado. El promedio se ve arrastrado al alza por casos extremos con jornadas más extensas.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-9" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -902,7 +909,7 @@ Figura&nbsp;8: Tabla de descriptivos: Tiempo diario dedicado a labores de cuidad
 <img src="EBS_correlacional_final_files/figure-html/fig-9-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-9-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;9: Histograma: Tiempo total dedicado a labores de cuidado al día
+Figura&nbsp;8: Histograma: Tiempo total dedicado a labores de cuidado al día
 </figcaption>
 </figure>
 </div>
@@ -914,235 +921,68 @@ Figura&nbsp;9: Histograma: Tiempo total dedicado a labores de cuidado al día
 <h2 class="anchored" data-anchor-id="análisis-estadístico-bivariado">3.2 Análisis estadístico bivariado</h2>
 <section id="hipótesis-1-cruce-entre-variables-categóricas-evaluación-del-medioambiente-y-satisfacción-con-la-vida" class="level3">
 <h3 class="anchored" data-anchor-id="hipótesis-1-cruce-entre-variables-categóricas-evaluación-del-medioambiente-y-satisfacción-con-la-vida">3.2.1 Hipótesis 1: cruce entre variables categóricas <em>“evaluación del medioambiente”</em> y <em>“satisfacción con la vida”</em></h3>
-<p><strong>Tabla de contingencia</strong></p>
-<div class="cell">
-<div id="fig-10" class="cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-10-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table style="border-collapse:collapse; border:none;">
-<caption style="font-weight: bold; text-align:left;">
-EBS 2023 · Satisfacción con la vida según evaluación del medio ambiente
-</caption>
-<tbody><tr>
-<th style="border-top:double; text-align:center; font-style:italic; font-weight:normal; border-bottom:1px solid;" rowspan="2">
-satisfacción_vida
-</th>
-<th style="border-top:double; text-align:center; font-style:italic; font-weight:normal;" colspan="5">
-evaluación_medioambiente
-</th>
-<th style="border-top:double; text-align:center; font-style:italic; font-weight:normal; font-weight:bolder; font-style:italic; border-bottom:1px solid; " rowspan="2">
-Total
-</th>
-</tr>
-<tr>
-<td style="border-bottom:1px solid; text-align:center; padding:0.2cm;">
-1 · Pésimo
-</td>
-<td style="border-bottom:1px solid; text-align:center; padding:0.2cm;">
-2 · Malo
-</td>
-<td style="border-bottom:1px solid; text-align:center; padding:0.2cm;">
-3 · Regular
-</td>
-<td style="border-bottom:1px solid; text-align:center; padding:0.2cm;">
-4 · Bueno
-</td>
-<td style="border-bottom:1px solid; text-align:center; padding:0.2cm;">
-5 · Excelente
-</td>
-</tr>
-<tr>
-<td style="padding:0.2cm;  text-align:left; vertical-align:middle;">
-1 · Totalmente<br>insatisfecho(a)
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">22</span><br><span style="color:#333399;">14.5&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">23</span><br><span style="color:#333399;">15.1&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">56</span><br><span style="color:#333399;">36.8&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">46</span><br><span style="color:#333399;">30.3&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">5</span><br><span style="color:#333399;">3.3&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center;  ">
-<span style="color:black;">152</span><br><span style="color:#333399;">100&nbsp;%</span>
-</td>
-</tr>
-<tr>
-<td style="padding:0.2cm;  text-align:left; vertical-align:middle;">
-2 · Insatisfecho(a)
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">102</span><br><span style="color:#333399;">9.5&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">141</span><br><span style="color:#333399;">13.1&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">410</span><br><span style="color:#333399;">38.1&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">377</span><br><span style="color:#333399;">35.1&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">45</span><br><span style="color:#333399;">4.2&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center;  ">
-<span style="color:black;">1075</span><br><span style="color:#333399;">100&nbsp;%</span>
-</td>
-</tr>
-<tr>
-<td style="padding:0.2cm;  text-align:left; vertical-align:middle;">
-3 · Indiferente
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">104</span><br><span style="color:#333399;">9.5&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">136</span><br><span style="color:#333399;">12.5&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">476</span><br><span style="color:#333399;">43.6&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">333</span><br><span style="color:#333399;">30.5&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">43</span><br><span style="color:#333399;">3.9&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center;  ">
-<span style="color:black;">1092</span><br><span style="color:#333399;">100&nbsp;%</span>
-</td>
-</tr>
-<tr>
-<td style="padding:0.2cm;  text-align:left; vertical-align:middle;">
-4 · Satisfecho(a)
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">378</span><br><span style="color:#333399;">5.9&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">670</span><br><span style="color:#333399;">10.5&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">2616</span><br><span style="color:#333399;">40.9&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">2460</span><br><span style="color:#333399;">38.4&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">278</span><br><span style="color:#333399;">4.3&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center;  ">
-<span style="color:black;">6402</span><br><span style="color:#333399;">100&nbsp;%</span>
-</td>
-</tr>
-<tr>
-<td style="padding:0.2cm;  text-align:left; vertical-align:middle;">
-5 · Totalmente<br>satisfecho
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">155</span><br><span style="color:#333399;">6.2&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">226</span><br><span style="color:#333399;">9.1&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">980</span><br><span style="color:#333399;">39.5&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">904</span><br><span style="color:#333399;">36.4&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center; ">
-<span style="color:black;">218</span><br><span style="color:#333399;">8.8&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center;  ">
-<span style="color:black;">2483</span><br><span style="color:#333399;">100&nbsp;%</span>
-</td>
-</tr>
-<tr>
-<td style="padding:0.2cm;  border-bottom:double; font-weight:bolder; font-style:italic; text-align:left; vertical-align:middle;">
-Total
-</td>
-<td style="padding:0.2cm; text-align:center;   border-bottom:double;">
-<span style="color:black;">761</span><br><span style="color:#333399;">6.8&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center;   border-bottom:double;">
-<span style="color:black;">1196</span><br><span style="color:#333399;">10.7&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center;   border-bottom:double;">
-<span style="color:black;">4538</span><br><span style="color:#333399;">40.5&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center;   border-bottom:double;">
-<span style="color:black;">4120</span><br><span style="color:#333399;">36.8&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center;   border-bottom:double;">
-<span style="color:black;">589</span><br><span style="color:#333399;">5.3&nbsp;%</span>
-</td>
-<td style="padding:0.2cm; text-align:center;   border-bottom:double;">
-<span style="color:black;">11204</span><br><span style="color:#333399;">100&nbsp;%</span>
-</td>
-</tr>
-</tbody></table>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-10-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;10: Tabla de contingencia de cruce entre variables categóricas
-</figcaption>
-</figure>
-</div>
-</div>
 <p><strong>Prueba de hipótesis</strong></p>
 <div class="cell">
 <div id="fig-11" class="cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-11-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 18%">
-<col style="width: 17%">
-<col style="width: 13%">
-<col style="width: 11%">
-<col style="width: 32%">
-<col style="width: 6%">
-</colgroup>
+<table class="table" style="width: auto !important; margin-left: auto; margin-right: auto;">
 <thead>
-<tr class="header">
-<th style="text-align: center;">Correlación (rho)</th>
-<th style="text-align: center;">95% IC</th>
-<th style="text-align: center;">S</th>
-<th style="text-align: center;">p-value</th>
-<th style="text-align: center;">Método</th>
-<th style="text-align: center;">n</th>
+<tr>
+<th style="text-align:center;">
+Correlacion (rho)
+</th>
+<th style="text-align:center;">
+95% IC
+</th>
+<th style="text-align:center;">
+S
+</th>
+<th style="text-align:center;">
+p-value
+</th>
+<th style="text-align:center;">
+Metodo
+</th>
+<th style="text-align:center;">
+n
+</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
-<td style="text-align: center;">0.0773</td>
-<td style="text-align: center;">[0.0589, 0.0957]</td>
-<td style="text-align: center;">216288725935</td>
-<td style="text-align: center;">&lt; 0.001***</td>
-<td style="text-align: center;">Spearman’s rank correlation rho</td>
-<td style="text-align: center;">11204</td>
+<tr>
+<td style="text-align:center;">
+0.0773
+</td>
+<td style="text-align:center;">
+[0.0589, 0.0957]
+</td>
+<td style="text-align:center;">
+216288725935
+</td>
+<td style="text-align:center;">
+&lt; 0.001***
+</td>
+<td style="text-align:center;">
+Spearman’s rank correlation rho
+</td>
+<td style="text-align:center;">
+11204
+</td>
 </tr>
 </tbody>
 </table>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-11-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;11: Resultados del cálculo de correlación de Spearman para H1
+Figura&nbsp;9: Resultados del cálculo de correlación de Spearman para H1
 </figcaption>
 </figure>
 </div>
 </div>
 <p>H0: La relación entre la satisfacción con la vida (satif_vida) y la evaluación del medio ambiente (ev_medioambiente) es nula o negativa.</p>
 <p>HA: En la medida en que la evaluación del medio ambiente (ev_medioambiente) es mayor, la satisfacción con la vida (satif_vida) es mayor.</p>
-<p>En la <a href="#fig-11" class="quarto-xref">Figura&nbsp;11</a>, se ve que el coeficiente de correlación de Spearman es 0,077, lo cual demuestra que a mejor evaluación del medioambiente, tiende a aumentar ligeramente la satisfacción con la vida. Sin embargo, al ser un valor inferior a 0,10, según los criterios de Cohen (1988), representa una asociación muy débil o despreciable en términos prácticos. Además, la relación es estadísticamente significativa con un p&lt;0,001 (p-value = 0.0000000000000002563), por ende es posible rechazar la hipótesis nula, es decir, que no existe asociación entre variables, entregando evidencia a favor de una relación entre ambas variables con un 99,9% de confianza.</p>
-<p>Respecto a la incertidumbre de la estimación, la <a href="#fig-11" class="quarto-xref">Figura&nbsp;11</a> muestra que el intervalo de confianza al 95% osciló entre [0,059,0,096] (n=11.204). Dado que el rango no incluye al cero, se confirma que la asociación positiva es estadísticamente significativa (p&lt;0,001). Asimismo, la estrechez del intervalo refleja una alta precisión en la estimación muestral y permite concluir con un 95% de confianza que, en la población, la magnitud de esta relación se ubica en un nivel muy débil.</p>
+<p>En la <a href="#fig-11" class="quarto-xref">Figura&nbsp;9</a>, se ve que el coeficiente de correlación de Spearman es 0,077, lo cual demuestra que a mejor evaluación del medioambiente, tiende a aumentar ligeramente la satisfacción con la vida. Sin embargo, al ser un valor inferior a 0,10, según los criterios de Cohen (1988), representa una asociación muy débil o despreciable en términos prácticos. Además, la relación es estadísticamente significativa con un p&lt;0,001 (p-value = 0.0000000000000002563), por ende es posible rechazar la hipótesis nula, es decir, que no existe asociación entre variables, entregando evidencia a favor de una relación entre ambas variables con un 99,9% de confianza.</p>
+<p>Respecto a la incertidumbre de la estimación, la <a href="#fig-11" class="quarto-xref">Figura&nbsp;9</a> muestra que el intervalo de confianza al 95% osciló entre [0,059,0,096] (n=11.204). Dado que el rango no incluye al cero, se confirma que la asociación positiva es estadísticamente significativa (p&lt;0,001). Asimismo, la estrechez del intervalo refleja una alta precisión en la estimación muestral y permite concluir con un 95% de confianza que, en la población, la magnitud de esta relación se ubica en un nivel muy débil.</p>
 </section>
 <section id="hipótesis-2-cruce-entre-variables-satif_vida-y-veces_deporte-categórica-y-continua" class="level3">
 <h3 class="anchored" data-anchor-id="hipótesis-2-cruce-entre-variables-satif_vida-y-veces_deporte-categórica-y-continua">3.2.2 Hipótesis 2: cruce entre variables <em>“satif_vida”</em> y <em>“veces_deporte”</em> (categórica y continua)</h3>
@@ -1154,7 +994,7 @@ Figura&nbsp;11: Resultados del cálculo de correlación de Spearman para H1
 <img src="EBS_correlacional_final_files/figure-html/fig-12-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;12: Gráfico de dispersión entre satisfacción con la vida y cantidad de veces a la semana que se realiza deporte
+Figura&nbsp;10: Gráfico de dispersión entre satisfacción con la vida y cantidad de veces a la semana que se realiza deporte
 </figcaption>
 </figure>
 </div>
@@ -1164,48 +1004,64 @@ Figura&nbsp;12: Gráfico de dispersión entre satisfacción con la vida y cantid
 <div id="fig-13" class="cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 18%">
-<col style="width: 17%">
-<col style="width: 13%">
-<col style="width: 11%">
-<col style="width: 32%">
-<col style="width: 6%">
-</colgroup>
+<table class="table" style="width: auto !important; margin-left: auto; margin-right: auto;">
 <thead>
-<tr class="header">
-<th style="text-align: center;">Correlación (rho)</th>
-<th style="text-align: center;">95% IC</th>
-<th style="text-align: center;">S</th>
-<th style="text-align: center;">p-value</th>
-<th style="text-align: center;">Método</th>
-<th style="text-align: center;">n</th>
+<tr>
+<th style="text-align:center;">
+Correlacion (rho)
+</th>
+<th style="text-align:center;">
+95% IC
+</th>
+<th style="text-align:center;">
+S
+</th>
+<th style="text-align:center;">
+p-value
+</th>
+<th style="text-align:center;">
+Metodo
+</th>
+<th style="text-align:center;">
+n
+</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
-<td style="text-align: center;">0.0971</td>
-<td style="text-align: center;">[0.0787, 0.1155]</td>
-<td style="text-align: center;">210334373581</td>
-<td style="text-align: center;">&lt; 0.001***</td>
-<td style="text-align: center;">Spearman’s rank correlation rho</td>
-<td style="text-align: center;">11181</td>
+<tr>
+<td style="text-align:center;">
+0.0971
+</td>
+<td style="text-align:center;">
+[0.0787, 0.1155]
+</td>
+<td style="text-align:center;">
+210334373581
+</td>
+<td style="text-align:center;">
+&lt; 0.001***
+</td>
+<td style="text-align:center;">
+Spearman’s rank correlation rho
+</td>
+<td style="text-align:center;">
+11181
+</td>
 </tr>
 </tbody>
 </table>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;13: Resultados del cálculo de correlación de Spearman para H2
+Figura&nbsp;11: Resultados del cálculo de correlación de Spearman para H2
 </figcaption>
 </figure>
 </div>
 </div>
 <p>H0: La relación entre la satisfacción con la vida (satif_vida) y la cantidad de veces que se practica deporte (veces_deporte) es nula o negativa.</p>
 <p>HA: En la medida en que la cantidad de veces que se practica deporte (veces_deporte) es mayor, la satisfacción con la vida (satif_vida) es mayor.</p>
-<p>En la <a href="#fig-12" class="quarto-xref">Figura&nbsp;12</a> se puede observar que hay una alta concentración de personas que <em>no</em> practican deporte ninguna vez a la semana, esto se ve en la base densa que presenta el gráfico en “0 veces”. Se observan también, valores extremos hacia el límite superior (30). Esto confirma la necesidad de usar Spearman para evitar que dichos valores alteren y desvíen el resultado de la correlación.</p>
-<p>Además, en la <a href="#fig-13" class="quarto-xref">Figura&nbsp;13</a> se muestra que el coeficiente de correlación de Spearman es 0.097, lo que refleja que mientras mayor frecuencia de deporte, tiende a aumentar ligeramente la satisfacción con la vida. Sin embargo, al ser un valor cercano a 0,10, según los criterios de Cohen (1988), representa una asociación muy débil o pequeña. Además, la relación es estadísticamente significativa con un p&lt;0.01, por ende es posible rechazar la hipótesis nula, es decir, que no existe asociación entre variables, entregando evidencia a favor de una relación entre ambas variables, con un 99,9% de confianza.</p>
-<p>Respecto a la incertidumbre de la estimación, la <a href="#fig-13" class="quarto-xref">Figura&nbsp;13</a> muestra que el intervalo de confianza al 95%, osciló entre [0,079,0,116] (n=11.181). Dado que ambos límites son positivos y el intervalo no incluye al cero, se confirma que la asociación positiva es estadísticamente significativa (p&lt;0,001). Asimismo, la estrechez del intervalo evidencia una alta precisión en la estimación muestral y permite concluir con un 95% de confianza que, en la población, la magnitud de esta relación se sitúa en un nivel muy débil.</p>
+<p>En la <a href="#fig-12" class="quarto-xref">Figura&nbsp;10</a> se puede observar que hay una alta concentración de personas que <em>no</em> practican deporte ninguna vez a la semana, esto se ve en la base densa que presenta el gráfico en “0 veces”. Se observan también, valores extremos hacia el límite superior (30). Esto confirma la necesidad de usar Spearman para evitar que dichos valores alteren y desvíen el resultado de la correlación.</p>
+<p>Además, en la <a href="#fig-13" class="quarto-xref">Figura&nbsp;11</a> se muestra que el coeficiente de correlación de Spearman es 0.097, lo que refleja que mientras mayor frecuencia de deporte, tiende a aumentar ligeramente la satisfacción con la vida. Sin embargo, al ser un valor cercano a 0,10, según los criterios de Cohen (1988), representa una asociación muy débil o pequeña. Además, la relación es estadísticamente significativa con un p&lt;0.01, por ende es posible rechazar la hipótesis nula, es decir, que no existe asociación entre variables, entregando evidencia a favor de una relación entre ambas variables, con un 99,9% de confianza.</p>
+<p>Respecto a la incertidumbre de la estimación, la <a href="#fig-13" class="quarto-xref">Figura&nbsp;11</a> muestra que el intervalo de confianza al 95%, osciló entre [0,079,0,116] (n=11.181). Dado que ambos límites son positivos y el intervalo no incluye al cero, se confirma que la asociación positiva es estadísticamente significativa (p&lt;0,001). Asimismo, la estrechez del intervalo evidencia una alta precisión en la estimación muestral y permite concluir con un 95% de confianza que, en la población, la magnitud de esta relación se sitúa en un nivel muy débil.</p>
 </section>
 <section id="hipótesis-3-cruce-entre-variables-satif_vida-y-tcuidados-categórica-y-continua" class="level3">
 <h3 class="anchored" data-anchor-id="hipótesis-3-cruce-entre-variables-satif_vida-y-tcuidados-categórica-y-continua">3.2.3 Hipótesis 3: Cruce entre variables <em>“satif_vida”</em> y <em>“tcuidados”</em> (categórica y continua)</h3>
@@ -1217,7 +1073,7 @@ Figura&nbsp;13: Resultados del cálculo de correlación de Spearman para H2
 <img src="EBS_correlacional_final_files/figure-html/fig-14-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-14-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;14: Gráfico de dispersión entre satisfacción con la vida y minutos diarios destinados a trabajo de cuidado
+Figura&nbsp;12: Gráfico de dispersión entre satisfacción con la vida y minutos diarios destinados a trabajo de cuidado
 </figcaption>
 </figure>
 </div>
@@ -1227,55 +1083,71 @@ Figura&nbsp;14: Gráfico de dispersión entre satisfacción con la vida y minuto
 <div id="fig-15" class="cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-15-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 19%">
-<col style="width: 19%">
-<col style="width: 13%">
-<col style="width: 9%">
-<col style="width: 33%">
-<col style="width: 6%">
-</colgroup>
+<table class="table" style="width: auto !important; margin-left: auto; margin-right: auto;">
 <thead>
-<tr class="header">
-<th style="text-align: center;">Correlación (rho)</th>
-<th style="text-align: center;">95% IC</th>
-<th style="text-align: center;">S</th>
-<th style="text-align: center;">p-value</th>
-<th style="text-align: center;">Método</th>
-<th style="text-align: center;">n</th>
+<tr>
+<th style="text-align:center;">
+Correlacion (rho)
+</th>
+<th style="text-align:center;">
+95% IC
+</th>
+<th style="text-align:center;">
+S
+</th>
+<th style="text-align:center;">
+p-value
+</th>
+<th style="text-align:center;">
+Metodo
+</th>
+<th style="text-align:center;">
+n
+</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
-<td style="text-align: center;">-0.012</td>
-<td style="text-align: center;">[-0.0413, 0.0173]</td>
-<td style="text-align: center;">15247295411</td>
-<td style="text-align: center;">0.4211</td>
-<td style="text-align: center;">Spearman’s rank correlation rho</td>
-<td style="text-align: center;">4488</td>
+<tr>
+<td style="text-align:center;">
+-0.012
+</td>
+<td style="text-align:center;">
+[-0.0413, 0.0173]
+</td>
+<td style="text-align:center;">
+15247295411
+</td>
+<td style="text-align:center;">
+0.4211
+</td>
+<td style="text-align:center;">
+Spearman’s rank correlation rho
+</td>
+<td style="text-align:center;">
+4488
+</td>
 </tr>
 </tbody>
 </table>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-15-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;15: Resultados del cálculo de correlación de Spearman para H3
+Figura&nbsp;13: Resultados del cálculo de correlación de Spearman para H3
 </figcaption>
 </figure>
 </div>
 </div>
 <p>H0: La relación entre la satisfacción con la vida (satif_vida) y el tiempo dedicado a labores de cuidado no remunerado (tcuidados) es nula o positiva.</p>
 <p>HA: En la medida en que el tiempo dedicado a labores de cuidado no remunerado (tcuidados) es mayor, la satisfacción con la vida (satif_vida) es menor.</p>
-<p>En la <a href="#fig-14" class="quarto-xref">Figura&nbsp;14</a> se observa una asimetría positiva y una alta concentración en valores bajos. Además se distinguen casos atípicos que superan los 1000 o incluso los 2000 minutos diarios (equivalentes a más de 12 horas). Esto confirma por qué era indispensable usar Spearman en lugar de Pearson, ya que esos valores extremos hubieran distorsionado la correlación.</p>
-<p>La <a href="#fig-15" class="quarto-xref">Figura&nbsp;15</a> muestra que el coeficiente de correlación de Spearman es -0,012, lo que refleja que a mayor tiempo dedicado a cuidados, tiende a disminuir levemente la satisfacción con la vida. Sin embargo, al ser un valor muy inferior a 0,10, según los criterios de Cohen (1988), representa una asociación nula o despreciable. Además, la relación no es estadísticamente significativa con un p = 0,421 (mayor al criterio = 0,05), por ende no es posible rechazar la hipótesis nula, es decir, no existe evidencia estadística suficiente para afirmar que haya una asociación real entre ambas variables en la población.</p>
-<p>Respecto a la incertidumbre de la estimación, la <a href="#fig-15" class="quarto-xref">Figura&nbsp;15</a> muestra que el intervalo de confianza al 95%, osciló entre [-0,041,0,017] (n=4.488). Dado que este rango incluye el valor cero, no es posible descartar que la relación real en la población sea nula, lo que respalda la falta de significación estadística (p=0,421). Asimismo, la estrechez del intervalo refleja una alta precisión en la estimación, confirmando que la magnitud de la asociación es muy baja.</p>
+<p>En la <a href="#fig-14" class="quarto-xref">Figura&nbsp;12</a> se observa una asimetría positiva y una alta concentración en valores bajos. Además se distinguen casos atípicos que superan los 1000 o incluso los 2000 minutos diarios (equivalentes a más de 12 horas). Esto confirma por qué era indispensable usar Spearman en lugar de Pearson, ya que esos valores extremos hubieran distorsionado la correlación.</p>
+<p>La <a href="#fig-15" class="quarto-xref">Figura&nbsp;13</a> muestra que el coeficiente de correlación de Spearman es -0,012, lo que refleja que a mayor tiempo dedicado a cuidados, tiende a disminuir levemente la satisfacción con la vida. Sin embargo, al ser un valor muy inferior a 0,10, según los criterios de Cohen (1988), representa una asociación nula o despreciable. Además, la relación no es estadísticamente significativa con un p = 0,421 (mayor al criterio = 0,05), por ende no es posible rechazar la hipótesis nula, es decir, no existe evidencia estadística suficiente para afirmar que haya una asociación real entre ambas variables en la población.</p>
+<p>Respecto a la incertidumbre de la estimación, la <a href="#fig-15" class="quarto-xref">Figura&nbsp;13</a> muestra que el intervalo de confianza al 95%, osciló entre [-0,041,0,017] (n=4.488). Dado que este rango incluye el valor cero, no es posible descartar que la relación real en la población sea nula, lo que respalda la falta de significación estadística (p=0,421). Asimismo, la estrechez del intervalo refleja una alta precisión en la estimación, confirmando que la magnitud de la asociación es muy baja.</p>
 </section>
 </section>
 <section id="discusión-de-resultados" class="level2">
 <h2 class="anchored" data-anchor-id="discusión-de-resultados">3.3 Discusión de resultados</h2>
-<div class="instruccion-plantilla">
-<p><em>[Completar: relacionar los resultados con las hipótesis formuladas y los antecedentes bibliográficos, manteniendo el mismo orden. Distinguir evidencia estadística de comprobación definitiva y evitar interpretaciones causales no justificadas.]</em></p>
-</div>
+<p>En primer lugar, respecto a la Hipótesis 1, los resultados entregan evidencia estadística a favor de una asociación positiva entre la evaluación del estado del medio ambiente comunal y la satisfacción con la vida. Este hallazgo converge con las investigaciones previas en contextos latinoamericanos (Guevara y Salazar, 2022; Lome, 2025), las cuales plantean que las condiciones y percepciones ambientales del entorno cotidiano inciden en el bienestar subjetivo. No obstante, la magnitud muy débil del coeficiente indica que, aunque la asociación existe en la población, la valoración ambiental comunal por sí sola podría explicar una fracción muy reducida de la variación de la satisfacción con la vida.</p>
+<p>En segundo lugar, en relación con la Hipótesis 2, se obtuvo evidencia estadística a favor de una relación positiva entre la frecuencia semanal de actividad física y la satisfacción con la vida. Esto respalda lo señalado por González et al.&nbsp;(2013) respecto al rol de la práctica deportiva como un factor vinculado al componente cognitivo del bienestar subjetivo y la calidad de vida. Sin embargo, la baja magnitud de la asociación por sí sola no puede establecer relaciones causales con la satisfacción de vida.</p>
+<p>En tercer lugar, frente a la Hipótesis 3, los datos no entregan evidencia estadística suficiente para sostener una relación negativa entre el tiempo diario dedicado a labores de cuidado no remunerado y la satisfacción con la vida. A diferencia de lo reportado por Peña et al. (2026), quienes observan una relación inversa entre carga de cuidados y bienestar subjetivo, en esta muestra la asociación es prácticamente nula. Cabe destacar que la inexistencia de evidencia estadística en este cruce no implica necesariamente ausencia de fenómeno: es importante considerar que la variable tcuidados presentó una reducción muestral importante con respecto al total de la encuesta (n=4.490 frente a N=11.234), pudiendo haber afectado considerablemente los resultados.</p>
 </section>
 </section>
 <section id="conclusiones" class="level1">
@@ -1285,12 +1157,26 @@ Figura&nbsp;15: Resultados del cálculo de correlación de Spearman para H3
 </section>
 <section id="bibliografía" class="level1">
 <h1>5 Bibliografía</h1>
-<p>https://www.undp.org/es/chile/publicaciones/informe-sobre-desarrollo-humano-en-chile-2012-bienestar-subjetivo-el-desafio-de-repensar-el-desarrollo-humano UNPD</p>
-<p>https://observatorio.ministeriodesarrollosocial.gob.cl/storage/docs/bienestar-social/2023/Informe_Cuidados_EBS_2023.pdf EBS 2023</p>
-<p>González-Serrano, G., Huéscar Hernández, E. y Moreno-Murcia, J. A. (2013). Satisfacción con la vida y ejercicio físico. Motricidad. European Journal of Human Movement, 30, 131–151. https://www.redalyc.org/pdf/2742/274228060010.pdf</p>
-<p>https://docs.google.com/viewerng/viewer?url=https://gredos.usal.es/server/api/core/bitstreams/8b0e4ce0-4a8c-4b94-8f89-6638ff31d920/content GUEVARA Y SALAZAR</p>
-<p>https://sinia.mma.gob.cl/estado-del-medio-ambiente/ ministerio del medio ambiente 2025</p>
-<p>https://dialnet.unirioja.es/servlet/articulo?codigo=10664084 peña et al</p>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-González-Serrano2013" class="csl-entry" role="listitem">
+González-Serrano, G., E. Huéscar Hernández, y J. A. Moreno-Murcia. 2013. <span>«Satisfacción con la vida y ejercicio físico. Motricidad»</span>. <em>European Journal of Human Movement</em>. <a href="https://www.redalyc.org/pdf/2742/274228060010.pdf">https://www.redalyc.org/pdf/2742/274228060010.pdf</a>.
+</div>
+<div id="ref-Guevara2023" class="csl-entry" role="listitem">
+Guevara, C., y Y. Salazar. 2023. <span>«La influencia de las ciudades y su gestión ambiental en la satisfacción con la vida: perspectivas urbanas y rurales»</span>. <em>América Latina Hoy</em> 92. <a href="https://docs.google.com/viewerng/viewer?url=https://gredos.usal.es/server/api/core/bitstreams/8b0e4ce0-4a8c-4b94-8f89-6638ff31d920/content">https://docs.google.com/viewerng/viewer?url=https://gredos.usal.es/server/api/core/bitstreams/8b0e4ce0-4a8c-4b94-8f89-6638ff31d920/content</a>.
+</div>
+<div id="ref-EBS2023" class="csl-entry" role="listitem">
+Ministerio de Desarrollo Social y Familia. 2023. <em>Encuesta de Bienestar Social (EBS) 2023. Observatorio Social</em>. <a href="https://observatorio.ministeriodesarrollosocial.gob.cl/encuesta-bienestar-social-2023">https://observatorio.ministeriodesarrollosocial.gob.cl/encuesta-bienestar-social-2023</a>.
+</div>
+<div id="ref-SINiA2025" class="csl-entry" role="listitem">
+Ministerio del Medio Ambiente. 2025. <em>Reporte del Estado del Medio Ambiente 2025</em>. <a href="https://sinia.mma.gob.cl/estado-del-medio-ambiente/">https://sinia.mma.gob.cl/estado-del-medio-ambiente/</a>.
+</div>
+<div id="ref-Peña2026" class="csl-entry" role="listitem">
+Peña Oliva, G., A. Vera Calzaretta, C. More Toro, P. Hormazabal Maggi, G. Briones Fuentes, J. Araya Rubina, y P. Castro Pastén. 2013. <span>«Carga subjetiva y bienestar subjetivo en cuidadores informales de personas mayores: rol mediador de la actividad física»</span>. <em>Retos</em>. <a href="https://doi.org/10.47197/retos.v79.118461">https://doi.org/10.47197/retos.v79.118461</a>.
+</div>
+<div id="ref-UNPD2012" class="csl-entry" role="listitem">
+Programa de las Naciones Unidas para el Desarrollo. 2012. <em>Informe sobre Desarrollo Humano en Chile 2012. Bienestar subjetivo: el desafio de repensar el desarrollo humano</em>. <a href="https://www.undp.org/es/chile/publicaciones/informe-sobre-desarrollo-humano-en-chile-2012-bienestar-subjetivo-el-desafio-de-repensar-el-desarrollo-humano">https://www.undp.org/es/chile/publicaciones/informe-sobre-desarrollo-humano-en-chile-2012-bienestar-subjetivo-el-desafio-de-repensar-el-desarrollo-humano</a>.
+</div>
+</div>
 </section>
 
 </main>
