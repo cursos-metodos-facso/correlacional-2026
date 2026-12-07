@@ -1,0 +1,90 @@
+---
+title: "Pauta Recuperativas"
+lang: es
+date: "2026-12-07"
+toc: true
+number-sections: false
+categories: [info, recursos]
+draft: true
+---
+
+# Recuperativa Unidad 1: Inferencia estadística
+
+## Selección múltiple
+
+### 1a. Error estándar y tamaño muestral
+
+Ambas investigaciones tienen la misma desviación estándar, pero A utiliza 150 casos y B utiliza 600. Como el error estándar depende de la raíz cuadrada del tamaño muestral, podemos comparar ambos errores directamente:
+
+$$
+\sqrt{\frac{150}{600}}=\sqrt{0,25}=0,5
+$$
+
+**Respuesta:** el error estándar de B es la mitad del de A y, por tanto, B tiene mayor precisión. Esto no garantiza que su media observada esté necesariamente más cerca de la media poblacional.
+
+### 1b. Hipótesis y región de rechazo
+
+Se busca determinar si las personas desempleadas (D) tienen menor satisfacción con la vida que las ocupadas (O). Como se resta D menos O, esperamos una diferencia negativa:
+
+- $H_A: \mu_D < \mu_O$
+- $H_0: \mu_D \geq \mu_O$
+
+La prueba es de cola izquierda: para rechazar $H_0$, el estadístico t debe ser menor que $-1,66$. Sin embargo, el resultado obtenido es $t=2,10$, que es positivo y queda fuera de la región de rechazo.
+
+**Respuesta:** no se rechaza $H_0$. La evidencia es insuficiente para sostener que las personas desempleadas tienen menor satisfacción con la vida.
+
+### 1c. Valor p y decisión estadística
+
+Se busca determinar si existen diferencias en la participación política entre hombres y mujeres. Se obtuvo un valor p de 0,08 y se estableció un nivel de significación de 0,05.
+
+Como $p=0,08>0,05$, no se cumple el criterio para rechazar la hipótesis nula.
+
+**Respuesta:** no se rechaza $H_0$. La evidencia es insuficiente para sostener que los promedios poblacionales son diferentes. Esto no demuestra que sean iguales ni que la diferencia sea pequeña.
+
+### 1d. Estadístico t e intervalo de confianza
+
+El promedio de bienestar subjetivo es 70 para las personas con empleo formal y 64 para aquellas con empleo informal. La diferencia es de 6 puntos. Si el error estándar aumenta de 2 a 4, debemos dividir la misma diferencia por un número mayor:
+
+- t original: $6/2=3$.
+- t nuevo: $6/4=1,5$.
+
+Además, al aumentar el error estándar, el intervalo de confianza se amplía. El nuevo intervalo se obtiene calculando $6\pm1,98\times4$.
+
+| Indicador | Original | Nuevo |
+|---|:---:|:---:|
+| Estadístico t | 3 | 1,5 |
+| IC al 95 % | [2,03; 9,97] | [-1,92; 13,92] |
+| ¿Incluye el cero? | No | Sí |
+| Decisión | Se rechaza $H_0$ | No se rechaza $H_0$ |
+
+**Respuesta:** t disminuye, el intervalo se amplía e incluye el cero y ya no se rechaza $H_0$. La diferencia observada sigue siendo la misma, pero su estimación es menos precisa. El nuevo intervalo es aproximado porque se utiliza el valor crítico de 1,98.
+
+## Preguntas de definición
+
+### ¿Qué es el valor p en una prueba de hipótesis? (1 punto)
+
+Es la probabilidad de obtener un resultado tan extremo como el observado, o más extremo, suponiendo que $H_0$ es verdadera y que se cumplen los supuestos de la prueba.
+
+- Probabilidad bajo $H_0$: 0,5 puntos.
+- Resultado tan extremo como el observado o más extremo: 0,5 puntos.
+
+### ¿En qué consiste el error de tipo I? (1 punto)
+
+Consiste en rechazar $H_0$ cuando es verdadera. Por ejemplo, concluir que existe una diferencia poblacional cuando en realidad no existe.
+
+- Rechazar $H_0$: 0,5 puntos.
+- Cuando $H_0$ es verdadera: 0,5 puntos.
+
+### ¿Qué es el nivel de significación ($\alpha$)? (1 punto)
+
+Es el nivel establecido antes de la prueba que fija la probabilidad máxima tolerada de cometer un error de tipo I. Por ejemplo, $\alpha=0,05$ fija ese límite en un 5 %.
+
+- Nivel establecido previamente: 0,5 puntos.
+- Riesgo máximo tolerado de rechazar $H_0$ cuando es verdadera: 0,5 puntos.
+
+### ¿En qué consiste el error de tipo II? (1 punto)
+
+Consiste en no rechazar $H_0$ cuando es falsa. Por ejemplo, no detectar estadísticamente una diferencia que sí existe en la población.
+
+- No rechazar $H_0$: 0,5 puntos.
+- Cuando $H_0$ es falsa: 0,5 puntos.
