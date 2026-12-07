@@ -1,0 +1,739 @@
+---
+title: "¿Con qué factores se relaciona la satisfacción con la vida?" 
+subtitle: "Trabajo grupal · Estadística Correlacional 2026"
+authors: 
+  - "Amanda García, Olivia González y Leonor Sáez"
+date: today # Reemplazar por la fecha del informe antes de entregar.
+date-format: "02/12/2026"
+bibliography: input/bib/referencias.bib
+nocite: '@*'
+lang: es
+editor: 
+  markdown: 
+    wrap: 72
+execute: 
+  echo: false
+  warning: false
+  message: false
+abstract: "El presente estudio analiza la relación entre la satisfacción con la vida y tres dimensiones de la vida cotidiana y el entorno: la evaluación subjetiva del estado del medio ambiente comunal, la frecuencia semanal de actividad física y el tiempo diario dedicado a labores de cuidado no remunerado. Utilizando los datos de la Encuesta de Bienestar Social (EBS) 2023 de Chile, se realizó un análisis descriptivo univariado y un contraste bivariado mediante el coeficiente de correlación de Spearman (). Los resultados aportan evidencia estadística a favor de una asociación positiva, aunque de magnitud muy débil, entre la satisfacción vital y la evaluación ambiental, así como también con la frecuencia de práctica deportiva. Por el contrario, no se encontró evidencia suficiente para sostener una asociación entre el tiempo dedicado a cuidados no remunerados y la satisfacción con la vida. Se concluye que, si bien los factores ambientales y deportivos se vinculan positivamente con el bienestar subjetivo a nivel poblacional, su peso bivariado es acotado."
+---
+
+```{=html}
+<!--
+ACTIVACIÓN OPCIONAL DEL FLUJO REPRODUCIBLE
+Una vez que los scripts estén completos y funcionen desde la raíz del proyecto,
+cambiar eval: false por eval: true para ejecutarlos durante el renderizado.
+No activar antes de incorporar los datos y completar los scripts.
+-->
+```
+```{r}
+#| label: procesamiento-reproducible
+#| include: false
+
+# 1. Carga de librerías 
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(haven)
+library(knitr)
+library(kableExtra)
+
+# 2. Importar base de datos procesada
+load("input/data/proc/base_procesada.RData")
+
+# 3. Asegurar formato numérico limpio para descriptivos (sin destruir etiquetas originales en datos)
+descriptivos <- datos |>
+  dplyr::select(tcuidados, veces_deporte, satif_vida, ev_medioambiente) |>
+  dplyr::mutate(across(everything(), ~ as.numeric(zap_labels(.))))
+
+# Tabla 1: Estadísticos descriptivos
+tab1 <- psych::describe(descriptivos) |>
+  kable(digits = 2) |>
+  kable_styling(full_width = TRUE)
+
+# 4. Función optimizada para tablas individuales de correlación Spearman con IC 95%
+tabla_spearman_individual <- function(var_x, var_y) {
+  x <- as.numeric(zap_labels(var_x))
+  y <- as.numeric(zap_labels(var_y))
+  
+  ok <- complete.cases(x, y)
+  x <- x[ok]
+  y <- y[ok]
+  n <- length(x)
+  
+  test <- cor.test(x, y, method = "spearman", exact = FALSE)
+  rho <- as.numeric(test$estimate)
+  
+  # Intervalo de confianza 95% mediante transformación z de Fisher
+  se <- 1 / sqrt(n - 3)
+  z <- atanh(rho)
+  ci <- tanh(c(z - 1.96 * se, z + 1.96 * se))
+  
+  df_res <- data.frame(
+    rho = round(rho, 4),
+    ic = paste0("[", round(ci[1], 4), ", ", round(ci[2], 4), "]"),
+    S = round(as.numeric(test$statistic), 2),
+    p_val = ifelse(test$p.value < 0.001, "< 0.001***", as.character(round(test$p.value, 4))),
+    metodo = "Spearman's rank correlation rho",
+    n = n
+  )
+  
+  kable(
+    df_res,
+    align = "c",
+    col.names = c("Correlacion (rho)", "95% IC", "S", "p-value", "Metodo", "n")
+  ) |>
+    kable_styling(full_width = FALSE)
+}
+```
+
+# 1 Introducción
+
+Dentro de la Encuesta de Bienestar Subjetivo (Chile, 2023) se encuentra
+la siguiente pregunta: "Considerando todas las cosas, ¿qué tan
+satisfecho(a) o insatisfecho(a) se encuentra actualmente con su vida?
+
+Existen diversos y vastos estudios sobre la satisfacción con la vida.
+Los hay en relación con variables sociodemográficas (como la edad, el
+género, los ingresos, el nivel educacional y las prácticas cotidianas),
+pero también respecto del entorno, como el área (rural o urbana), tamaño
+de la ciudad, la gestión ambiental, la accesibilidad a servicios
+públicos, el tiempo y su distribución, etcétera.
+
+En particular, el problema de la presente investigación es indagar en
+qué medida distintos factores, en particular medioambientales,
+deportivos y el tiempo dedicado a labores de cuidados no remunerados,
+están relacionados con la satisfacción con la vida. Esto, a partir de
+los datos correspondientes a la Encuesta de Bienestar Social (en
+adelante EBS) 2023 mencionada en un principio.
+
+La satisfacción con la vida en la EBS se enmarca en el módulo de
+bienestar subjetivo, y por tanto en su definición incluye la percepción
+individual. El Informe sobre Desarrollo Humano de PNUD (2012) destaca la
+relevancia de incorporar la subjetividad de las personas al momento de
+repensar el desarrollo humano, mencionando que "(...) si bien continúan
+siendo importantes las variables estrictamente técnicas o económicas,
+pierden poder para explicar los cambios y las demandas sociales" (p.
+17). La relevancia del bienestar subjetivo recae en que aborda
+directamente la perspectiva de las personas, reflejando la realidad de
+una sociedad y entregando herramientas para poder comprender el problema
+de la satisfacción con la vida desde una perspectiva más amplia.
+
+En investigaciones previas ya se intentan relacionar variables como la
+contaminación ambiental, la realización de ejercicio físico, o el
+trabajo de cuidados con el bienestar subjetivo. Tanto en Ecuador como en
+México se concluye que los factores asociados a la contaminación
+ambiental influyen negativamente en el bienestar subjetivo (Guevara y
+Salazar, 2022; Lome, 2025). Por otro lado, también se ha demostrado que
+la actividad física tiene implicancias en el componente cognitivo del
+bienestar subjetivo (González, et al., 2013). Por último, hay diversas
+investigaciones que presentan relaciones entre la carga de labores de
+cuidado y el bienestar subjetivo, develando una relación inversa entre
+estas (Peña, et al., 2026)
+
+En primer lugar vamos a analizar la satisfacción con la vida en relación
+con la evaluación de la contaminación ambiental. La variable mide la
+evaluación subjetiva del estado del medio ambiente en la comuna que se
+reside. Formalmente, el estado del medio ambiente o su situación se
+puede entender en relación al instrumento "Estado del Medio Ambiente"
+del Ministerio del medio Ambiente (2025): este permite evaluar el estado
+de los componentes del medio ambiente, así como acciones y políticas
+públicas que se implementan para mitigar los problemas que los afectan.
+Por tanto, los componentes y acciones en torno a los problemas que
+enfrenta el ecosistema es lo que abarca el estado del medio ambiente.
+
+En segundo lugar, ha de analizarse la satisfacción con la vida en
+relación a la práctica de ejercicio físico. La actividad física ha de
+ser comprendida como una conducta regulada motivacionalmente y una
+herramienta para mejorar la salud y elevar su calidad de vida (González,
+et al., 2013).
+
+En tercer lugar, se realizará un análisis de la relación entre la
+satisfacción con la vida y el tiempo de trabajo de cuidados, no
+remunerado. En la EBS 2023 se presenta como un indicador que mide la
+cantidad de tiempo que le dedican las personas a diversas labores de
+cuidado en su conjunto. Resulta interesante relacionar este tema con la
+satisfacción con la vida, ya que las investigaciones más actuales
+respecto a este tema, suelen asociar la elevada carga de trabajo de
+cuidados (no remunerados) con un bajo nivel de bienestar subjetivo.
+Además, es un tema muy atingente ya que, debido al envejecimiento de la
+población que afronta la sociedad actual, el rol de cuidadora se ha
+vuelto muy relevante.
+
+El objetivo de este estudio es identificar la relación existente entre
+el nivel de satisfacción con la vida y la percepción sobre el estado del
+medio ambiente comunal, la frecuencia semanal de actividad física y el
+tiempo diario dedicado a labores de cuidado no remunerado en la EBS
+2023. A modo de hipótesis de la investigación, se espera que 1) a mejor
+evaluación del medioambiente exista una mayor satisfacción con la vida;
+2) que a mayor frecuencia semanal de actividad física aumente la
+satisfacción con la vida; y 3) que a mayor tiempo diario dedicado a
+labores de cuidado no remunerado exista una menor satisfacción con la
+vida.
+
+# 2 Metodología
+
+## 2.1 Datos
+
+La investigación utilizará como fuente de datos la Encuesta de Bienestar
+Social 2023 (EBS), cuya población objetivo corresponde a las personas de
+18 años o más que residen en viviendas particulares dentro del
+territorio nacional, siendo la unidad de análisis cada persona
+informante de 18 años y más. El diseño muestral utiliza una submuestra
+de la Encuesta Casen 2022 y considera dos fases. La primera fase
+corresponde a las viviendas encuestadas por Casen 2022 cuyo diseño
+muestral es probabilístico, estratificado, por conglomerados y en
+múltiples etapas. La segunda fase, corresponde a personas de 18 años y
+más, encuestadas a través de un muestreo aleatorio y estratificado por
+región.
+
+A partir de este diseño, se estableció una muestra objetivo de 12.369
+personas y se alcanzó una muestra lograda de 11.234 personas, cuyos
+criterios de selección consisten en formar parte de un hogar
+entrevistado por la Encuesta Casen 2022, residir en una vivienda
+particular y tener 18 años o más cumplidos.
+
+## 2.2 Variables
+
+La variable "a1", renombrada "satif_vida" al procesar los datos para un
+mayor entendimiento descriptivo, mide el nivel de satisfacción que el
+encuestado tiene respecto a su vida. Es una variable categórica ordinal
+tipo Likert que incluye: 1. Totalmente insatisfecho(a); 2.
+Insatisfecho(a); 3. Indiferente; 4. Satisfecho(a); 5. Totalmente
+satisfecho(a); 88. No sabe; 99. No responde. Esta variable fue
+recodificada de manera que 1 signifique "totalmente insatisfecho(a)" y 5
+signifique "totalmente satisfecho(a)".
+
+La variable "g2", renombrada "ev_medioambiente" al procesar los datos,
+mide la evaluación ambiental de cada encuestado respecto a su
+comunidad/localidad. Es una variable categórica ordinal tipo likert:
+incluye: 1. Pesimo; 2. Malo; 3. Regular; 4. Bueno; 5. Excelente; 88. No
+sabe; 99. No responde. Esta variable fue recodificada de manera que 1
+signifique "Pesimo" y 5 signifique "Excelente".
+
+La variable "ss8", renombrada "veces_deporte" al procesar los datos,
+mide la cantidad de veces que el encuestado realiza deporte durante al
+menos 30 minutos, fuera de su jornada laboral. Es una variable de razón:
+incluye: 0 (si no realiza deporte ni actividad física); el número exacto
+de veces declarado; -88. No sabe; -99. No responde.
+
+La variable "tcuidados" sin renombrar, es un indicador que mide el
+tiempo al día, que le dedica una persona, en total, a diversas labores
+de cuidados de manera no remunerada. Su nivel de medición es continua,
+específicamente de razón, porque el 0 significa una ausencia de horas.
+Primero se les pregunta a las personas si realizan cierta labor, y si es
+que responden afirmativamente, se les pregunta por cuánto tiempo la
+realizan. Se incluyen las siguientes variables: *"u7. El día de ayer,
+¿bañó, mudo, vistió o acostó a algún integrante de su hogar?", "u7_a.
+¿Por cuánto tiempo?"; "u8. El día de ayer ¿ayudó, dio de comer o
+amamantó a algún integrante de su hogar?", "u8_a. ¿Por cuánto tiempo?";
+"u9. El día de ayer ¿fue a dejar al colegio, ayudó en las tareas
+escolares, contó cuentos o leyó a algún integrante del hogar?", "u9_a.
+¿Por cuánto tiempo?"; "u10. En relación con las labores de cuidado, el
+día de ayer ¿dio medicamentos, realizó algún tratamiento por alguna
+enfermedad o lesión o acompañó a un centro de salud a algún integrante
+del hogar?", "u10_a. ¿Por cuánto tiempo?"; "u11. En relación con las
+labores de trabajo doméstico y de cuidados, el día de ayer ¿cuidó o
+ayudó a familiares que viven en otros hogares sin recibir un pago a
+cambio? (Considera que el cuidar a familiares implica dar de comer,
+mudar, bañar, llevar a algún lugar, dar medicamentos, entre otros.
+Considera que el ayudar a familiares implica cocinar, hacer el aseo,
+lavar la ropa.)", "u11_a. ¿Por cuánto tiempo?"*.
+
+| Concepto                                                      | Variable original | Variable recodificada | Nivel de medición | Categorías/Rango                                                                                                      |
+|:-----------|:----------|:----------|:----------|---------------------------|
+| Satisfacción con la vida                                      | "a1"              | "satif_vida"          | Ordinal           | 1 = Totalmente insatisfecho(a); 2 = Insatisfecho(a); 3 = Indiferente; 4 = Satisfecho(a); 5 = Totalmente satisfecho(a) |
+| Evaluación del medioambiente de la comuna/localidad           | "g2"              | "ev_medioambiente"    | Ordinal           | 1 = Pesimo; 2 = Malo; 3 = Regular; 4 = Bueno; 5 = Excelente                                                           |
+| Cantidad de veces que se practica deporte a la semana         | "ss8"             | "veces_deporte"       | De razón/conteo   | 0 - 30                                                                                                                |
+| Tiempo a la semana (en minutos) dedicado a labores de cuidado | "tcuidados"       | "tcuidados"           | De razón          | 0 - 2160                                                                                                              |
+
+: Operacionalización de las variables utilizadas.
+{#tbl-operacionalizacion}
+
+```{r}
+#| label: fig-1
+#| fig-align: center 
+#| out-width: '80%'
+#| fig-cap: 'Tabla: Resumen de descriptivos de todas las variables'
+#| echo: false
+descriptivos <- datos |>
+  dplyr::select(tcuidados, veces_deporte, satif_vida, ev_medioambiente)
+tab1 <- psych::describe(descriptivos) |>
+  kable() |>
+  kable_styling(full_width = TRUE)
+tab1
+save_kable(tab1, file = "output/tablas/tab1.html")
+
+```
+
+## 2.3 Métodos
+
+Para evaluar la Hipótesis 1, se calculó el coeficiente de correlación de
+Spearman () entre las variables "ev_medioambiente" y "satif_vida", para
+evaluar si existe una correlación positiva y estadísticamente
+significativa entre la evaluación del estado del medio ambiente comunal
+y la satisfacción con la vida. La correlación se calculó con Spearman
+debido a que ambas variables son ordinales categóricas.
+
+Para la Hipótesis 2, se calculó el coeficiente de correlación de
+Spearman () entre las variables "veces_deporte" y "satif_vida", para
+evaluar si existe una asociación positiva y estadísticamente
+significativa entre la frecuencia semanal de actividad física y la
+satisfacción con la vida. La correlación se calculó con Spearman debido
+a que la primera variable es de razón y la segunda es categórica.
+Además, la variable "veces_deporte" muestra una fuerte asimetría
+positiva (sesgo a la derecha), con una alta concentración de casos en
+cero (personas que no practican deporte) y colas largas con valores
+extremos, por lo que Spearman es el más adecuado.
+
+En el caso de la Hipótesis 3, se calculó el coeficiente de correlación
+de Spearman () entre las variables "tcuidados" y "satif_vida", para
+evaluar si existe una asociación negativa y estadísticamente
+significativa entre el tiempo diario dedicado a labores de cuidado no
+remunerado y la satisfacción con la vida. La correlación se calculó con
+Spearman debido a que la primera variable es de razón y la segunda es
+categórica. Además, la variable "tcuidados" muestra una fuerte asimetría
+positiva (sesgo a la derecha), por lo que Spearman es el más adecuado.
+
+En cuanto a los valores perdidos, se recodificaron los valores -88 = "No
+sabe" y -99 = "No responde" como valores perdidos del sistema (NA).
+
+Los análisis estadísticos para contraste de hipótesis, y análisis
+descriptivo se realizaron en el software RStudio.
+
+# 3 Análisis
+
+## 3.1 Análisis descriptivo
+
+### 3.1.1 Satisfacción de los/as encuestados/as respecto a su vida
+
+```{r}
+#| label: fig-2
+#| fig-align: center 
+#| out-width: '80%'
+#| fig-cap: 'Tabla de descriptivos: Satisfacción con la vida'
+#| echo: false
+tab2 <- psych::describe(datos$satif_vida) %>%
+  kable() %>%
+  kable_styling(full_width = TRUE)
+
+tab2
+save_kable(tab2, file = "output/tablas/tab2.html")
+
+```
+
+Se puede ver que en la @fig-2, la satisfacción con la vida (n=11220)
+presenta niveles elevados, con una mediana de 4 y un promedio de 3,89
+aproximadamente. Dado que la mediana es 4, se puede decir que por lo
+menos el 50% de las personas encuestadas tiene un alto nivel de
+satisfacción con la vida. Además, al presentarse una media de 3,89, se
+deduce que la mayoría de las personas se siente entre "indiferente" y
+"satisfecho" respecto a su vida.
+
+### 3.1.2 Evaluación del medioambiente de cada encuestado respecto a su localidad/comuna
+
+```{r}
+#| label: fig-4
+#| fig-align: center 
+#| out-width: '80%'
+#| fig-cap: 'Tabla de descriptivos: Evaluación del medioambiente'
+#| echo: false
+tab3 <- psych::describe(datos$ev_medioambiente) %>%
+  kable() %>%
+  kable_styling(full_width = TRUE)
+
+tab3
+save_kable(tab3, file = "output/tablas/tab3.html")
+
+```
+
+Se puede ver que en la @fig-4, la evaluación del medio ambiente
+(n=11218) evidencia una mediana de 3 y un promedio de 3,22. En base a
+esto, se deduce que por lo menos un 50% de las personas encuestadas
+muestra una postura neutra (marcando 3) o favorable (marcando 4 o 5)
+respecto al medioambiente de su comuna/localidad.
+
+```{r}
+#| label: fig-5
+#| fig-align: center 
+#| out-width: '80%'
+#| fig-cap: 'Grafico de barras: Evaluación del medioambiente según cada encuestado respecto a su localidad/comuna'
+#| echo: false
+grafico2 <- datos %>%
+  filter(!is.na(ev_medioambiente)) %>%
+  ggplot(aes(x = factor(ev_medioambiente))) +
+  geom_bar(color = "black", fill = "#5D3766") +
+  geom_text(aes(label = after_stat(count)), stat = "count", vjust = -0.5, colour = "black") +
+  labs(
+    title = "Gráfico de barras: Evaluación del medioambiente por comuna/localidad",
+    y = "Número de personas (n)",
+    x = "Evaluación del medioambiente (Siendo 1 'Pésimo' y 5 'Excelente')",
+    caption = "Fuente: Elaboración propia en base a la EBS 2023."
+  )
+grafico2
+```
+
+### 3.1.3 Cantidad de veces que los encuestados/as hacen deporte a la semana (durante al menos 30 minutos)
+
+```{r}
+#| label: fig-6
+#| fig-align: center 
+#| out-width: '80%'
+#| fig-cap: 'Tabla de descriptivos: Cantidad de veces a la semana que los encuestados hacen deporte'
+#| echo: false
+tab4 <- psych::describe(datos$veces_deporte) %>%
+  kable() %>%
+  kable_styling(full_width = TRUE)
+
+tab4
+save_kable(tab4, file = "output/tablas/tab4.html")
+
+```
+
+En la @fig-6 (que tiene un rango de respuesta de 0 a 30), se evidencia
+una mediana de 0 y un promedio de 1,12. En base a esto, se deduce que
+por lo menos un 50% de las personas encuestadas no realiza actividad
+deportiva (marcando 0). Por otro lado, hay un grupo minoritario que
+practica deporte con alta frecuencia, lo cual eleva el promedio hacia
+valores superiores, reflejándose en una marcada asimetría positiva
+(4,65) y una alta curtosis (42,18).
+
+```{r}
+#| label: fig-7
+#| fig-cap: 'Diagrama de cajón: Frecuencia semanal de las veces que se practica deporte durante al menos 30 minutos'
+
+diagrama1 <- datos %>%
+  filter(!is.na(veces_deporte)) %>%
+  ggplot(aes(x = "", y = veces_deporte)) +
+  geom_boxplot(
+    fill = "#5D3766",
+    color = "black",
+    alpha = 0.85,
+    width = 0.35,
+    outlier.shape = 21,
+    outlier.fill = "#5D3766",
+    outlier.color = "black",
+    outlier.size = 2.2
+  ) +
+  coord_flip() +
+  scale_y_continuous(breaks = seq(0, 30, by = 5)) +
+  labs(
+    title = "Distribución de la frecuencia semanal de veces que practican deporte durante al menos 30 minutos",
+    y = "Cantidad de veces que practican deporte por semana",
+    x = "",
+    caption = "Fuente: Elaboración propia en base a la EBS 2023."
+  ) +
+  theme_gray() +
+  theme(
+    axis.ticks.y = element_blank(),
+    axis.text.y = element_blank()
+  )
+
+diagrama1
+```
+
+### 3.1.4 Tiempo diario dedicado a labores de cuidado (entre quienes *sí* realizan labores)
+
+```{r}
+#| label: fig-8
+#| fig-align: center 
+#| out-width: '80%'
+#| fig-cap: 'Tabla de descriptivos: Tiempo diario dedicado a labores de cuidado'
+#| echo: false
+tab4 <- psych::describe(datos$tcuidados) %>%
+  kable() %>%
+  kable_styling(full_width = TRUE)
+
+tab4
+```
+
+En la @fig-8 (que mide el tiempo diario dedicado a labores de cuidado en
+minutos diarios, con un rango de 0 a 2.160), se evidencia una mediana de
+80 y un promedio de 127,98. En base a esto, se deduce que por lo menos
+un 50% de las personas encuestadas dedica 80 minutos diarios o menos a
+labores de cuidado. El promedio se ve arrastrado al alza por casos
+extremos con jornadas más extensas.
+
+```{r}
+#| label: fig-9
+#| fig-cap: 'Histograma: Tiempo total dedicado a labores de cuidado al día'
+histograma1 <- datos %>%
+  filter(!is.na(tcuidados)) %>%
+  ggplot(aes(x = tcuidados)) +
+  geom_histogram(
+    binwidth = 60,
+    boundary = 0,
+    color = "black",
+    fill = "#5D3766",
+    alpha = 0.9
+  ) +
+  scale_x_continuous(breaks = seq(0, 1500, by = 120)) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.1))) +
+  labs(
+    title = "Distribución del tiempo diario dedicado a labores de cuidado",
+    subtitle = "Intervalos de 60 minutos (considera solo a quienes sí realizaron labores el día anterior)",
+    y = "Número de personas (n)",
+    x = "Tiempo total de cuidados (minutos)",
+    caption = "Fuente: Elaboración propia en base a la EBS 2023."
+  ) +
+  theme_gray()
+
+histograma1
+```
+
+## 3.2 Análisis estadístico bivariado
+
+### 3.2.1 Hipótesis 1: cruce entre variables categóricas *"evaluación del medioambiente"* y *"satisfacción con la vida"*
+
+
+```{r}
+#| label: fig-10
+#| fig-cap: 'Tabla de contingencia de cruce entre variables categóricas'
+library(dplyr)
+library(tidyr)
+library(knitr)
+library(haven)
+library(kableExtra)
+library(dplyr)
+library(tidyr)
+library(knitr)
+library(kableExtra)
+library(haven)
+
+# 1. Crear la tabla
+tabla_contingencia <- datos %>%
+  filter(!is.na(satif_vida), !is.na(ev_medioambiente)) %>%
+  mutate(
+    satif_vida = as_factor(satif_vida),
+    ev_medioambiente = as_factor(ev_medioambiente)
+  ) %>%
+  count(satif_vida, ev_medioambiente) %>%
+  group_by(ev_medioambiente) %>%
+  mutate(
+    porcentaje = round(n / sum(n) * 100, 1),
+    celda = paste0(porcentaje, "% (", n, ")")
+  ) %>%
+  ungroup() %>%
+  select(satif_vida, ev_medioambiente, celda) %>%
+  pivot_wider(names_from = ev_medioambiente, values_from = celda, values_fill = "0% (0)") %>%
+  rename(`Satisfacción con la vida` = satif_vida)
+
+# 2. Formatear con título y denominador claro
+tabla_final <- kable(
+  tabla_contingencia,
+  format = "html",
+  caption = paste0(
+    "Satisfacción con la vida según evaluación del medio ambiente (% por columna y n). ",
+    "N = ", sum(!is.na(datos$satif_vida) & !is.na(datos$ev_medioambiente)), "."
+  )
+) %>%
+  kable_styling(full_width = FALSE)
+
+
+
+save_kable(tabla_final, file = "output/tablas/tabla_contingencia.html")
+```
+
+**Prueba de hipótesis**
+
+```{r}
+#| label: fig-11
+#| fig-cap: Resultados del cálculo de correlación de Spearman para H1
+tabla_spearman_individual(datos$satif_vida, datos$ev_medioambiente)
+tab_spearman_deporte <- tabla_spearman_individual(datos$satif_vida, datos$veces_deporte)
+writeLines(as.character(tab_spearman_deporte), "output/tablas/spearman_satif_deporte.html")
+
+```
+
+H0: La relación entre la satisfacción con la vida (satif_vida) y la
+evaluación del medio ambiente (ev_medioambiente) es nula o negativa.
+
+HA: En la medida en que la evaluación del medio ambiente
+(ev_medioambiente) es mayor, la satisfacción con la vida (satif_vida) es
+mayor.
+
+En la @fig-11, se ve que el coeficiente de correlación de Spearman es
+0,077, lo cual demuestra que a mejor evaluación del medioambiente,
+tiende a aumentar ligeramente la satisfacción con la vida. Sin embargo,
+al ser un valor inferior a 0,10, según los criterios de Cohen (1988),
+representa una asociación muy débil o despreciable en términos
+prácticos. Además, la relación es estadísticamente significativa con un
+p\<0,001 (p-value = 0.0000000000000002563), por ende es posible rechazar
+la hipótesis nula, es decir, que no existe asociación entre variables,
+entregando evidencia a favor de una relación entre ambas variables con
+un 99,9% de confianza.
+
+Respecto a la incertidumbre de la estimación, la @fig-11 muestra que el
+intervalo de confianza al 95% osciló entre \[0,059,0,096\] (n=11.204).
+Dado que el rango no incluye al cero, se confirma que la asociación
+positiva es estadísticamente significativa (p\<0,001). Asimismo, la
+estrechez del intervalo refleja una alta precisión en la estimación
+muestral y permite concluir con un 95% de confianza que, en la
+población, la magnitud de esta relación se ubica en un nivel muy débil.
+
+### 3.2.2 Hipótesis 2: cruce entre variables *"satif_vida"* y *"veces_deporte"* (categórica y continua)
+
+```{r}
+#| label: fig-12
+#| fig-cap: Gráfico de dispersión entre satisfacción con la vida y cantidad de veces a la semana que se realiza deporte
+ggplot(datos, aes(x = satif_vida, y = veces_deporte)) + 
+  geom_jitter(width = 0.2, height = 0.2)
+```
+
+```{r}
+#| label: fig-13
+#| fig-cap: Resultados del cálculo de correlación de Spearman para H2
+tabla_spearman_individual(datos$satif_vida, datos$veces_deporte)
+
+```
+
+H0: La relación entre la satisfacción con la vida (satif_vida) y la
+cantidad de veces que se practica deporte (veces_deporte) es nula o
+negativa.
+
+HA: En la medida en que la cantidad de veces que se practica deporte
+(veces_deporte) es mayor, la satisfacción con la vida (satif_vida) es
+mayor.
+
+En la @fig-12 se puede observar que hay una alta concentración de
+personas que *no* practican deporte ninguna vez a la semana, esto se ve
+en la base densa que presenta el gráfico en "0 veces". Se observan
+también, valores extremos hacia el límite superior (30). Esto confirma
+la necesidad de usar Spearman para evitar que dichos valores alteren y
+desvíen el resultado de la correlación.
+
+Además, en la @fig-13 se muestra que el coeficiente de correlación de
+Spearman es 0.097, lo que refleja que mientras mayor frecuencia de
+deporte, tiende a aumentar ligeramente la satisfacción con la vida. Sin
+embargo, al ser un valor cercano a 0,10, según los criterios de Cohen
+(1988), representa una asociación muy débil o pequeña. Además, la
+relación es estadísticamente significativa con un p\<0.01, por ende es
+posible rechazar la hipótesis nula, es decir, que no existe asociación
+entre variables, entregando evidencia a favor de una relación entre
+ambas variables, con un 99,9% de confianza.
+
+Respecto a la incertidumbre de la estimación, la @fig-13 muestra que el
+intervalo de confianza al 95%, osciló entre \[0,079,0,116\] (n=11.181).
+Dado que ambos límites son positivos y el intervalo no incluye al cero,
+se confirma que la asociación positiva es estadísticamente significativa
+(p\<0,001). Asimismo, la estrechez del intervalo evidencia una alta
+precisión en la estimación muestral y permite concluir con un 95% de
+confianza que, en la población, la magnitud de esta relación se sitúa en
+un nivel muy débil.
+
+### 3.2.3 Hipótesis 3: Cruce entre variables *"satif_vida"* y *"tcuidados"* (categórica y continua)
+
+```{r}
+#| label: fig-14
+#| fig-cap: Gráfico de dispersión entre satisfacción con la vida y minutos diarios destinados a trabajo de cuidado
+ggplot(datos, aes(x = satif_vida, y = tcuidados)) + 
+  geom_jitter(width = 0.2, height = 0.2)
+```
+
+```{r}
+#| label: fig-15
+#| fig-cap: Resultados del cálculo de correlación de Spearman para H3
+tabla_spearman_individual(datos$satif_vida, datos$tcuidados)
+tab_spearman_tcuidados <- tabla_spearman_individual(datos$satif_vida, datos$tcuidados)
+
+writeLines(as.character(tab_spearman_tcuidados), "output/tablas/spearman_satif_tcuidados.html")
+
+```
+
+H0: La relación entre la satisfacción con la vida (satif_vida) y el
+tiempo dedicado a labores de cuidado no remunerado (tcuidados) es nula o
+positiva.
+
+HA: En la medida en que el tiempo dedicado a labores de cuidado no
+remunerado (tcuidados) es mayor, la satisfacción con la vida
+(satif_vida) es menor.
+
+En la @fig-14 se observa una asimetría positiva y una alta concentración
+en valores bajos. Además se distinguen casos atípicos que superan los
+1000 o incluso los 2000 minutos diarios (equivalentes a más de 12
+horas). Esto confirma por qué era indispensable usar Spearman en lugar
+de Pearson, ya que esos valores extremos hubieran distorsionado la
+correlación.
+
+La @fig-15 muestra que el coeficiente de correlación de Spearman es
+-0,012, lo que refleja que a mayor tiempo dedicado a cuidados, tiende a
+disminuir levemente la satisfacción con la vida. Sin embargo, al ser un
+valor muy inferior a 0,10, según los criterios de Cohen (1988),
+representa una asociación nula o despreciable. Además, la relación no es
+estadísticamente significativa con un p = 0,421 (mayor al criterio =
+0,05), por ende no es posible rechazar la hipótesis nula, es decir, no
+existe evidencia estadística suficiente para afirmar que haya una
+asociación real entre ambas variables en la población.
+
+Respecto a la incertidumbre de la estimación, la @fig-15 muestra que el
+intervalo de confianza al 95%, osciló entre \[-0,041,0,017\] (n=4.488).
+Dado que este rango incluye el valor cero, no es posible descartar que
+la relación real en la población sea nula, lo que respalda la falta de
+significación estadística (p=0,421). Asimismo, la estrechez del
+intervalo refleja una alta precisión en la estimación, confirmando que
+la magnitud de la asociación es muy baja.
+
+## 3.3 Discusión de resultados
+
+En primer lugar, respecto a la Hipótesis 1, los resultados entregan
+evidencia estadística a favor de una asociación positiva entre la
+evaluación del estado del medio ambiente comunal y la satisfacción con
+la vida. Este hallazgo converge con las investigaciones previas en
+contextos latinoamericanos (Guevara y Salazar, 2022; Lome, 2025), las
+cuales plantean que las condiciones y percepciones ambientales del
+entorno cotidiano inciden en el bienestar subjetivo. No obstante, la
+magnitud muy débil del coeficiente indica que, aunque la asociación
+existe en la población, la valoración ambiental comunal por sí sola
+podría explicar una fracción muy reducida de la variación de la
+satisfacción con la vida.
+
+En segundo lugar, en relación con la Hipótesis 2, se obtuvo evidencia
+estadística a favor de una relación positiva entre la frecuencia semanal
+de actividad física y la satisfacción con la vida. Esto respalda lo
+señalado por González et al. (2013) respecto al rol de la práctica
+deportiva como un factor vinculado al componente cognitivo del bienestar
+subjetivo y la calidad de vida. Sin embargo, la baja magnitud de la
+asociación por sí sola no puede establecer relaciones causales con la
+satisfacción de vida.
+
+En tercer lugar, frente a la Hipótesis 3, los datos no entregan
+evidencia estadística suficiente para sostener una relación negativa
+entre el tiempo diario dedicado a labores de cuidado no remunerado y la
+satisfacción con la vida. A diferencia de lo reportado por Peña et al.
+(2026), quienes observan una relación inversa entre carga de cuidados y
+bienestar subjetivo, en esta muestra la asociación es prácticamente
+nula. Cabe destacar que la inexistencia de evidencia estadística en este
+cruce no implica necesariamente ausencia de fenómeno: es importante
+considerar que la variable tcuidados presentó una reducción muestral
+importante con respecto al total de la encuesta (n=4.490 frente a
+N=11.234), pudiendo haber afectado considerablemente los resultados.
+
+# 4 Conclusiones
+
+El presente estudio tuvo como objetivo analizar la relación entre la
+satisfacción con la vida y tres dimensiones relevantes de la vida
+cotidiana en Chile (la evaluación del medio ambiente comunal, la
+frecuencia de práctica deportiva y el tiempo diario dedicado a cuidados
+no remunerados) a partir de la Encuesta de Bienestar Social 2023. Los
+resultados permiten concluir que existe evidencia estadística a favor de
+una asociación positiva, aunque de magnitud muy débil, tanto entre la
+percepción ambiental y la satisfacción vital (=0,077), como entre la
+frecuencia de actividad física y dicha satisfacción (=0,097). En cambio,
+no se halló evidencia suficiente para respaldar una asociación entre el
+tiempo de cuidados no remunerados y el bienestar subjetivo (=-0,012).
+
+Entre las principales limitaciones del estudio se encuentra el carácter
+bivariado del estudio, impidiendo establecer relaciones de causalidad.
+Esto se traduce en que, a pesar de que se encuentra evidencia favorable
+para establecer asociaciones entre las variables, no es posible
+determinar que la relación es causal puesto que pueden estar incidiendo
+otros factores en la satisfacción con la vida. Para futuros análisis,
+podrían considerarse otras variables que inciden en la satisfacción con
+la vida. De esta manera será posible comprender la variable desde una
+perspectiva más íntegra, pudiendo aproximarse a determinar relaciones de
+causalidad.
+
+# 5 Bibliografía
+
+::: {#refs}
+:::
