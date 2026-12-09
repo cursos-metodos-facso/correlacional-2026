@@ -1,2 +1,1625 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"></html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Estadística Correlacional">
+
+<title>Pauta Recuperativas – Estadística Correlacional</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../images/logo.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-628f9a5d31c3ee493bf57b721354c864.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="Pauta Recuperativas – Estadística Correlacional">
+<meta property="og:image" content="https://correlacional.metodos-facso.org/news/images/prueba.png">
+<meta property="og:site_name" content="Estadística Correlacional">
+<meta property="og:locale" content="es">
+<meta property="og:image:height" content="447">
+<meta property="og:image:width" content="447">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Estadística Correlacional</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../news/index.html"> 
+<span class="menu-text">Informaciones</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../syllabus.html"> 
+<span class="menu-text">Programa</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../schedule.html"> 
+<span class="menu-text">Planificación</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../content/index.html"> 
+<span class="menu-text">Clases</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../assignment/index.html"> 
+<span class="menu-text">Prácticos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../trabajos/trabajos.html"> 
+<span class="menu-text">Trabajos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../resource/index.html"> 
+<span class="menu-text">Recursos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../ayudantes.html"> 
+<span class="menu-text">Ayudantes</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#formulario-de-correción-httpsforms.glegkyddhkssxevxc5pa" id="toc-formulario-de-correción-httpsforms.glegkyddhkssxevxc5pa" class="nav-link active" data-scroll-target="#formulario-de-correción-httpsforms.glegkyddhkssxevxc5pa">Formulario de correción: https://forms.gle/GKYDdHKsSXEVXC5PA</a></li>
+  <li><a href="#recuperativa-unidad-1-inferencia-estadística" id="toc-recuperativa-unidad-1-inferencia-estadística" class="nav-link" data-scroll-target="#recuperativa-unidad-1-inferencia-estadística">Recuperativa Unidad 1: Inferencia estadística</a>
+  <ul class="collapse">
+  <li><a href="#selección-múltiple" id="toc-selección-múltiple" class="nav-link" data-scroll-target="#selección-múltiple">Selección múltiple</a>
+  <ul class="collapse">
+  <li><a href="#a.-error-estándar-y-tamaño-muestral" id="toc-a.-error-estándar-y-tamaño-muestral" class="nav-link" data-scroll-target="#a.-error-estándar-y-tamaño-muestral">1a. Error estándar y tamaño muestral</a></li>
+  <li><a href="#b.-hipótesis-y-región-de-rechazo" id="toc-b.-hipótesis-y-región-de-rechazo" class="nav-link" data-scroll-target="#b.-hipótesis-y-región-de-rechazo">1b. Hipótesis y región de rechazo</a></li>
+  <li><a href="#c.-valor-p-y-decisión-estadística" id="toc-c.-valor-p-y-decisión-estadística" class="nav-link" data-scroll-target="#c.-valor-p-y-decisión-estadística">1c. Valor p y decisión estadística</a></li>
+  <li><a href="#d.-estadístico-t-e-intervalo-de-confianza" id="toc-d.-estadístico-t-e-intervalo-de-confianza" class="nav-link" data-scroll-target="#d.-estadístico-t-e-intervalo-de-confianza">1d. Estadístico t e intervalo de confianza</a></li>
+  </ul></li>
+  <li><a href="#preguntas-de-definición" id="toc-preguntas-de-definición" class="nav-link" data-scroll-target="#preguntas-de-definición">Preguntas de definición</a>
+  <ul class="collapse">
+  <li><a href="#qué-es-el-valor-p-en-una-prueba-de-hipótesis-1-punto" id="toc-qué-es-el-valor-p-en-una-prueba-de-hipótesis-1-punto" class="nav-link" data-scroll-target="#qué-es-el-valor-p-en-una-prueba-de-hipótesis-1-punto">¿Qué es el valor p en una prueba de hipótesis? (1 punto)</a></li>
+  <li><a href="#en-qué-consiste-el-error-de-tipo-i-1-punto" id="toc-en-qué-consiste-el-error-de-tipo-i-1-punto" class="nav-link" data-scroll-target="#en-qué-consiste-el-error-de-tipo-i-1-punto">¿En qué consiste el error de tipo I? (1 punto)</a></li>
+  <li><a href="#qué-es-el-nivel-de-significación-alpha-1-punto" id="toc-qué-es-el-nivel-de-significación-alpha-1-punto" class="nav-link" data-scroll-target="#qué-es-el-nivel-de-significación-alpha-1-punto">¿Qué es el nivel de significación (<span class="math inline">\(\alpha\)</span>)? (1 punto)</a></li>
+  <li><a href="#en-qué-consiste-el-error-de-tipo-ii-1-punto" id="toc-en-qué-consiste-el-error-de-tipo-ii-1-punto" class="nav-link" data-scroll-target="#en-qué-consiste-el-error-de-tipo-ii-1-punto">¿En qué consiste el error de tipo II? (1 punto)</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#recuperativa-unidad-2-asociación-entre-variables" id="toc-recuperativa-unidad-2-asociación-entre-variables" class="nav-link" data-scroll-target="#recuperativa-unidad-2-asociación-entre-variables">Recuperativa Unidad 2: Asociación entre variables</a>
+  <ul class="collapse">
+  <li><a href="#selección-múltiple-1" id="toc-selección-múltiple-1" class="nav-link" data-scroll-target="#selección-múltiple-1">Selección múltiple</a>
+  <ul class="collapse">
+  <li><a href="#a.-interpretación-de-una-correlación" id="toc-a.-interpretación-de-una-correlación" class="nav-link" data-scroll-target="#a.-interpretación-de-una-correlación">1a. Interpretación de una correlación</a></li>
+  <li><a href="#b.-selección-del-coeficiente-de-correlación" id="toc-b.-selección-del-coeficiente-de-correlación" class="nav-link" data-scroll-target="#b.-selección-del-coeficiente-de-correlación">1b. Selección del coeficiente de correlación</a></li>
+  <li><a href="#c.-frecuencias-observadas-y-esperadas" id="toc-c.-frecuencias-observadas-y-esperadas" class="nav-link" data-scroll-target="#c.-frecuencias-observadas-y-esperadas">1c. Frecuencias observadas y esperadas</a></li>
+  <li><a href="#d.-chi-cuadrado-tamaño-de-efecto-y-participación" id="toc-d.-chi-cuadrado-tamaño-de-efecto-y-participación" class="nav-link" data-scroll-target="#d.-chi-cuadrado-tamaño-de-efecto-y-participación">1d. Chi cuadrado, tamaño de efecto y participación</a></li>
+  </ul></li>
+  <li><a href="#preguntas-de-definición-1" id="toc-preguntas-de-definición-1" class="nav-link" data-scroll-target="#preguntas-de-definición-1">Preguntas de definición</a>
+  <ul class="collapse">
+  <li><a href="#en-qué-se-diferencian-phi-y-v-de-cramer-1-punto" id="toc-en-qué-se-diferencian-phi-y-v-de-cramer-1-punto" class="nav-link" data-scroll-target="#en-qué-se-diferencian-phi-y-v-de-cramer-1-punto">¿En qué se diferencian Phi y V de Cramer? (1 punto)</a></li>
+  <li><a href="#en-qué-consiste-la-prueba-de-chi-cuadrado-1-punto" id="toc-en-qué-consiste-la-prueba-de-chi-cuadrado-1-punto" class="nav-link" data-scroll-target="#en-qué-consiste-la-prueba-de-chi-cuadrado-1-punto">¿En qué consiste la prueba de Chi cuadrado? (1 punto)</a></li>
+  <li><a href="#en-qué-se-diferencia-una-correlación-tetracórica-de-una-correlación-policórica-1-punto" id="toc-en-qué-se-diferencia-una-correlación-tetracórica-de-una-correlación-policórica-1-punto" class="nav-link" data-scroll-target="#en-qué-se-diferencia-una-correlación-tetracórica-de-una-correlación-policórica-1-punto">¿En qué se diferencia una correlación tetracórica de una correlación policórica? (1 punto)</a></li>
+  <li><a href="#la-covarianza-es-equivalente-al-concepto-de-correlación-justifique.-1-punto" id="toc-la-covarianza-es-equivalente-al-concepto-de-correlación-justifique.-1-punto" class="nav-link" data-scroll-target="#la-covarianza-es-equivalente-al-concepto-de-correlación-justifique.-1-punto">¿La covarianza es equivalente al concepto de correlación? Justifique. (1 punto)</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<div class="back-nav"><a href="../news/">← News</a></div>
+
+<header id="title-block-header" class="news quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Pauta Recuperativas</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">info</div>
+    <div class="quarto-category">recursos</div>
+  </div>
+  </div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Posted</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">lunes diciembre 7, 2026 at 12:00 AM</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="formulario-de-correción-httpsforms.glegkyddhkssxevxc5pa" class="level1">
+<h1>Formulario de correción: https://forms.gle/GKYDdHKsSXEVXC5PA</h1>
+</section>
+<section id="recuperativa-unidad-1-inferencia-estadística" class="level1">
+<h1>Recuperativa Unidad 1: Inferencia estadística</h1>
+<section id="selección-múltiple" class="level2">
+<h2 class="anchored" data-anchor-id="selección-múltiple">Selección múltiple</h2>
+<section id="a.-error-estándar-y-tamaño-muestral" class="level3">
+<h3 class="anchored" data-anchor-id="a.-error-estándar-y-tamaño-muestral">1a. Error estándar y tamaño muestral</h3>
+<p>Ambas investigaciones tienen la misma desviación estándar, pero A utiliza 150 casos y B utiliza 600. Como el error estándar depende de la raíz cuadrada del tamaño muestral, podemos comparar ambos errores directamente:</p>
+<p><span class="math display">\[
+\sqrt{\frac{150}{600}}=\sqrt{0,25}=0,5
+\]</span></p>
+<p><strong>Respuesta:</strong> el error estándar de B es la mitad del de A y, por tanto, B tiene mayor precisión. Esto no garantiza que su media observada esté necesariamente más cerca de la media poblacional.</p>
+</section>
+<section id="b.-hipótesis-y-región-de-rechazo" class="level3">
+<h3 class="anchored" data-anchor-id="b.-hipótesis-y-región-de-rechazo">1b. Hipótesis y región de rechazo</h3>
+<p>Se busca determinar si las personas desempleadas (D) tienen menor satisfacción con la vida que las ocupadas (O). Como se resta D menos O, esperamos una diferencia negativa:</p>
+<ul>
+<li><span class="math inline">\(H_A: \mu_D &lt; \mu_O\)</span></li>
+<li><span class="math inline">\(H_0: \mu_D \geq \mu_O\)</span></li>
+</ul>
+<p>La prueba es de cola izquierda: para rechazar <span class="math inline">\(H_0\)</span>, el estadístico t debe ser menor que <span class="math inline">\(-1,66\)</span>. Sin embargo, el resultado obtenido es <span class="math inline">\(t=2,10\)</span>, que es positivo y queda fuera de la región de rechazo.</p>
+<p><strong>Respuesta:</strong> no se rechaza <span class="math inline">\(H_0\)</span>. La evidencia es insuficiente para sostener que las personas desempleadas tienen menor satisfacción con la vida.</p>
+</section>
+<section id="c.-valor-p-y-decisión-estadística" class="level3">
+<h3 class="anchored" data-anchor-id="c.-valor-p-y-decisión-estadística">1c. Valor p y decisión estadística</h3>
+<p>Se busca determinar si existen diferencias en la participación política entre hombres y mujeres. Se obtuvo un valor p de 0,08 y se estableció un nivel de significación de 0,05.</p>
+<p>Como <span class="math inline">\(p=0,08&gt;0,05\)</span>, no se cumple el criterio para rechazar la hipótesis nula.</p>
+<p><strong>Respuesta:</strong> no se rechaza <span class="math inline">\(H_0\)</span>. La evidencia es insuficiente para sostener que los promedios poblacionales son diferentes. Esto no demuestra que sean iguales ni que la diferencia sea pequeña.</p>
+</section>
+<section id="d.-estadístico-t-e-intervalo-de-confianza" class="level3">
+<h3 class="anchored" data-anchor-id="d.-estadístico-t-e-intervalo-de-confianza">1d. Estadístico t e intervalo de confianza</h3>
+<p>El promedio de bienestar subjetivo es 70 para las personas con empleo formal y 64 para aquellas con empleo informal. La diferencia es de 6 puntos. Si el error estándar aumenta de 2 a 4, debemos dividir la misma diferencia por un número mayor:</p>
+<ul>
+<li>t original: <span class="math inline">\(6/2=3\)</span>.</li>
+<li>t nuevo: <span class="math inline">\(6/4=1,5\)</span>.</li>
+</ul>
+<p>Además, al aumentar el error estándar, el intervalo de confianza se amplía. El nuevo intervalo se obtiene calculando <span class="math inline">\(6\pm1,98\times4\)</span>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Indicador</th>
+<th style="text-align: center;">Original</th>
+<th style="text-align: center;">Nuevo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Estadístico t</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1,5</td>
+</tr>
+<tr class="even">
+<td>IC al 95 %</td>
+<td style="text-align: center;">[2,03; 9,97]</td>
+<td style="text-align: center;">[-1,92; 13,92]</td>
+</tr>
+<tr class="odd">
+<td>¿Incluye el cero?</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr class="even">
+<td>Decisión</td>
+<td style="text-align: center;">Se rechaza <span class="math inline">\(H_0\)</span></td>
+<td style="text-align: center;">No se rechaza <span class="math inline">\(H_0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Respuesta:</strong> t disminuye, el intervalo se amplía e incluye el cero y ya no se rechaza <span class="math inline">\(H_0\)</span>. La diferencia observada sigue siendo la misma, pero su estimación es menos precisa. El nuevo intervalo es aproximado porque se utiliza el valor crítico de 1,98.</p>
+</section>
+</section>
+<section id="preguntas-de-definición" class="level2">
+<h2 class="anchored" data-anchor-id="preguntas-de-definición">Preguntas de definición</h2>
+<section id="qué-es-el-valor-p-en-una-prueba-de-hipótesis-1-punto" class="level3">
+<h3 class="anchored" data-anchor-id="qué-es-el-valor-p-en-una-prueba-de-hipótesis-1-punto">¿Qué es el valor p en una prueba de hipótesis? (1 punto)</h3>
+<p>Es la probabilidad de obtener un resultado tan extremo como el observado, o más extremo, suponiendo que <span class="math inline">\(H_0\)</span> es verdadera y que se cumplen los supuestos de la prueba.</p>
+<ul>
+<li>Probabilidad bajo <span class="math inline">\(H_0\)</span>: 0,5 puntos.</li>
+<li>Resultado tan extremo como el observado o más extremo: 0,5 puntos.</li>
+</ul>
+</section>
+<section id="en-qué-consiste-el-error-de-tipo-i-1-punto" class="level3">
+<h3 class="anchored" data-anchor-id="en-qué-consiste-el-error-de-tipo-i-1-punto">¿En qué consiste el error de tipo I? (1 punto)</h3>
+<p>Consiste en rechazar <span class="math inline">\(H_0\)</span> cuando es verdadera. Por ejemplo, concluir que existe una diferencia poblacional cuando en realidad no existe.</p>
+<ul>
+<li>Rechazar <span class="math inline">\(H_0\)</span>: 0,5 puntos.</li>
+<li>Cuando <span class="math inline">\(H_0\)</span> es verdadera: 0,5 puntos.</li>
+</ul>
+</section>
+<section id="qué-es-el-nivel-de-significación-alpha-1-punto" class="level3">
+<h3 class="anchored" data-anchor-id="qué-es-el-nivel-de-significación-alpha-1-punto">¿Qué es el nivel de significación (<span class="math inline">\(\alpha\)</span>)? (1 punto)</h3>
+<p>Es el nivel establecido antes de la prueba que fija la probabilidad máxima tolerada de cometer un error de tipo I. Por ejemplo, <span class="math inline">\(\alpha=0,05\)</span> fija ese límite en un 5 %.</p>
+<ul>
+<li>Nivel establecido previamente: 0,5 puntos.</li>
+<li>Riesgo máximo tolerado de rechazar <span class="math inline">\(H_0\)</span> cuando es verdadera: 0,5 puntos.</li>
+</ul>
+</section>
+<section id="en-qué-consiste-el-error-de-tipo-ii-1-punto" class="level3">
+<h3 class="anchored" data-anchor-id="en-qué-consiste-el-error-de-tipo-ii-1-punto">¿En qué consiste el error de tipo II? (1 punto)</h3>
+<p>Consiste en no rechazar <span class="math inline">\(H_0\)</span> cuando es falsa. Por ejemplo, no detectar estadísticamente una diferencia que sí existe en la población.</p>
+<ul>
+<li>No rechazar <span class="math inline">\(H_0\)</span>: 0,5 puntos.</li>
+<li>Cuando <span class="math inline">\(H_0\)</span> es falsa: 0,5 puntos.</li>
+</ul>
+</section>
+</section>
+</section>
+<section id="recuperativa-unidad-2-asociación-entre-variables" class="level1">
+<h1>Recuperativa Unidad 2: Asociación entre variables</h1>
+<section id="selección-múltiple-1" class="level2">
+<h2 class="anchored" data-anchor-id="selección-múltiple-1">Selección múltiple</h2>
+<section id="a.-interpretación-de-una-correlación" class="level3">
+<h3 class="anchored" data-anchor-id="a.-interpretación-de-una-correlación">1a. Interpretación de una correlación</h3>
+<p>En la tabla de correlaciones, buscamos el cruce entre escolaridad e ingreso. El resultado es <span class="math inline">\(r=0{,}40\)</span>, con tres asteriscos.</p>
+<ul>
+<li>El signo positivo indica una relación directa.</li>
+<li>El valor de 0,40 indica una asociación moderada, según los criterios de Cohen.</li>
+<li>Los tres asteriscos indican que la correlación es estadísticamente significativa (<span class="math inline">\(p&lt;0{,}001\)</span>).</li>
+</ul>
+<p><strong>Respuesta:</strong> la correlación es positiva, moderada y significativa: a mayor escolaridad, mayores ingresos, en promedio. Esto no implica una relación causal.</p>
+</section>
+<section id="b.-selección-del-coeficiente-de-correlación" class="level3">
+<h3 class="anchored" data-anchor-id="b.-selección-del-coeficiente-de-correlación">1b. Selección del coeficiente de correlación</h3>
+<p>Para elegir el coeficiente, identificamos el tipo de cada variable: sexo es categórica dicotómica (0 = hombre, 1 = mujer) e ingreso es cuantitativa continua.</p>
+<p><strong>Respuesta:</strong> corresponde utilizar la correlación punto-biserial, que mide la asociación entre una variable dicotómica y una continua. Es equivalente a la correlación de Pearson cuando la variable dicotómica se codifica con 0 y 1.</p>
+</section>
+<section id="c.-frecuencias-observadas-y-esperadas" class="level3">
+<h3 class="anchored" data-anchor-id="c.-frecuencias-observadas-y-esperadas">1c. Frecuencias observadas y esperadas</h3>
+<p>En una prueba de Chi cuadrado, la frecuencia esperada se obtiene multiplicando el total de la fila por el total de la columna y dividiendo por el total de casos.</p>
+<p>Para la celda Educación Media / Participación Sí, el cálculo es:</p>
+<p><span class="math display">\[
+E=\frac{20\times30}{60}=10
+\]</span></p>
+<p>La frecuencia observada también es 10. Como ambas son iguales, su diferencia es cero.</p>
+<p><strong>Respuesta:</strong> la celda Educación Media / Participación Sí no aporta al estadístico Chi cuadrado, porque su frecuencia observada coincide con la esperada.</p>
+</section>
+<section id="d.-chi-cuadrado-tamaño-de-efecto-y-participación" class="level3">
+<h3 class="anchored" data-anchor-id="d.-chi-cuadrado-tamaño-de-efecto-y-participación">1d. Chi cuadrado, tamaño de efecto y participación</h3>
+<p>La tabla reporta <span class="math inline">\(\chi^2=6{,}40\)</span>, <span class="math inline">\(gl=2\)</span>, <span class="math inline">\(p=0{,}041\)</span> y un V de Cramer de 0,33.</p>
+<ul>
+<li>Como <span class="math inline">\(0{,}041&lt;0{,}05\)</span>, se rechaza <span class="math inline">\(H_0\)</span> de independencia.</li>
+<li>El V de Cramer de 0,33 indica una asociación moderada, según los criterios utilizados en la evaluación.</li>
+</ul>
+<p>Para identificar qué grupo participa proporcionalmente más, calculamos el porcentaje de participación dentro de cada nivel educacional:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Nivel educacional</th>
+<th style="text-align: center;">Participación Sí</th>
+<th style="text-align: center;">Porcentaje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Básica</td>
+<td style="text-align: center;">6 de 20</td>
+<td style="text-align: center;">30 %</td>
+</tr>
+<tr class="even">
+<td>Media</td>
+<td style="text-align: center;">10 de 20</td>
+<td style="text-align: center;">50 %</td>
+</tr>
+<tr class="odd">
+<td>Superior</td>
+<td style="text-align: center;">14 de 20</td>
+<td style="text-align: center;">70 %</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Respuesta:</strong> se rechaza <span class="math inline">\(H_0\)</span>. Existe una asociación estadísticamente significativa y moderada entre el nivel educacional y la participación en manifestaciones. El nivel Superior participa proporcionalmente más.</p>
+</section>
+</section>
+<section id="preguntas-de-definición-1" class="level2">
+<h2 class="anchored" data-anchor-id="preguntas-de-definición-1">Preguntas de definición</h2>
+<section id="en-qué-se-diferencian-phi-y-v-de-cramer-1-punto" class="level3">
+<h3 class="anchored" data-anchor-id="en-qué-se-diferencian-phi-y-v-de-cramer-1-punto">¿En qué se diferencian Phi y V de Cramer? (1 punto)</h3>
+<p>Ambos coeficientes permiten medir el tamaño de efecto de la asociación entre dos variables categóricas. Phi se utiliza en tablas de 2 × 2, mientras que V de Cramer permite analizar tablas de mayores dimensiones y también puede utilizarse en tablas de 2 × 2.</p>
+<ul>
+<li>Identificar que miden el tamaño de efecto de la asociación: 0,5 puntos.</li>
+<li>Identificar el uso de Phi en tablas de 2 × 2: 0,25 puntos.</li>
+<li>Identificar el uso de V de Cramer en tablas mayores a 2 × 2: 0,25 puntos.</li>
+</ul>
+</section>
+<section id="en-qué-consiste-la-prueba-de-chi-cuadrado-1-punto" class="level3">
+<h3 class="anchored" data-anchor-id="en-qué-consiste-la-prueba-de-chi-cuadrado-1-punto">¿En qué consiste la prueba de Chi cuadrado? (1 punto)</h3>
+<p>Es una prueba que permite evaluar si existe una asociación estadísticamente significativa entre dos variables categóricas, comparando las frecuencias observadas con las esperadas bajo el supuesto de independencia.</p>
+<ul>
+<li>Identificar que evalúa la asociación entre variables categóricas: 0,5 puntos.</li>
+<li>Explicar la comparación entre frecuencias observadas y esperadas: 0,5 puntos.</li>
+</ul>
+</section>
+<section id="en-qué-se-diferencia-una-correlación-tetracórica-de-una-correlación-policórica-1-punto" class="level3">
+<h3 class="anchored" data-anchor-id="en-qué-se-diferencia-una-correlación-tetracórica-de-una-correlación-policórica-1-punto">¿En qué se diferencia una correlación tetracórica de una correlación policórica? (1 punto)</h3>
+<p>La correlación tetracórica estima la asociación entre dos variables dicotómicas y la policórica entre dos variables ordinales, suponiendo que representan variables continuas subyacentes. La tetracórica es un caso particular de la policórica, cuando ambas variables tienen dos categorías.</p>
+</section>
+<section id="la-covarianza-es-equivalente-al-concepto-de-correlación-justifique.-1-punto" class="level3">
+<h3 class="anchored" data-anchor-id="la-covarianza-es-equivalente-al-concepto-de-correlación-justifique.-1-punto">¿La covarianza es equivalente al concepto de correlación? Justifique. (1 punto)</h3>
+<p>No.&nbsp;La covarianza indica la dirección de la relación lineal, pero su valor depende de las unidades de medida de las variables. La correlación de Pearson estandariza la covarianza en una escala de -1 a 1, lo que permite interpretar tanto la dirección como la intensidad de la relación lineal.</p>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<div id="practicos-sidebar-hover-zone"></div>
+
+
+
+<button id="practicos-sidebar-toggle" type="button" aria-label="Ocultar menú de prácticos" title="Ocultar menú">
+
+  <i class="bi bi-chevron-left"></i>
+
+</button>
+
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+
+  /* ========================================================
+
+     ELEMENTOS
+
+     ======================================================== */
+
+
+
+  const pathname = window.location.pathname;
+
+
+
+  const esPracticos =
+
+    /\/assignment(?:\/|$)/.test(pathname);
+
+
+
+  /*
+
+   * Detecta específicamente:
+
+   *
+
+   * /assignment
+
+   * /assignment/
+
+   * /assignment/index.html
+
+   */
+
+  const esPaginaPrincipalPracticos =
+
+    /\/assignment(?:\/(?:index\.html)?)?$/.test(pathname);
+
+
+
+
+
+  const boton =
+
+    document.getElementById("practicos-sidebar-toggle");
+
+
+
+  const zona =
+
+    document.getElementById("practicos-sidebar-hover-zone");
+
+
+
+  const sidebar =
+
+    document.getElementById("quarto-sidebar");
+
+
+
+
+
+  if (!esPracticos || !sidebar || !boton || !zona) {
+
+
+
+    if (boton) {
+
+      boton.style.display = "none";
+
+    }
+
+
+
+    if (zona) {
+
+      zona.style.display = "none";
+
+    }
+
+
+
+    return;
+
+  }
+
+
+
+
+
+  const body = document.body;
+
+
+
+  let abiertoTemporalmente = false;
+
+  let temporizadorCierre = null;
+
+
+
+
+
+  /* ========================================================
+
+     POSICIÓN DE LA PESTAÑITA
+
+     ======================================================== */
+
+
+
+  function actualizarPosicion() {
+
+
+
+    const cerrado =
+
+      body.classList.contains(
+
+        "practicos-sidebar-cerrado"
+
+      );
+
+
+
+    if (cerrado) {
+
+
+
+      /*
+
+       * Menú cerrado:
+
+       * la pestañita queda en el borde izquierdo.
+
+       */
+
+      boton.style.left = "0px";
+
+
+
+    } else {
+
+
+
+      /*
+
+       * Usamos offsetWidth para que la posición
+
+       * no dependa de la animación del sidebar.
+
+       */
+
+      const anchoSidebar = sidebar.offsetWidth;
+
+
+
+      boton.style.left =
+
+        (anchoSidebar - 2) + "px";
+
+    }
+
+  }
+
+
+
+
+
+  /* ========================================================
+
+     ACTUALIZAR ICONO
+
+     ======================================================== */
+
+
+
+  function mostrarIconoAbierto() {
+
+
+
+    boton.innerHTML =
+
+      '<i class="bi bi-chevron-left"></i>';
+
+
+
+    boton.setAttribute(
+
+      "aria-label",
+
+      "Ocultar menú de prácticos"
+
+    );
+
+
+
+    boton.title =
+
+      "Ocultar menú";
+
+  }
+
+
+
+
+
+  function mostrarIconoCerrado() {
+
+
+
+    boton.innerHTML =
+
+      '<i class="bi bi-chevron-right"></i>';
+
+
+
+    boton.setAttribute(
+
+      "aria-label",
+
+      "Mostrar menú de prácticos"
+
+    );
+
+
+
+    boton.title =
+
+      "Mostrar menú";
+
+  }
+
+
+
+
+
+  /* ========================================================
+
+     MOSTRAR SIDEBAR
+
+     ======================================================== */
+
+
+
+  function mostrarSidebar(temporal = false) {
+
+
+
+    clearTimeout(temporizadorCierre);
+
+
+
+    body.classList.remove(
+
+      "practicos-sidebar-cerrado"
+
+    );
+
+
+
+    mostrarIconoAbierto();
+
+
+
+    abiertoTemporalmente = temporal;
+
+
+
+    requestAnimationFrame(function () {
+
+      actualizarPosicion();
+
+    });
+
+  }
+
+
+
+
+
+  /* ========================================================
+
+     OCULTAR SIDEBAR
+
+     ======================================================== */
+
+
+
+  function ocultarSidebar(guardar = false) {
+
+
+
+    clearTimeout(temporizadorCierre);
+
+
+
+    body.classList.add(
+
+      "practicos-sidebar-cerrado"
+
+    );
+
+
+
+    mostrarIconoCerrado();
+
+
+
+    abiertoTemporalmente = false;
+
+
+
+    if (guardar) {
+
+
+
+      localStorage.setItem(
+
+        "practicos-sidebar",
+
+        "cerrado"
+
+      );
+
+    }
+
+
+
+    requestAnimationFrame(function () {
+
+      actualizarPosicion();
+
+    });
+
+  }
+
+
+
+
+
+  /* ========================================================
+
+     CLICK EN LA PESTAÑITA
+
+     ======================================================== */
+
+
+
+  boton.addEventListener("click", function () {
+
+
+
+    clearTimeout(temporizadorCierre);
+
+
+
+    const cerrado =
+
+      body.classList.contains(
+
+        "practicos-sidebar-cerrado"
+
+      );
+
+
+
+    /*
+
+     * Si está cerrado:
+
+     * un clic lo abre permanentemente.
+
+     */
+
+    if (cerrado) {
+
+
+
+      mostrarSidebar(false);
+
+
+
+      localStorage.setItem(
+
+        "practicos-sidebar",
+
+        "abierto"
+
+      );
+
+
+
+    } else {
+
+
+
+      /*
+
+       * Si está visible, un solo clic lo cierra,
+
+       * independientemente de si se abrió por
+
+       * hover o normalmente.
+
+       */
+
+      ocultarSidebar(true);
+
+    }
+
+
+
+  });
+
+
+
+
+
+  /* ========================================================
+
+     HOVER EN EL BORDE IZQUIERDO
+
+     ======================================================== */
+
+
+
+  zona.addEventListener("mouseenter", function () {
+
+
+
+    clearTimeout(temporizadorCierre);
+
+
+
+    const cerrado =
+
+      body.classList.contains(
+
+        "practicos-sidebar-cerrado"
+
+      );
+
+
+
+    if (cerrado) {
+
+
+
+      /*
+
+       * Mostrar temporalmente sin modificar
+
+       * la preferencia guardada.
+
+       */
+
+      mostrarSidebar(true);
+
+    }
+
+  });
+
+
+
+
+
+  /* ========================================================
+
+     MOUSE SOBRE EL SIDEBAR
+
+     ======================================================== */
+
+
+
+  sidebar.addEventListener("mouseenter", function () {
+
+
+
+    clearTimeout(temporizadorCierre);
+
+  });
+
+
+
+
+
+  /* ========================================================
+
+     SALIR DEL SIDEBAR
+
+     ======================================================== */
+
+
+
+  sidebar.addEventListener("mouseleave", function () {
+
+
+
+    /*
+
+     * Solo cerrar automáticamente si se abrió
+
+     * mediante hover.
+
+     */
+
+    if (!abiertoTemporalmente) {
+
+      return;
+
+    }
+
+
+
+    temporizadorCierre =
+
+      setTimeout(function () {
+
+
+
+        ocultarSidebar(false);
+
+
+
+      }, 500);
+
+  });
+
+
+
+
+
+  /* ========================================================
+
+     MOUSE SOBRE EL BOTÓN
+
+     ======================================================== */
+
+
+
+  boton.addEventListener("mouseenter", function () {
+
+
+
+    clearTimeout(temporizadorCierre);
+
+  });
+
+
+
+
+
+  /* ========================================================
+
+     ESTADO INICIAL
+
+     ======================================================== */
+
+
+
+  /*
+
+   * PORTADA DE PRÁCTICOS
+
+   *
+
+   * Siempre comienza desplegada cada vez
+
+   * que se entra o recarga la página.
+
+   *
+
+   * Aun así, después de cargarla el usuario
+
+   * puede plegarla normalmente.
+
+   */
+
+  if (esPaginaPrincipalPracticos) {
+
+
+
+    mostrarSidebar(false);
+
+
+
+  } else {
+
+
+
+    /*
+
+     * En los prácticos individuales sí respetamos
+
+     * el estado que dejó anteriormente el usuario.
+
+     */
+
+    const estadoGuardado =
+
+      localStorage.getItem(
+
+        "practicos-sidebar"
+
+      );
+
+
+
+    if (estadoGuardado === "cerrado") {
+
+
+
+      ocultarSidebar(false);
+
+
+
+    } else {
+
+
+
+      mostrarSidebar(false);
+
+    }
+
+  }
+
+
+
+
+
+  /* ========================================================
+
+     REAJUSTAR AL CAMBIAR TAMAÑO DE VENTANA
+
+     ======================================================== */
+
+
+
+  window.addEventListener(
+
+    "resize",
+
+    actualizarPosicion
+
+  );
+
+
+
+
+
+  /* ========================================================
+
+     REAJUSTAR AL TERMINAR LA ANIMACIÓN
+
+     ======================================================== */
+
+
+
+  sidebar.addEventListener(
+
+    "transitionend",
+
+    actualizarPosicion
+
+  );
+
+
+
+
+
+  /*
+
+   * También esperamos el cambio de la
+
+   * grilla de Quarto.
+
+   */
+
+  const contenido =
+
+    document.getElementById("quarto-content");
+
+
+
+  if (contenido) {
+
+
+
+    contenido.addEventListener(
+
+      "transitionend",
+
+      actualizarPosicion
+
+    );
+
+  }
+
+
+
+
+
+  /* ========================================================
+
+     AJUSTE FINAL DESPUÉS DE CARGAR
+
+     ======================================================== */
+
+
+
+  requestAnimationFrame(function () {
+
+
+
+    requestAnimationFrame(function () {
+
+
+
+      actualizarPosicion();
+
+
+
+    });
+
+  });
+
+
+
+});
+
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/correlacional\.metodos-facso\.org");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Content <i class="fa-brands fa-creative-commons" aria-label="creative-commons"></i> 2026 by <a href="https://www.jc-castillo.com">Juan Castillo</a> <br> All content licensed under a <i class="fa-brands fa-creative-commons" aria-label="creative-commons"></i> <i class="fa-brands fa-creative-commons-by" aria-label="creative-commons-by"></i> <i class="fa-brands fa-creative-commons-nc" aria-label="creative-commons-nc"></i> <a href="https://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International license (CC BY-NC 4.0)</a></p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Made with <i class="fa-brands fa-r-project" aria-label="r-project"></i> and <a href="https://quarto.org/">Quarto</a><br> <a href="https://github.com/cursos-metodos-facso/correlacional-2026">View the source at <i class="fa-brands fa-github" aria-label="github"></i> GitHub</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
