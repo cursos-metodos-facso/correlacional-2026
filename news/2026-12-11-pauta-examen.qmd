@@ -1,0 +1,83 @@
+---
+title: "Pauta Examen primera oportunidad"
+lang: es
+date: "2026-12-11"
+toc: true
+number-sections: false
+categories: [info, recursos]
+image: /news/images/prueba.png
+---
+
+La pauta corresponde a la **forma A** del examen. En la forma B los enunciados son los mismos, pero en otro orden.
+
+# Instrucciones generales
+
+Esta prueba tiene 2 partes: 1) matriz de correlaciones y 2) tabla de contingencia. En cada una se describen los resultados de un análisis estadístico en una serie de enunciados. La tarea era identificar y enumerar los aspectos equivocados, justificando brevemente por qué cada uno es incorrecto en función de los valores observados y de los criterios estadísticos del análisis.
+
+**Puntaje**: 1 punto por cada error correctamente identificado y justificado; no basta con solo enumerar los errores, si no hay una justificación adecuada el puntaje es cero. Se descuentan 0.5 puntos en caso de reportar como error una afirmación correcta.
+
+# 1. Matriz de correlaciones
+
+La siguiente matriz muestra la relación entre cuatro variables medidas en una encuesta reciente sobre opinión pública en Chile, aplicada a 1250 personas. Bajo la diagonal se presentan los coeficientes de correlación de Pearson y sobre la diagonal el número de casos válidos ($N$) con que se estimó cada correlación. Las variables consideradas son: **Nacionalidad** (1 = chilena, 0 = otra nacionalidad); **Escolaridad** (años de estudio); **Ingreso** (miles de pesos mensuales); **Satisfacción con la democracia** (escala de 1 = nada satisfecho a 5 = muy satisfecho).
+
+| Variable       | Nacionalidad | Escolaridad | Ingreso  | Satisfacción |
+|:---------------|:------------:|:-----------:|:--------:|:------------:|
+| Nacionalidad   | 1.00         | 1185        | 1043     | 1162         |
+| Escolaridad    | 0.06*        | 1.00        | 1037     | 1158         |
+| Ingreso        | 0.12***      | 0.40***     | 1.00     | 750          |
+| Satisfacción   | -0.04        | 0.22***     | 0.06     | 1.00         |
+
+: Bajo la diagonal: coeficiente de correlación $r$. Sobre la diagonal: $N$ de cada par. \* p<0.05, \*\* p<0.01, \*\*\* p<0.001
+
+a. **Correcto**: La correlación más intensa de la matriz es la de escolaridad e ingreso ($r = 0.40$), una relación positiva y de tamaño moderado.
+
+b. **Incorrecto**: La correlación de 0.4 entre escolaridad e ingreso indica que la escolaridad da cuenta del 40% de la variabilidad del ingreso.
+
+    *Justificación*: el porcentaje de varianza compartida es $r^2 = 0.40^2 = 0.16$, es decir, un 16%.
+
+c. **Incorrecto**: La matriz de correlaciones fue estimada con listwise.
+
+    *Justificación*: el $N$ cambia en cada par (sobre la diagonal, de 750 a 1185), lo que indica eliminación de casos perdidos *pairwise* (par a par). Con *listwise* todas las correlaciones tendrían el mismo $N$.
+
+d. **Incorrecto**: Hay dos correlaciones que tienen el mismo valor absoluto ($r = 0.06$), pero una es estadísticamente significativa y la otra no, lo que es un error.
+
+    *Justificación*: no es un error. La significación depende del valor de $r$ y también del tamaño muestral: a mayor $N$, menor error estándar. Con el mismo $r$, el par con más casos (escolaridad–nacionalidad, $N = 1185$) puede rechazar $H_0$ y el otro (ingreso–satisfacción, $N = 750$) no.
+
+e. **Correcto**: Las personas de nacionalidad chilena tienen en promedio mayores ingresos que las de otra nacionalidad.
+
+f. **Correcto**: La correlación entre nacionalidad y satisfacción con la democracia equivale a un coeficiente de correlación denominado punto biserial.
+
+# 2. Tabla de contingencia y chi-cuadrado
+
+La siguiente tabla muestra la distribución conjunta entre tramo de edad y participación en la última elección presidencial (Sí votó / No votó), según una encuesta reciente sobre comportamiento político en Chile.
+
+| Tramo de edad   | Sí votó | No votó | Total |
+|:----------------|:-------:|:-------:|:-----:|
+| 18 a 29 años    | 50      | 40      | 90    |
+| 30 a 49 años    | 80      | 40      | 120   |
+| 50 años o más   | 70      | 20      | 90    |
+| **Total**       | 200     | 100     | 300   |
+
+$\chi^2 = 10.000$ · $gl = 2$ · V de Cramer $= 0.183$ · $p = 0.007$
+
+Frecuencia esperada: $E_{ij} = \dfrac{\text{total fila}_i \times \text{total columna}_j}{N}$
+
+a. **Correcto**: Se rechaza la hipótesis nula de independencia: existe una asociación estadísticamente significativa entre tramo de edad y participación electoral.
+
+b. **Incorrecto**: El valor $p = 0.007$ indica que la probabilidad de obtener las frecuencias esperadas es muy pequeña (0,7%).
+
+    *Justificación*: el valor p no se refiere a las frecuencias esperadas, que se calculan suponiendo independencia ($H_0$) a partir de los totales. El valor p es la probabilidad de obtener frecuencias *observadas* tan alejadas de las esperadas como las de la tabla (o más), si $H_0$ fuera verdadera.
+
+c. **Incorrecto**: El V de Cramer indica una asociación estadísticamente significativa al ser mayor que 0.05.
+
+    *Justificación*: el V de Cramer es una medida de tamaño de efecto (intensidad de la asociación: 0.183 es pequeña), no una prueba de hipótesis. La significación corresponde al test chi-cuadrado ($p = 0.007$).
+
+d. **Incorrecto**: Como ambas variables son categóricas, para medir el tamaño de efecto en esta tabla corresponde utilizar el coeficiente Phi.
+
+    *Justificación*: Phi es para tablas 2×2; en una tabla 3×2 corresponde V de Cramer (que es el que reporta la tabla).
+
+e. **Correcto**: El grupo de 18 a 29 años es el que presenta la menor proporción de votantes.
+
+f. **Incorrecto**: En la celda "50 años o más / Sí votó" la frecuencia esperada bajo independencia es 70.
+
+    *Justificación*: 70 es la frecuencia observada; la esperada es $E = \frac{90 \times 200}{300} = 60$.
